@@ -47,15 +47,15 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       <SplashCursor
         colors={['#10b981', '#ffffff', '#f97316']}
         rainbow={false}
-        size={0.6}
+        size={0.2}
         force={0.8}
         swirl={1}
         trail={0.6}
         clickSplash
         colorSpeed={0.35}
         intensity={0.1}
-        momentum={2.6}
-        glow={0.4}
+        momentum={1}
+        glow={0.2}
         quality="high"
         contained
       />
