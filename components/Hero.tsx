@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, FileText, MapPin, Building2 } from 'lucide-react';
 import Aurora from './Aurora';
 import TechText from './TechText';
+import Counter from './Counter';
 import {
   SUMMIT_META,
   VENTURE_TRACKS,
@@ -12,10 +13,27 @@ import {
 } from '../constants';
 
 const POWER3_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const TARGET_DATE_MS = new Date('2027-02-11T09:00:00+05:30').getTime();
+
+const getTimeLeft = () => {
+  const diff = Math.max(0, TARGET_DATE_MS - Date.now());
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / (1000 * 60)) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+  };
+};
 
 const Hero: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
+  const [countdown, setCountdown] = useState(getTimeLeft);
   const tickerLoop = [...EVENT_TICKER_ITEMS, ...EVENT_TICKER_ITEMS];
+
+  useEffect(() => {
+    const id = window.setInterval(() => setCountdown(getTimeLeft()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
 
   return (
     <section className="min-h-[100dvh] flex flex-col justify-between bg-canvas bg-grid-architectural pt-20 md:pt-24 relative overflow-hidden">
@@ -73,9 +91,44 @@ const Hero: React.FC = () => {
               Scale for the World.
             </h1>
 
-            <p className="text-lg sm:text-xl text-ink-secondary max-w-2xl leading-relaxed mb-8">
+            <p className="text-lg sm:text-xl text-ink-secondary max-w-2xl leading-relaxed mb-6">
               {SUMMIT_META.subtitle}
             </p>
+
+            {/* Live Countdown to Feb 11, 2027 */}
+            <div className="mb-8 inline-flex flex-col gap-2.5 p-4 rounded-xl bg-surface/90 backdrop-blur-md border border-hairline shadow-ink-sm">
+              <div className="flex items-center justify-between gap-4 font-mono-code text-[11px] uppercase tracking-wider text-ink-muted">
+                <span>Countdown to Summit Launch</span>
+                <span className="text-saffron-600 font-semibold">Feb 11, 2027</span>
+              </div>
+              <div className="grid grid-cols-4 gap-3 sm:gap-4">
+                {[
+                  { label: 'Days', value: countdown.days, color: '#C84B00' },
+                  { label: 'Hours', value: countdown.hours, color: '#0B1F5C' },
+                  { label: 'Mins', value: countdown.minutes, color: '#0B1F5C' },
+                  { label: 'Secs', value: countdown.seconds, color: '#138808' },
+                ].map(unit => (
+                  <div
+                    key={unit.label}
+                    className="flex flex-col items-center px-2.5 sm:px-3.5 py-2 rounded-lg bg-canvas border border-hairline"
+                  >
+                    <Counter
+                      value={unit.value}
+                      minDigits={2}
+                      fontSize={28}
+                      fontWeight={700}
+                      textColor={unit.color}
+                      direction="down"
+                      duration={0.55}
+                      className="font-mono-code"
+                    />
+                    <span className="font-mono-code text-[10px] uppercase tracking-widest text-ink-muted mt-1">
+                      {unit.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
 
             <div className="flex flex-wrap items-center gap-4 mb-10">
               <Link
