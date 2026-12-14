@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, FileText, MapPin, Building2 } from 'lucide-react';
 import Aurora from './Aurora';
+import TechText from './TechText';
 import {
   SUMMIT_META,
   VENTURE_TRACKS,
@@ -47,9 +48,29 @@ const Hero: React.FC = () => {
               <span>Theme 2027: {SUMMIT_META.theme}</span>
             </div>
 
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] 2xl:text-[4.75rem] font-extrabold text-navy leading-[1.03] tracking-tight mb-6">
-              Build for Bharat.
-              <span className="block tricolor-gradient-text mt-1">Scale for the World.</span>
+            <div className="w-full h-24 sm:h-32 lg:h-36 mb-2">
+              <TechText
+                text="BUILD FOR BHARAT"
+                fontFamily="'Bricolage Grotesque', sans-serif"
+                fontWeight={800}
+                fontSize={108}
+                letterSpacing={-0.03}
+                align="left"
+                tricolor={true}
+                accentColor="#C84B00"
+                reveal="letter"
+                dashLength={4}
+                dashGap={2}
+                specks={12}
+                intro="assemble"
+                introDuration={1.6}
+                clickKick={true}
+                guides={false}
+              />
+            </div>
+
+            <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-navy leading-tight tracking-tight mb-5">
+              Scale for the World.
             </h1>
 
             <p className="text-lg sm:text-xl text-ink-secondary max-w-2xl leading-relaxed mb-8">
