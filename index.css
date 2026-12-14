@@ -225,3 +225,55 @@ h1, h2, h3, h4, h5, h6, .font-display {
 [id] {
   scroll-margin-top: 7.5rem;
 }
+
+/* React Bits Magic Bento Hover Effect (Cursor Spotlight, Border Glow & 3D Tilt) */
+.summit-card {
+  --bento-x: 50%;
+  --bento-y: 50%;
+  --bento-glow: 0;
+  --bento-rgb: 255, 153, 51;
+  transform: perspective(900px) rotateX(var(--bento-rx, 0deg)) rotateY(var(--bento-ry, 0deg));
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.summit-card-green {
+  --bento-rgb: 19, 136, 8;
+}
+
+.summit-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--bento-x) var(--bento-y),
+    rgba(var(--bento-rgb), calc(var(--bento-glow) * 0.85)) 0%,
+    rgba(var(--bento-rgb), calc(var(--bento-glow) * 0.28)) 42%,
+    transparent 68%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 15;
+  opacity: var(--bento-glow);
+  transition: opacity 0.25s ease;
+}
+
+.summit-card:hover {
+  transform: perspective(900px) rotateX(var(--bento-rx, 0deg)) rotateY(var(--bento-ry, 0deg)) translateY(-4px) scale(1.012);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summit-card,
+  .summit-card:hover {
+    transform: none;
+  }
+  .summit-card::after {
+    display: none;
+  }
+}

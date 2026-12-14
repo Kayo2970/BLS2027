@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Contact from './components/Contact';
 import ScrollToTop from './components/ScrollToTop';
 import BackToTop from './components/BackToTop';
+import MagicBentoEffect from './components/MagicBentoEffect';
 import Analytics from './components/Analytics';
 
 // Pages
@@ -52,6 +53,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 
       {showFooter && <Contact />}
       <BackToTop />
+      <MagicBentoEffect />
     </div>
   );
 };
