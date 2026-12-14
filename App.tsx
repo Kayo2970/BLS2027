@@ -5,6 +5,7 @@ import Contact from './components/Contact';
 import ScrollToTop from './components/ScrollToTop';
 import BackToTop from './components/BackToTop';
 import MagicBentoEffect from './components/MagicBentoEffect';
+import SplashCursor from './components/SplashCursor';
 import Analytics from './components/Analytics';
 
 // Pages
@@ -42,7 +43,20 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   }
 
   return (
-    <div className="min-h-[100dvh] bg-canvas text-ink font-sans selection:bg-saffron-100 selection:text-saffron-900 overflow-x-clip flex flex-col">
+    <div className="relative min-h-[100dvh] bg-canvas text-ink font-sans selection:bg-saffron-100 selection:text-saffron-900 overflow-x-clip flex flex-col">
+      <SplashCursor
+        rainbow
+        size={0.6}
+        force={0.8}
+        swirl={1}
+        trail={0.6}
+        clickSplash
+        colorSpeed={0.35}
+        intensity={0.35}
+        momentum={2.6}
+        glow={0.4}
+        contained
+      />
       <ScrollToTop />
       <Analytics />
       <Navbar />
