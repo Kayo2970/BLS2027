@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, FileText, MapPin, Building2 } from 'lucide-react';
+import Aurora from './Aurora';
 import {
   SUMMIT_META,
   VENTURE_TRACKS,
@@ -17,15 +18,20 @@ const Hero: React.FC = () => {
 
   return (
     <section className="min-h-[100dvh] flex flex-col justify-between bg-canvas bg-grid-architectural pt-20 md:pt-24 relative overflow-hidden">
-      {/* Subtle Tricolor Ambient Depth */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-saffron-400/10 blur-3xl animate-pulse-slow"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-indiaGreen-500/10 blur-3xl animate-float-slow"
-      />
+      {/* Indian Tricolor WebGL2 Aurora Hero Background */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+        <Aurora
+          colorStops={['#FF9933', '#FFFFFF', '#138808']}
+          amplitude={1.1}
+          blend={0.55}
+          height={0.62}
+          speed={0.9}
+          glow={0.65}
+          layers={2}
+          opacity={0.9}
+          lightMode={true}
+        />
+      </div>
 
       <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex items-center py-10 md:py-14 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center w-full">
