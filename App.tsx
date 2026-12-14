@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
@@ -32,7 +31,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 
   if (isChromeless) {
     return (
-      <div className="min-h-screen bg-black overflow-x-hidden">
+      <div className="min-h-[100dvh] bg-black overflow-x-hidden">
         <ScrollToTop />
         <Analytics />
         {children}
@@ -41,7 +40,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   }
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-blue-100 selection:text-blue-900 overflow-x-hidden flex flex-col">
+    <div className="min-h-[100dvh] bg-canvas text-ink font-sans selection:bg-ember-100 selection:text-ember-900 overflow-x-hidden flex flex-col">
       <ScrollToTop />
       <Analytics />
       <Navbar />
@@ -58,18 +57,18 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 function App() {
   return (
     <Router>
-        <Layout>
-            <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/summit" element={<Summit />} />
-                <Route path="/sponsorship" element={<Sponsorship />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/register" element={<Register />} />
-                <Route path="/past-initiatives" element={<PastInitiatives />} />
-                <Route path="/designpro" element={<DesignPro />} />
-            </Routes>
-        </Layout>
+      <Layout>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/summit" element={<Summit />} />
+          <Route path="/sponsorship" element={<Sponsorship />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/past-initiatives" element={<PastInitiatives />} />
+          <Route path="/designpro" element={<DesignPro />} />
+        </Routes>
+      </Layout>
     </Router>
   );
 }

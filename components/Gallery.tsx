@@ -1,125 +1,154 @@
-
-import React from 'react';
-import { GALLERY_IMAGES, EVENT_TICKER_ITEMS } from '../constants';
-import { Camera, Zap } from 'lucide-react';
+import React, { useEffect, useState, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { GALLERY_IMAGES } from '../constants';
 
 const Gallery: React.FC = () => {
-  // Dynamically calculate column split based on total images to support 10-15 images
-  const quarter = Math.ceil(GALLERY_IMAGES.length / 4);
-  const col1Data = GALLERY_IMAGES.slice(0, quarter);
-  const col2Data = GALLERY_IMAGES.slice(quarter, quarter * 2);
-  const col3Data = GALLERY_IMAGES.slice(quarter * 2, quarter * 3);
-  const col4Data = GALLERY_IMAGES.slice(quarter * 3);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  // Duplicate for infinite scroll loop
-  const col1 = [...col1Data, ...col1Data];
-  const col2 = [...col2Data, ...col2Data];
-  const col3 = [...col3Data, ...col3Data];
-  const col4 = [...col4Data, ...col4Data];
+  const closeLightbox = useCallback(() => setSelectedIndex(null), []);
+
+  const showPrev = useCallback(() => {
+    setSelectedIndex((prev) =>
+      prev === null ? null : (prev - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length
+    );
+  }, []);
+
+  const showNext = useCallback(() => {
+    setSelectedIndex((prev) =>
+      prev === null ? null : (prev + 1) % GALLERY_IMAGES.length
+    );
+  }, []);
+
+  useEffect(() => {
+    if (selectedIndex === null) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showPrev();
+      if (e.key === 'ArrowRight') showNext();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedIndex, closeLightbox, showPrev, showNext]);
 
   return (
-    <div className="bg-slate-900 relative overflow-hidden h-[800px]" id="gallery">
-      {/* CSS Styles for scrolling animation */}
-      <style>{`
-        @keyframes scrollUp {
-          0% { transform: translateY(0); }
-          100% { transform: translateY(-50%); }
-        }
-        @keyframes scrollDown {
-          0% { transform: translateY(-50%); }
-          100% { transform: translateY(0); }
-        }
-        @keyframes ticker {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        .animate-scroll-up {
-          animation: scrollUp 40s linear infinite;
-        }
-        .animate-scroll-down {
-          animation: scrollDown 40s linear infinite;
-        }
-        .animate-ticker {
-          animation: ticker 30s linear infinite;
-        }
-      `}</style>
-
-      {/* Ticker Tape */}
-      <div className="absolute top-8 left-0 right-0 z-30 bg-white/5 backdrop-blur-md border-y border-white/10 py-3 overflow-hidden select-none">
-         <div className="flex animate-ticker w-fit">
-            {/* Loop ticker items multiple times for smooth infinite scroll */}
-            {[...EVENT_TICKER_ITEMS, ...EVENT_TICKER_ITEMS, ...EVENT_TICKER_ITEMS].map((item, i) => (
-                <div key={i} className="flex items-center mx-8 whitespace-nowrap">
-                    <span className="text-blue-400 mr-4"><Zap size={14} fill="currentColor" /></span>
-                    <span className="text-white font-mono font-bold tracking-[0.2em] text-sm md:text-base uppercase">{item}</span>
-                </div>
-            ))}
-         </div>
-      </div>
-
-      {/* Main Kinetic Wall */}
-      <div className="h-full w-full max-w-[1920px] mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 pt-24 pb-12">
-        
-        {/* Column 1 - UP */}
-        <div className="h-full overflow-hidden relative group">
-           <div className="animate-scroll-up w-full space-y-4 md:space-y-6">
-              {col1.map((img, i) => (
-                 <div key={i} className="relative aspect-[3/4] rounded-xl overflow-hidden shadow-2xl">
-                    <img src={img.src} alt={img.alt} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                 </div>
-              ))}
-           </div>
-        </div>
-
-        {/* Column 2 - DOWN */}
-        <div className="h-full overflow-hidden relative group">
-           <div className="animate-scroll-down w-full space-y-4 md:space-y-6">
-              {col2.map((img, i) => (
-                 <div key={i} className="relative aspect-[3/4] rounded-xl overflow-hidden shadow-2xl">
-                    <img src={img.src} alt={img.alt} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                 </div>
-              ))}
-           </div>
-        </div>
-
-        {/* Column 3 - UP (Hidden on mobile for cleaner look if needed, kept for now) */}
-        <div className="h-full overflow-hidden relative group hidden md:block">
-           <div className="animate-scroll-up w-full space-y-4 md:space-y-6" style={{ animationDuration: '45s' }}>
-              {col3.map((img, i) => (
-                 <div key={i} className="relative aspect-[3/4] rounded-xl overflow-hidden shadow-2xl">
-                    <img src={img.src} alt={img.alt} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                 </div>
-              ))}
-           </div>
-        </div>
-
-        {/* Column 4 - DOWN (Hidden on mobile) */}
-        <div className="h-full overflow-hidden relative group hidden md:block">
-           <div className="animate-scroll-down w-full space-y-4 md:space-y-6" style={{ animationDuration: '38s' }}>
-              {col4.map((img, i) => (
-                 <div key={i} className="relative aspect-[3/4] rounded-xl overflow-hidden shadow-2xl">
-                    <img src={img.src} alt={img.alt} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                 </div>
-              ))}
-           </div>
-        </div>
-
-      </div>
-
-      {/* Gradient Masks for Fade In/Out */}
-      <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-slate-900 via-slate-900/80 to-transparent z-20 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent z-20 pointer-events-none" />
-      
-      {/* Overlay Content */}
-      <div className="absolute bottom-12 left-0 right-0 z-40 text-center pointer-events-none">
-          <div className="inline-flex items-center gap-3 px-6 py-3 bg-slate-900/80 backdrop-blur-xl border border-white/10 rounded-full shadow-2xl">
-              <Camera size={20} className="text-blue-400" />
-              <span className="text-white font-bold tracking-wide">Captured Moments</span>
-              <div className="w-px h-4 bg-white/20 mx-2" />
-              <span className="text-slate-400 text-xs uppercase tracking-widest font-mono">2023-2027</span>
+    <section id="gallery" className="py-16 md:py-24 bg-canvas border-b border-hairline">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
+              Summit Archive &amp; Moments
+            </h2>
+            <p className="text-ink-secondary text-base mt-2 max-w-2xl">
+              Highlights from keynotes, founder panels, Startup Expo showcases, and delegate dialogues at RUAS.
+            </p>
           </div>
+          <span className="font-mono-code text-xs text-ink-muted uppercase tracking-wider">
+            {GALLERY_IMAGES.length} Frames
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          {GALLERY_IMAGES.map((img, idx) => (
+            <motion.button
+              key={img.src}
+              type="button"
+              onClick={() => setSelectedIndex(idx)}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: Math.min(idx * 0.02, 0.25) }}
+              className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-hairline bg-subtle text-left focus:outline-none focus:ring-2 focus:ring-ember-600"
+            >
+              <img
+                src={img.src}
+                alt={img.alt}
+                loading="lazy"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <div>
+                  <span className="font-mono-code text-[10px] text-white/80 block">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-xs font-semibold text-white">
+                    {img.alt}
+                  </span>
+                </div>
+                <span className="w-7 h-7 rounded-lg bg-surface/90 text-ink flex items-center justify-center">
+                  <Maximize2 className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </motion.button>
+          ))}
+        </div>
       </div>
-    </div>
+
+      {/* Lightbox Modal */}
+      <AnimatePresence>
+        {selectedIndex !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={closeLightbox}
+            className="fixed inset-0 z-50 bg-ink/90 backdrop-blur-sm flex items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Gallery image viewer"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-5xl w-full bg-surface rounded-xl border border-hairline overflow-hidden shadow-ink-md"
+            >
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-hairline bg-canvas">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono-code text-xs font-semibold text-ember-600">
+                    {String(selectedIndex + 1).padStart(2, '0')} / {String(GALLERY_IMAGES.length).padStart(2, '0')}
+                  </span>
+                  <span className="text-sm font-semibold text-ink">
+                    {GALLERY_IMAGES[selectedIndex].alt}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={closeLightbox}
+                  aria-label="Close gallery"
+                  className="btn-tactile w-8 h-8 rounded-lg bg-surface border border-hairline flex items-center justify-center text-ink hover:bg-ink hover:text-white"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="relative bg-ink flex items-center justify-center max-h-[75dvh]">
+                <img
+                  src={GALLERY_IMAGES[selectedIndex].src}
+                  alt={GALLERY_IMAGES[selectedIndex].alt}
+                  className="max-h-[75dvh] w-auto object-contain"
+                />
+
+                <button
+                  type="button"
+                  onClick={showPrev}
+                  aria-label="Previous image"
+                  className="btn-tactile absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-lg bg-surface/90 border border-hairline flex items-center justify-center text-ink hover:bg-ember-600 hover:text-white hover:border-ember-600"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={showNext}
+                  aria-label="Next image"
+                  className="btn-tactile absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-lg bg-surface/90 border border-hairline flex items-center justify-center text-ink hover:bg-ember-600 hover:text-white hover:border-ember-600"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
   );
 };
 

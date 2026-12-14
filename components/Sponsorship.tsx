@@ -1,257 +1,354 @@
-
-
 import React from 'react';
-import SectionWrapper from './SectionWrapper';
-import { SPONSORSHIP_MATRIX } from '../constants';
-import { Check, ShieldCheck, Zap, Info, Star } from 'lucide-react';
-import { motion } from 'framer-motion';
+import {
+  Check,
+  ShieldCheck,
+  Star,
+  FileDown,
+  MessageSquare,
+  ArrowUpRight,
+  Globe,
+  MapPin,
+  Layers,
+  Mic,
+  Building2,
+  GraduationCap,
+} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import BorderGlow from './BorderGlow';
+import SectionWrapper from './SectionWrapper';
+import {
+  SPONSORSHIP_MATRIX,
+  BRAND_AMPLIFICATION,
+  BROCHURE_URL,
+  WHATSAPP_NUMBER,
+} from '../constants';
 
 interface SponsorshipCardProps {
-    name: string;
-    price: string;
-    features: string[];
-    isPremium: boolean;
-    badgeText?: string;
-    onSelect: () => void;
-    colorTheme?: 'blue' | 'purple';
-    description?: string;
-    className?: string;
+  name: string;
+  price: string;
+  features: string[];
+  isHighlighted?: boolean;
+  badgeText?: string;
+  description: string;
+  onSelect: () => void;
 }
 
-const SponsorshipCard: React.FC<SponsorshipCardProps> = ({ 
-    name, 
-    price, 
-    features, 
-    isPremium, 
-    badgeText,
-    onSelect,
-    colorTheme = 'blue',
-    description,
-    className = ""
+const SponsorshipCard: React.FC<SponsorshipCardProps> = ({
+  name,
+  price,
+  features,
+  isHighlighted = false,
+  badgeText,
+  description,
+  onSelect,
 }) => {
-    const themeStyles = {
-        blue: {
-            badge: 'bg-blue-50 text-blue-700 border-blue-100',
-            button: 'bg-slate-900 text-white hover:bg-blue-600',
-            check: 'text-blue-500',
-            border: isPremium ? 'border-blue-500/50 shadow-[0_0_30px_rgba(59,130,246,0.15)]' : 'border-white/50 hover:border-blue-200',
-            highlight: 'bg-gradient-to-r from-blue-600 to-cyan-500',
-            glow: 'from-blue-500/10 to-transparent'
-        },
-        purple: {
-            badge: 'bg-purple-50 text-purple-700 border-purple-100',
-            button: 'bg-slate-900 text-white hover:bg-purple-600',
-            check: 'text-purple-500',
-            border: isPremium ? 'border-purple-500/50 shadow-[0_0_30px_rgba(168,85,247,0.15)]' : 'border-white/50 hover:border-purple-200',
-            highlight: 'bg-gradient-to-r from-purple-600 to-indigo-500',
-            glow: 'from-purple-500/10 to-transparent'
-        }
-    }[colorTheme];
+  return (
+    <div
+      className={`summit-card p-7 flex flex-col justify-between relative h-full ${
+        isHighlighted ? 'border-ember-600 ring-1 ring-ember-600/20' : 'summit-card-accent'
+      }`}
+    >
+      {badgeText && (
+        <div className="absolute -top-3 right-6 bg-ember-600 text-white px-3 py-1 rounded-full text-[11px] font-mono-code font-semibold uppercase tracking-wider flex items-center gap-1 shadow-sm">
+          <Star size={11} fill="currentColor" />
+          {badgeText}
+        </div>
+      )}
 
-    return (
-        <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            whileHover={{ y: -8 }}
-            className={`
-                relative rounded-3xl p-1 overflow-hidden transition-all duration-300 h-full flex flex-col
-                ${isPremium ? 'shadow-2xl' : 'shadow-xl'}
-                ${className}
-            `}
-        >
-             {/* Gradient Border for Premium cards */}
-             {isPremium && (
-                 <div className={`absolute inset-0 bg-gradient-to-br ${themeStyles.highlight} opacity-20 pointer-events-none`} />
-             )}
+      <div>
+        <div className="pb-6 mb-6 border-b border-hairline">
+          <span
+            className={`inline-block px-3 py-1 rounded-lg text-xs font-mono-code font-semibold uppercase tracking-wider mb-3 ${
+              isHighlighted
+                ? 'bg-ember-50 text-ember-700 border border-ember-200'
+                : 'bg-subtle text-ink-secondary border border-hairline'
+            }`}
+          >
+            {name}
+          </span>
+          <div className="font-mono-code text-3xl md:text-4xl font-bold text-ink tracking-tight">
+            {price}
+          </div>
+          <p className="text-sm text-ink-secondary mt-2.5 leading-relaxed">{description}</p>
+        </div>
 
-            <BorderGlow
-                borderRadius={21}
-                backgroundColor="#ffffff"
-                glowColor={colorTheme === 'purple' ? '271 91% 65%' : '217 91% 60%'}
-                glowIntensity={isPremium ? 1.4 : 1}
-                className="h-full"
-            >
-            <div className="relative h-full flex flex-col p-8">
+        <ul className="space-y-3 mb-8">
+          {features.map((feature, idx) => (
+            <li key={idx} className="flex items-start gap-2.5 text-sm text-ink-secondary">
+              <Check size={15} className="text-ember-600 shrink-0 mt-0.5" />
+              <span className="leading-snug">{feature}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-                {/* Badge */}
-                {(isPremium || badgeText) && (
-                    <div className={`absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-lg flex items-center gap-1 z-20 text-white ${themeStyles.highlight}`}>
-                        <Star size={10} fill="white" /> {badgeText || "Most Popular"}
-                    </div>
-                )}
-
-                <div className="mb-8 pb-6 border-b border-dashed border-slate-200 relative z-10 text-center">
-                    <span className={`inline-block px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider mb-4 border ${themeStyles.badge}`}>
-                        {name}
-                    </span>
-                    <div className="flex items-center justify-center gap-1">
-                        <span className="text-4xl font-black tracking-tight text-slate-900">{price}</span>
-                    </div>
-                    {description && (
-                        <p className="text-slate-500 text-sm mt-3 font-medium leading-relaxed">
-                            {description}
-                        </p>
-                    )}
-                </div>
-
-                <div className="space-y-3 mb-8 flex-grow relative z-10">
-                    {features.map((feature, idx) => (
-                        <div key={idx} className="flex items-start gap-3 group">
-                            <div className={`mt-0.5 shrink-0 transition-transform group-hover:scale-110 ${themeStyles.check}`}>
-                                <Check size={16} strokeWidth={2.5} />
-                            </div>
-                            <span className="text-sm text-slate-600 font-medium leading-snug group-hover:text-slate-900 transition-colors">
-                                {feature}
-                            </span>
-                        </div>
-                    ))}
-                </div>
-
-                <button
-                    onClick={onSelect}
-                    className={`
-                        w-full py-4 rounded-xl font-bold text-sm transition-all duration-300 shadow-lg relative overflow-hidden group
-                        ${themeStyles.button}
-                    `}
-                >
-                    <span className="relative z-10 flex items-center justify-center gap-2">
-                        Choose Plan
-                    </span>
-                    <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-                </button>
-            </div>
-            </BorderGlow>
-        </motion.div>
-    );
+      <button
+        type="button"
+        onClick={onSelect}
+        className={`btn-tactile w-full py-3.5 px-4 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-colors ${
+          isHighlighted
+            ? 'bg-ember-600 hover:bg-ember-700 text-white'
+            : 'bg-ink hover:bg-ember-600 text-white'
+        }`}
+      >
+        <span>Inquire for {name}</span>
+        <ArrowUpRight size={16} />
+      </button>
+    </div>
+  );
 };
 
 const Sponsorship: React.FC = () => {
   const navigate = useNavigate();
 
   const handleSelectPlan = (planName: string) => {
-    navigate('/contact', { state: { waitlist: `Waitlist: ${planName}` } });
+    navigate('/contact', { state: { plan: planName } });
   };
 
-  const corporateCards = SPONSORSHIP_MATRIX.corporate.tiers.map(tier => {
-      let description = "";
-      if (tier.name.includes("Title")) description = "Maximum brand visibility and top-tier recognition.";
-      else if (tier.name.includes("Platinum")) description = "The ultimate partnership with prestigious awards and maximum visibility.";
-      else if (tier.name.includes("Gold")) description = "Premium branding with exclusive panel speaker opportunities.";
-      else if (tier.name.includes("Co-Sponsor")) description = "High-impact branding and strategic engagement.";
-      else if (tier.name.includes("Event")) description = "Excellent visibility and engagement with the delegate audience.";
-      
-      return { ...tier, description };
-  });
+  const whatsappSponsorUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    'Hello BLS 2027 Team, we are interested in exploring Sponsorship & Partnership opportunities for the 2027 Entrepreneurship Summit.'
+  )}`;
 
-  const educationalCards = SPONSORSHIP_MATRIX.educational.tiers.map(tier => {
-      let description = "";
-      if (tier.name.includes("Academic")) description = "High-impact branding and strategic engagement.";
-      else if (tier.name.includes("Co-Host")) description = "Excellent visibility and engagement with the delegate audience.";
-      
-      return { ...tier, description };
-  });
+  const corporateDescriptions: Record<string, string> = {
+    'Event Sponsor': 'High-visibility venue branding, exhibition stall, and delegate kit presence.',
+    'Co-Sponsor': 'Main-stage screen recognition, inauguration video feature, and expo booth.',
+    'Title Sponsor': 'Premier title association across all summit platforms and podium presence.',
+    'Gold Sponsor': 'Panel speaker slot, Gala Dinner visibility, and full networking arena access.',
+    'Platinum Sponsor':
+      'Flagship Bharat Lead Award recognition, product launch slot, and exclusive Gala Dinner branding.',
+  };
+
+  const educationalDescriptions: Record<string, string> = {
+    'Co-Host': 'Institutional co-host branding, panel speaking slot, and 20 delegate passes.',
+    'Academic Sponsor':
+      'Full academic partner recognition, conclave podium presence, and 30 delegate passes.',
+  };
+
+  const amplificationPillars = [
+    {
+      title: 'Digital Reach',
+      code: 'AMP-01',
+      icon: Globe,
+      items: BRAND_AMPLIFICATION.digital,
+    },
+    {
+      title: 'On-Ground Presence',
+      code: 'AMP-02',
+      icon: MapPin,
+      items: BRAND_AMPLIFICATION.onGround,
+    },
+    {
+      title: 'Legacy & Print',
+      code: 'AMP-03',
+      icon: Layers,
+      items: BRAND_AMPLIFICATION.legacy,
+    },
+    {
+      title: 'Venture Engagement',
+      code: 'AMP-04',
+      icon: Mic,
+      items: BRAND_AMPLIFICATION.engagement,
+    },
+  ];
 
   return (
-    <div className="bg-slate-50 relative py-12 md:py-20 overflow-hidden">
-      {/* Dynamic Background with Tech Elements - Kept for section background only, removed from cards */}
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-100/50 rounded-full blur-[120px] pointer-events-none -translate-y-1/2 translate-x-1/2" />
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-purple-100/50 rounded-full blur-[100px] pointer-events-none translate-y-1/2 -translate-x-1/2" />
-      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] pointer-events-none" />
-      <div className="absolute inset-0 bg-grid-slate opacity-[0.04] pointer-events-none" />
+    <div className="bg-canvas relative border-t border-hairline overflow-hidden">
+      <div className="absolute inset-0 bg-grid-architectural opacity-50 pointer-events-none" />
 
       <SectionWrapper id="sponsorship" className="scroll-mt-24 relative z-10">
-        <div className="text-center mb-16">
-            <div className="inline-block p-3 rounded-2xl bg-white border border-slate-200 text-blue-600 mb-6 shadow-sm">
-                <ShieldCheck className="w-8 h-8" />
+        {/* Header + Action Bar */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 mb-14 border-b border-hairline">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-surface border border-hairline rounded-full text-xs font-mono-code font-medium text-ink-secondary uppercase tracking-wider mb-4">
+              <ShieldCheck size={14} className="text-ember-600" />
+              Partnership Matrix 2027
             </div>
-            <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tight">
-                Partnership <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Opportunities</span>
+            <h2 className="font-display text-3xl md:text-5xl font-bold text-ink tracking-tight">
+              Invest in India&apos;s Next{' '}
+              <span className="text-ember-600">Venture Builders</span>
             </h2>
-            <p className="text-slate-600 max-w-2xl mx-auto text-lg leading-relaxed">
-                Unlock exclusive access to India's top sustainability leaders. Choose the tier that aligns with your brand's vision.
+            <p className="text-ink-secondary text-base md:text-lg mt-4 leading-relaxed">
+              Position your organization in front of startup founders, deep-tech researchers, institutional investors, and 1,500+ emerging leaders in Bengaluru.
             </p>
+          </div>
+
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <a
+              href={BROCHURE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-tactile inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface border border-hairline-strong hover:border-ink text-ink font-semibold text-sm"
+            >
+              <FileDown size={17} className="text-ember-600" />
+              <span>Download Brochure</span>
+            </a>
+            <a
+              href={whatsappSponsorUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-tactile inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-ember-600 hover:bg-ember-700 text-white font-semibold text-sm"
+            >
+              <MessageSquare size={17} />
+              <span>WhatsApp Partner Desk</span>
+            </a>
+          </div>
         </div>
 
-        {/* Corporate Section */}
-        <div className="mb-24">
-            <div className="flex items-center gap-4 mb-10 justify-center">
-                 <div className="h-px bg-slate-300 w-12 md:w-24 opacity-50"></div>
-                 <h3 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                    <Zap className="text-blue-500 fill-current" size={20} />
-                    {SPONSORSHIP_MATRIX.corporate.title}
-                 </h3>
-                 <div className="h-px bg-slate-300 w-12 md:w-24 opacity-50"></div>
+        {/* Corporate & Startup Sponsorships */}
+        <div className="mb-20">
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-10 h-10 rounded-lg bg-subtle border border-hairline flex items-center justify-center text-ember-600">
+              <Building2 size={20} />
             </div>
-
-            <div className="flex flex-wrap justify-center gap-6 max-w-7xl mx-auto">
-                {corporateCards.map((card, idx) => {
-                    // Premium logic: Title (2), Gold (3), Platinum (4)
-                    const isPremium = idx >= 2; 
-                    let badgeText = undefined;
-                    if (idx === 2) badgeText = "Exclusive"; // Title
-                    else if (idx === 4) badgeText = "Most Popular"; // Platinum
-
-                    // Dynamic Width Logic:
-                    // First 3 items (Indices 0,1,2): 33% width on LG screens (3 per row)
-                    // Last 2 items (Indices 3,4): 50% width on LG screens (2 per row)
-                    const widthClass = idx < 3 
-                        ? "lg:w-[calc(33.333%-16px)]" 
-                        : "lg:w-[calc(50%-12px)]";
-
-                    return (
-                        <div 
-                            key={idx}
-                            className={`w-full md:w-[calc(50%-12px)] ${widthClass}`}
-                        >
-                            <SponsorshipCard 
-                                name={card.name}
-                                price={card.price}
-                                features={card.benefits}
-                                description={card.description}
-                                isPremium={isPremium}
-                                badgeText={badgeText}
-                                onSelect={() => handleSelectPlan(card.name)}
-                                colorTheme="blue"
-                                className="h-full"
-                            />
-                        </div>
-                    );
-                })}
+            <div>
+              <span className="font-mono-code text-xs uppercase tracking-wider text-ink-muted">
+                Track 01
+              </span>
+              <h3 className="font-display text-2xl font-bold text-ink">
+                {SPONSORSHIP_MATRIX.corporate.title}
+              </h3>
             </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {SPONSORSHIP_MATRIX.corporate.tiers.map((tier) => {
+              const isPlatinum = tier.name.includes('Platinum');
+              const isTitle = tier.name.includes('Title');
+              const isGold = tier.name.includes('Gold');
+              let badgeText: string | undefined;
+              if (isPlatinum) badgeText = 'Flagship Tier';
+              else if (isGold) badgeText = 'High Impact';
+              else if (isTitle) badgeText = 'Exclusive';
+
+              return (
+                <SponsorshipCard
+                  key={tier.name}
+                  name={tier.name}
+                  price={tier.price}
+                  features={tier.benefits}
+                  isHighlighted={isPlatinum || isGold}
+                  badgeText={badgeText}
+                  description={
+                    corporateDescriptions[tier.name] ||
+                    'Strategic brand visibility and founder-stage engagement.'
+                  }
+                  onSelect={() => handleSelectPlan(tier.name)}
+                />
+              );
+            })}
+          </div>
         </div>
 
-        {/* Educational Section */}
-        <div className="mb-24">
-            <div className="flex items-center gap-4 mb-10 justify-center">
-                 <div className="h-px bg-slate-300 w-12 md:w-24 opacity-50"></div>
-                 <h3 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                    <div className="bg-purple-100 p-1 rounded">
-                         <ShieldCheck className="text-purple-600" size={16} />
-                    </div>
-                    {SPONSORSHIP_MATRIX.educational.title}
-                 </h3>
-                 <div className="h-px bg-slate-300 w-12 md:w-24 opacity-50"></div>
+        {/* Educational Institution Sponsorships */}
+        <div className="mb-20">
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-10 h-10 rounded-lg bg-subtle border border-hairline flex items-center justify-center text-ember-600">
+              <GraduationCap size={20} />
             </div>
+            <div>
+              <span className="font-mono-code text-xs uppercase tracking-wider text-ink-muted">
+                Track 02
+              </span>
+              <h3 className="font-display text-2xl font-bold text-ink">
+                {SPONSORSHIP_MATRIX.educational.title}
+              </h3>
+            </div>
+          </div>
 
-            <div className="flex flex-wrap justify-center gap-6 max-w-4xl mx-auto">
-                {educationalCards.map((card, idx) => (
-                    <div key={idx} className="w-full md:w-[calc(50%-12px)]">
-                        <SponsorshipCard 
-                            name={card.name}
-                            price={card.price}
-                            features={card.benefits}
-                            description={card.description}
-                            isPremium={idx === 1} // Academic Sponsor is premium
-                            onSelect={() => handleSelectPlan(card.name)}
-                            colorTheme="purple"
-                            className="h-full"
-                        />
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl">
+            {SPONSORSHIP_MATRIX.educational.tiers.map((tier) => {
+              const isAcademic = tier.name.includes('Academic');
+              return (
+                <SponsorshipCard
+                  key={tier.name}
+                  name={tier.name}
+                  price={tier.price}
+                  features={tier.benefits}
+                  isHighlighted={isAcademic}
+                  badgeText={isAcademic ? 'Recommended' : undefined}
+                  description={
+                    educationalDescriptions[tier.name] ||
+                    'Academic consortium partnership and delegate access.'
+                  }
+                  onSelect={() => handleSelectPlan(tier.name)}
+                />
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Brand Amplification Matrix */}
+        <div className="mb-16 pt-12 border-t border-hairline">
+          <div className="mb-10 max-w-2xl">
+            <span className="font-mono-code text-xs uppercase tracking-wider text-ember-600 font-semibold">
+              Brand Amplification
+            </span>
+            <h3 className="font-display text-2xl md:text-3xl font-bold text-ink mt-1">
+              Multi-Channel Partner Visibility
+            </h3>
+            <p className="text-ink-secondary text-sm md:text-base mt-2">
+              Every partnership tier unlocks structured digital, on-ground, and venture-stage touchpoints across the two-day summit.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {amplificationPillars.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div key={pillar.code} className="summit-card p-6 flex flex-col">
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="w-10 h-10 rounded-lg bg-ember-50 border border-ember-200 text-ember-600 flex items-center justify-center">
+                      <Icon size={18} />
                     </div>
-                ))}
-            </div>
+                    <span className="font-mono-code text-xs text-ink-muted">{pillar.code}</span>
+                  </div>
+                  <h4 className="font-display text-lg font-bold text-ink mb-4">{pillar.title}</h4>
+                  <ul className="space-y-2.5 text-sm text-ink-secondary">
+                    {pillar.items.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <Check size={14} className="text-ember-600 shrink-0 mt-1" />
+                        <span className="leading-snug">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Custom Partnership CTA Banner */}
+        <div className="rounded-xl bg-ink text-white p-8 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-ink">
+          <div className="max-w-2xl">
+            <span className="font-mono-code text-xs uppercase tracking-wider text-ember-500">
+              Custom Mandates
+            </span>
+            <h3 className="font-display text-2xl md:text-3xl font-bold mt-1">
+              Looking for a Custom Startup Pitch or Track Sponsorship?
+            </h3>
+            <p className="text-white/75 text-sm md:text-base mt-2">
+              Sponsor a dedicated Venture Pitch Room, Deep-Tech Masterclass, or Campus-to-Company Showcase tailored to your ecosystem goals.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => handleSelectPlan('Custom Partnership Mandate')}
+              className="btn-tactile px-5 py-3 rounded-lg bg-ember-600 hover:bg-ember-700 text-white font-semibold text-sm inline-flex items-center gap-2"
+            >
+              <span>Request Custom Proposal</span>
+              <ArrowUpRight size={16} />
+            </button>
+            <a
+              href={whatsappSponsorUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-tactile px-5 py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 inline-flex items-center gap-2"
+            >
+              <MessageSquare size={16} />
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
         </div>
       </SectionWrapper>
     </div>

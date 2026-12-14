@@ -3,21 +3,23 @@ import PageHeader from '../components/PageHeader';
 import Agenda from '../components/Agenda';
 import Highlights from '../components/Highlights';
 import Speakers from '../components/Speakers';
+import Gallery from '../components/Gallery';
 import FAQ from '../components/FAQ';
 
 const Summit: React.FC = () => {
   return (
-    <>
-      <PageHeader 
-        title="The" 
-        subtitle="A strategic leadership convening summit designed to equip the next generation of executives."
+    <div className="bg-canvas text-ink">
+      <PageHeader
+        title="The"
         highlight="Summit"
+        subtitle="Two days of founder keynotes, venture pitch rooms, deep-tech dialogues, and capital-ready networking at Ramaiah University."
       />
       <Agenda />
       <Highlights showTitle={false} />
       <Speakers />
+      <Gallery />
       <FAQ />
-    </>
+    </div>
   );
 };
 

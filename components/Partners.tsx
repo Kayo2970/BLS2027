@@ -1,119 +1,105 @@
-
-
 import React from 'react';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { PARTNERS } from '../constants';
-import BorderGlow from './BorderGlow';
 
 interface PartnersProps {
-    showCollaborators?: boolean;
-    className?: string;
-    id?: string;
+  showCollaborators?: boolean;
+  className?: string;
+  id?: string;
 }
 
-const Partners: React.FC<PartnersProps> = ({ showCollaborators = true, className = "", id }) => {
-  // Quadruple the list to ensure no gaps on wide screens during animation loop
-  const marqueeList = [...PARTNERS.industry, ...PARTNERS.industry, ...PARTNERS.industry, ...PARTNERS.industry];
-
+const Partners: React.FC<PartnersProps> = ({
+  showCollaborators = true,
+  className = '',
+  id,
+}) => {
   return (
-    <div id={id} className={`bg-white border-b border-slate-100 py-10 overflow-hidden scroll-mt-24 ${className}`}>
-      
-      {showCollaborators && (
-        <div className="max-w-7xl mx-auto px-4 mb-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-4 text-sm text-slate-500 font-semibold uppercase tracking-wider shrink-0">
-                <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
-                In Collaboration With
-            </div>
-            
-            <div className="flex gap-4 md:gap-8 items-center flex-wrap justify-center md:justify-end">
-                {/* Collaborators */}
-                {PARTNERS.collaborators.map((c, i) => (
-                    <BorderGlow key={i} borderRadius={12} backgroundColor="#ffffff" glowColor="217 91% 60%" className="h-20 md:h-24 w-40 md:w-48">
-                        <div className="group relative w-full h-full flex items-center justify-center p-1 cursor-pointer overflow-hidden">
-                            <img
-                              src={c.logo}
-                              alt={c.name}
-                              className="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300 opacity-90 group-hover:opacity-100 p-1"
-                              onError={(e) => {
-                                // Fallback if image missing
-                                const parent = e.currentTarget.parentElement;
-                                if (parent) {
-                                    e.currentTarget.style.display = 'none';
-                                    parent.innerText = c.name;
-                                    parent.className += ' text-[10px] text-center font-bold text-slate-600 leading-tight p-2';
-                                }
-                              }}
-                            />
-                        </div>
-                    </BorderGlow>
-                ))}
-                
-                <div className="hidden md:block w-px h-12 bg-slate-200 mx-2"></div>
-                
-                {/* Media Partner */}
-                <div className="flex items-center gap-4">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest hidden lg:block">Media Partner</span>
-                    <BorderGlow borderRadius={12} backgroundColor="#ffffff" glowColor="0 84% 60%" className="h-16 md:h-20 w-32 md:w-40">
-                        <div className="group relative w-full h-full flex items-center justify-center p-2 cursor-pointer">
-                            <img
-                              src={PARTNERS.media.logo}
-                              alt={PARTNERS.media.name}
-                              className="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300 opacity-80 group-hover:opacity-100"
-                              onError={(e) => {
-                                const parent = e.currentTarget.parentElement;
-                                if (parent) {
-                                    e.currentTarget.style.display = 'none';
-                                    parent.innerText = PARTNERS.media.name;
-                                    parent.className += ' text-[10px] text-center font-bold text-slate-600 leading-tight p-2';
-                                }
-                              }}
-                            />
-                        </div>
-                    </BorderGlow>
-                </div>
-            </div>
+    <section
+      id={id}
+      className={`py-20 md:py-24 bg-surface border-b border-hairline ${className}`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink tracking-tight mb-3">
+              Partners &amp; <span className="text-ember-600">Ecosystem Network</span>
+            </h2>
+            <p className="text-base text-ink-secondary max-w-2xl">
+              Backed by institutional collaborators, national media, and industry organizations
+              shaping India&apos;s entrepreneurial landscape.
+            </p>
+          </div>
+          <Link
+            to="/sponsorship"
+            className="btn-tactile inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-ember-600 transition-colors shrink-0"
+          >
+            <span>Become a Partner</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
-      )}
 
-      <div className="relative flex overflow-x-hidden group">
-        <div className="animate-marquee whitespace-nowrap flex items-center gap-8 md:gap-16 py-4">
-          {marqueeList.map((partner, idx) => (
-            <span 
-                key={idx} 
-                className="text-2xl md:text-3xl font-bold text-slate-300 hover:text-slate-800 transition-colors uppercase font-mono tracking-tighter"
-            >
-                {partner}
-            </span>
-          ))}
-        </div>
-        <div className="absolute top-0 animate-marquee2 whitespace-nowrap flex items-center gap-8 md:gap-16 py-4">
-          {marqueeList.map((partner, idx) => (
-            <span 
-                key={idx} 
-                className="text-2xl md:text-3xl font-bold text-slate-300 hover:text-slate-800 transition-colors uppercase font-mono tracking-tighter"
-            >
-                {partner}
-            </span>
-          ))}
+        {showCollaborators && (
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10"
+          >
+            {PARTNERS.collaborators.map((partner) => (
+              <div
+                key={partner.name}
+                className="summit-card p-6 flex flex-col items-center justify-center text-center gap-4"
+              >
+                <span className="font-mono-code text-[11px] uppercase tracking-wider text-ink-muted">
+                  Institutional Collaborator
+                </span>
+                <div className="h-16 flex items-center justify-center">
+                  <img
+                    src={partner.logo}
+                    alt={partner.name}
+                    className="max-h-14 w-auto object-contain"
+                  />
+                </div>
+                <span className="text-xs font-semibold text-ink">{partner.name}</span>
+              </div>
+            ))}
+
+            <div className="summit-card p-6 flex flex-col items-center justify-center text-center gap-4">
+              <span className="font-mono-code text-[11px] uppercase tracking-wider text-ember-600 font-semibold">
+                Official Media Partner
+              </span>
+              <div className="h-16 flex items-center justify-center">
+                <img
+                  src={PARTNERS.media.logo}
+                  alt={PARTNERS.media.name}
+                  className="max-h-12 w-auto object-contain"
+                />
+              </div>
+              <span className="text-xs font-semibold text-ink">{PARTNERS.media.name}</span>
+            </div>
+          </motion.div>
+        )}
+
+        <div className="rounded-xl border border-hairline bg-canvas p-6 sm:p-8">
+          <div className="font-mono-code text-xs uppercase tracking-wider text-ink-muted mb-5">
+            Past &amp; Ecosystem Organizations
+          </div>
+          <div className="flex flex-wrap gap-3">
+            {PARTNERS.industry.map((org) => (
+              <span
+                key={org}
+                className="px-4 py-2 rounded-lg bg-surface border border-hairline text-xs sm:text-sm font-medium text-ink-secondary hover:border-hairline-strong hover:text-ink transition-colors"
+              >
+                {org}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
-      
-      <style>{`
-        .animate-marquee {
-          animation: marquee 60s linear infinite;
-        }
-        .animate-marquee2 {
-          animation: marquee2 60s linear infinite;
-        }
-        @keyframes marquee {
-          0% { transform: translateX(0%); }
-          100% { transform: translateX(-100%); }
-        }
-        @keyframes marquee2 {
-          0% { transform: translateX(100%); }
-          100% { transform: translateX(0%); }
-        }
-      `}</style>
-    </div>
+    </section>
   );
 };
 

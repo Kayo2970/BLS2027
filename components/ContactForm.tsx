@@ -1,8 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { Send, Loader2 } from 'lucide-react';
+import { Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { WHATSAPP_NUMBER, GOOGLE_SCRIPT_URL } from '../constants';
-import BorderGlow from './BorderGlow';
+
+const SUBJECT_OPTIONS = [
+  'General Inquiry',
+  'Sponsorship Opportunity',
+  'Startup Expo & Pitch',
+  'Delegate Registration',
+  'Academic Partnership',
+  'Media Partnership',
+  'Join Waitlist',
+];
 
 const ContactForm: React.FC = () => {
   const location = useLocation();
@@ -10,154 +19,233 @@ const ContactForm: React.FC = () => {
     name: '',
     email: '',
     subject: 'General Inquiry',
-    message: ''
+    message: '',
   });
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Pre-fill subject/message if state is passed (e.g. from Sponsorship or Events)
   useEffect(() => {
-    if (location.state) {
-      const { plan, waitlist } = location.state;
-      if (waitlist) {
-         setFormData(prev => ({ 
-          ...prev, 
-          subject: 'Join Waitlist',
-          message: `I am interested in joining the priority waitlist for: ${waitlist.replace('Waitlist: ', '')}` 
-        }));
-      } else if (plan) {
-        setFormData(prev => ({ 
-          ...prev, 
-          subject: 'Sponsorship Opportunity',
-          message: `I am interested in the ${plan} plan.` 
-        }));
-      }
+    const state = location.state as { plan?: string; waitlist?: string } | null;
+    if (!state) return;
+
+    if (state.waitlist) {
+      setFormData((prev) => ({
+        ...prev,
+        subject: 'Join Waitlist',
+        message: `I am interested in joining the priority waitlist for: ${state.waitlist.replace('Waitlist: ', '')}`,
+      }));
+    } else if (state.plan) {
+      setFormData((prev) => ({
+        ...prev,
+        subject: 'Sponsorship Opportunity',
+        message: `We would like to explore the ${state.plan} partnership tier for Bharat Lead Summit 2027.`,
+      }));
     }
   }, [location.state]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setErrorMsg(null);
+    setSubmitted(false);
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async () => {
-    if (!formData.name || !formData.email || !formData.message) {
-      alert("Please fill in all fields.");
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg(null);
+
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
+      setErrorMsg('Please complete your name, email address, and message before submitting.');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setErrorMsg('Please enter a valid email address.');
       return;
     }
 
     setIsSubmitting(true);
 
     try {
-        // 1. Send to Google Sheets
-        // NOTE: This fetch will fail unless a valid GOOGLE_SCRIPT_URL is provided in constants.ts
-        // We wrap it in a try-catch that doesn't block the user flow if it fails (common in static demos)
-        if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
-            await fetch(GOOGLE_SCRIPT_URL, {
-                method: 'POST',
-                body: JSON.stringify(formData),
-                mode: 'no-cors', // Important for Google Apps Script
-                headers: {
-                    'Content-Type': 'application/json'
-                }
-            });
-        } else {
-            console.log("Google Sheets submission skipped: URL not configured.");
-        }
+      if (GOOGLE_SCRIPT_URL && (GOOGLE_SCRIPT_URL as string) !== 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            name: trimmedName,
+            email: trimmedEmail,
+            subject: formData.subject,
+            message: trimmedMessage,
+          }),
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        });
+      }
 
-        // 2. Redirect to WhatsApp
-        const whatsappMessage = `*New Inquiry from Website* %0A%0A*Name:* ${formData.name}%0A*Email:* ${formData.email}%0A*Subject:* ${formData.subject}%0A*Message:* ${formData.message}`;
-        const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
-        
-        // Open WhatsApp in new tab
-        window.open(whatsappUrl, '_blank');
-        
-        // Reset form
-        setFormData({ name: '', email: '', subject: 'General Inquiry', message: '' });
+      const whatsappMessage = `*New Inquiry from BLS 2027 Website*%0A%0A*Name:* ${encodeURIComponent(
+        trimmedName
+      )}%0A*Email:* ${encodeURIComponent(trimmedEmail)}%0A*Subject:* ${encodeURIComponent(
+        formData.subject
+      )}%0A*Message:* ${encodeURIComponent(trimmedMessage)}`;
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
 
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      setSubmitted(true);
+      setFormData({
+        name: '',
+        email: '',
+        subject: 'General Inquiry',
+        message: '',
+      });
     } catch (error) {
-        console.error("Error submitting form", error);
-        alert("There was an issue submitting the form. Redirecting you to WhatsApp directly.");
-        const whatsappMessage = `Hi, I tried to contact you via the website but had an issue. My name is ${formData.name}.`;
-        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`, '_blank');
+      console.error('Error submitting form', error);
+      const fallbackMessage = encodeURIComponent(
+        `Hi, I tried to contact the BLS 2027 team via the website. My name is ${trimmedName}.`
+      );
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${fallbackMessage}`, '_blank', 'noopener,noreferrer');
+      setErrorMsg('Could not log your message automatically, so we opened WhatsApp directly.');
     } finally {
-        setIsSubmitting(false);
+      setIsSubmitting(false);
     }
   };
 
   return (
-    <BorderGlow borderRadius={16} backgroundColor="#ffffff" glowColor="217 91% 60%">
-    <div className="p-8">
-        <h3 className="text-2xl font-bold text-slate-900 mb-6">Send us a message</h3>
-        <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); handleSubmit(); }}>
-            <div className="grid md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                    <label className="text-sm font-bold text-slate-700">Name</label>
-                    <input 
-                        type="text" 
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" 
-                        placeholder="John Doe" 
-                        required
-                    />
-                </div>
-                <div className="space-y-2">
-                    <label className="text-sm font-bold text-slate-700">Email</label>
-                    <input 
-                        type="email" 
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" 
-                        placeholder="john@company.com" 
-                        required
-                    />
-                </div>
-            </div>
-            <div className="space-y-2">
-                <label className="text-sm font-bold text-slate-700">Subject</label>
-                <select 
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
-                >
-                    <option>General Inquiry</option>
-                    <option>Join Waitlist</option>
-                    <option>Sponsorship Opportunity</option>
-                    <option>Student Registration</option>
-                    <option>Media Partnership</option>
-                </select>
-            </div>
-            <div className="space-y-2">
-                <label className="text-sm font-bold text-slate-700">Message</label>
-                <textarea 
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all h-32" 
-                    placeholder="How can we help you?"
-                    required
-                ></textarea>
-            </div>
-            <button 
-                type="submit" 
-                disabled={isSubmitting}
-                className="w-full py-4 bg-slate-900 text-white font-bold rounded-lg hover:bg-blue-600 transition-colors flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
-            >
-                {isSubmitting ? (
-                    <>Sending... <Loader2 className="animate-spin" size={18} /></>
-                ) : (
-                    <>Send Message <Send size={18} /></>
-                )}
-            </button>
-            <p className="text-xs text-center text-slate-400 mt-4">
-                This will capture your details and open WhatsApp to send the message directly to our team.
-            </p>
-        </form>
+    <div className="summit-card p-6 sm:p-8 md:p-10">
+      <div className="mb-8 pb-6 border-b border-hairline">
+        <span className="font-mono-code text-xs uppercase tracking-wider text-ember-600 font-semibold">
+          Direct Inquiry
+        </span>
+        <h3 className="font-display text-2xl md:text-3xl font-bold text-ink mt-1">
+          Send Us a Message
+        </h3>
+        <p className="text-sm text-ink-secondary mt-2">
+          Submit your inquiry below. Your message is logged with our desk and opens WhatsApp for immediate follow-up.
+        </p>
+      </div>
+
+      {errorMsg && (
+        <div
+          role="alert"
+          className="mb-6 flex items-start gap-3 p-4 rounded-lg bg-ember-50 border border-ember-200 text-ember-900 text-sm"
+        >
+          <AlertCircle size={18} className="text-ember-600 shrink-0 mt-0.5" />
+          <span>{errorMsg}</span>
+        </div>
+      )}
+
+      {submitted && (
+        <div
+          role="status"
+          className="mb-6 flex items-start gap-3 p-4 rounded-lg bg-subtle border border-hairline-strong text-ink text-sm"
+        >
+          <CheckCircle2 size={18} className="text-ember-600 shrink-0 mt-0.5" />
+          <span>
+            Inquiry recorded and WhatsApp opened in a new tab. Our organizing team will respond shortly.
+          </span>
+        </div>
+      )}
+
+      <form className="space-y-5" onSubmit={handleSubmit} noValidate>
+        <div className="grid md:grid-cols-2 gap-5">
+          <div className="space-y-2">
+            <label htmlFor="contact-name" className="block text-sm font-semibold text-ink">
+              Full Name
+            </label>
+            <input
+              id="contact-name"
+              type="text"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              className="w-full px-4 py-3 rounded-lg bg-canvas border border-hairline text-ink placeholder:text-ink-muted focus:outline-none focus:border-ember-600 focus:ring-2 focus:ring-ember-600/15 transition-all"
+              placeholder="Aarav Sharma"
+              required
+            />
+          </div>
+
+          <div className="space-y-2">
+            <label htmlFor="contact-email" className="block text-sm font-semibold text-ink">
+              Email Address
+            </label>
+            <input
+              id="contact-email"
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              className="w-full px-4 py-3 rounded-lg bg-canvas border border-hairline text-ink placeholder:text-ink-muted focus:outline-none focus:border-ember-600 focus:ring-2 focus:ring-ember-600/15 transition-all"
+              placeholder="aarav@venture.in"
+              required
+            />
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <label htmlFor="contact-subject" className="block text-sm font-semibold text-ink">
+            Inquiry Topic
+          </label>
+          <select
+            id="contact-subject"
+            name="subject"
+            value={formData.subject}
+            onChange={handleChange}
+            className="w-full px-4 py-3 rounded-lg bg-canvas border border-hairline text-ink focus:outline-none focus:border-ember-600 focus:ring-2 focus:ring-ember-600/15 transition-all"
+          >
+            {SUBJECT_OPTIONS.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="space-y-2">
+          <label htmlFor="contact-message" className="block text-sm font-semibold text-ink">
+            Message
+          </label>
+          <textarea
+            id="contact-message"
+            name="message"
+            value={formData.message}
+            onChange={handleChange}
+            rows={5}
+            className="w-full px-4 py-3 rounded-lg bg-canvas border border-hairline text-ink placeholder:text-ink-muted focus:outline-none focus:border-ember-600 focus:ring-2 focus:ring-ember-600/15 transition-all resize-y"
+            placeholder="Share your questions, startup showcase details, or partnership goals..."
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="btn-tactile w-full py-3.5 px-6 bg-ember-600 hover:bg-ember-700 text-white font-semibold rounded-lg flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          {isSubmitting ? (
+            <>
+              <span>Submitting Inquiry</span>
+              <Loader2 className="animate-spin" size={18} />
+            </>
+          ) : (
+            <>
+              <span>Send via WhatsApp &amp; Log Inquiry</span>
+              <Send size={18} />
+            </>
+          )}
+        </button>
+
+        <p className="text-xs text-center text-ink-muted pt-1">
+          Submitting logs your request and opens WhatsApp to connect directly with our organizing desk.
+        </p>
+      </form>
     </div>
-    </BorderGlow>
   );
 };
 

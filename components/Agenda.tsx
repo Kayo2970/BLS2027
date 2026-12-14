@@ -1,289 +1,295 @@
-
-import React, { useState, useEffect } from 'react';
-import SectionWrapper from './SectionWrapper';
-import { SUMMIT_SCHEDULE, BROCHURE_URL } from '../constants';
-import { Sparkles, Calendar, ChevronRight, Clock, ExternalLink, Users, X, User } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import BorderGlow from './BorderGlow';
+import { motion } from 'framer-motion';
+import { Calendar, Layers, Compass, Clock } from 'lucide-react';
+import { SUMMIT_SCHEDULE, AGENDA_TOPICS, VENTURE_TRACKS } from '../constants';
+
+interface ScheduleSpeaker {
+  name: string;
+  role: string;
+  company: string;
+  image: string;
+  confirmed: boolean;
+}
+
+interface ScheduleItem {
+  time: string;
+  event: string;
+  icon: React.ComponentType<{ className?: string }>;
+  moderator?: ScheduleSpeaker;
+  speakers?: ScheduleSpeaker[];
+}
+
+const SpeakerBadge: React.FC<{ person: ScheduleSpeaker; isModerator?: boolean }> = ({
+  person,
+  isModerator = false,
+}) => (
+  <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-canvas border border-hairline">
+    {person.image ? (
+      <img
+        src={person.image}
+        alt={person.name}
+        loading="lazy"
+        className="w-7 h-7 rounded-full object-cover object-top border border-hairline"
+      />
+    ) : (
+      <div className="w-7 h-7 rounded-full bg-subtle border border-hairline flex items-center justify-center font-mono-code text-[10px] font-semibold text-ink-muted">
+        {person.confirmed ? person.name.slice(0, 2).toUpperCase() : 'TBA'}
+      </div>
+    )}
+    <div className="text-left">
+      <div className="flex items-center gap-1.5">
+        <span className="text-xs font-semibold text-ink leading-none">
+          {person.name}
+        </span>
+        {isModerator && (
+          <span className="font-mono-code text-[10px] uppercase px-1.5 py-0.5 rounded bg-ember-50 text-ember-700 font-medium">
+            Mod
+          </span>
+        )}
+      </div>
+      {(person.role || person.company) && (
+        <p className="text-[11px] text-ink-muted leading-tight mt-0.5">
+          {[person.role, person.company].filter(Boolean).join(', ')}
+        </p>
+      )}
+    </div>
+  </div>
+);
 
 const Agenda: React.FC = () => {
-  const [activeDay, setActiveDay] = useState<'day1' | 'day2'>('day1');
-  const [selectedSession, setSelectedSession] = useState<any | null>(null);
   const location = useLocation();
+  const [activeDay, setActiveDay] = useState<'day1' | 'day2'>('day1');
+  const [activeTrack, setActiveTrack] = useState<string>(VENTURE_TRACKS[0].code);
 
   useEffect(() => {
-    if (location.hash === '#agenda-day1') setActiveDay('day1');
-    if (location.hash === '#agenda-day2') setActiveDay('day2');
+    if (location.hash === '#agenda-day2') {
+      setActiveDay('day2');
+    } else if (location.hash === '#agenda-day1') {
+      setActiveDay('day1');
+    }
   }, [location.hash]);
 
-  // Close modal on escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedSession(null);
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  const scheduleItems: ScheduleItem[] =
+    activeDay === 'day1' ? SUMMIT_SCHEDULE.day1 : SUMMIT_SCHEDULE.day2;
+  const selectedTrack =
+    VENTURE_TRACKS.find((t) => t.code === activeTrack) || VENTURE_TRACKS[0];
 
   return (
-    <div className="bg-white py-24 relative overflow-hidden" id="agenda">
-        {/* Decorative elements */}
-        <div className="absolute left-0 top-1/4 w-96 h-96 bg-blue-50 rounded-full blur-3xl opacity-50 -translate-x-1/2 pointer-events-none" />
-        <div className="absolute right-0 bottom-1/4 w-96 h-96 bg-indigo-50 rounded-full blur-3xl opacity-50 translate-x-1/2 pointer-events-none" />
-        
-        <SectionWrapper>
-            <div className="flex flex-col lg:flex-row gap-16">
-                {/* Left Side: Static Info */}
-                <div className="lg:w-1/3 space-y-8">
-                    <div>
-                        <div className="inline-flex items-center gap-2 px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-xs font-bold uppercase mb-6 shadow-sm border border-indigo-100">
-                            <Sparkles size={14} /> Knowledge Sessions
-                        </div>
-                        <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 leading-tight">
-                            Summit <br/>
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Schedule</span>
-                        </h2>
-                        <p className="text-slate-500 text-lg leading-relaxed">
-                            A meticulously curated two-day journey designed to bridge the gap between academic brilliance and industrial excellence.
-                        </p>
-                    </div>
+    <section id="agenda" className="py-16 md:py-24 bg-canvas border-b border-hairline">
+      <span id="agenda-day1" className="sr-only" />
+      <span id="agenda-day2" className="sr-only" />
 
-                    {/* Day Selector Tabs */}
-                    <div className="relative p-1 bg-slate-100 rounded-2xl flex items-center border border-slate-200">
-                        {['day1', 'day2'].map((day) => (
-                            <button
-                                key={day}
-                                onClick={() => setActiveDay(day as any)}
-                                className={`flex-1 py-4 text-sm font-bold rounded-xl transition-all relative z-10 ${
-                                    activeDay === day ? 'text-blue-600' : 'text-slate-500 hover:text-slate-800'
-                                }`}
-                            >
-                                {day === 'day1' ? 'Day 01' : 'Day 02'}
-                                {activeDay === day && (
-                                    <motion.div 
-                                        layoutId="activeDayTab"
-                                        className="absolute inset-0 bg-white rounded-xl shadow-lg border border-slate-200 -z-10"
-                                        transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                                    />
-                                )}
-                            </button>
-                        ))}
-                    </div>
-
-                    <div className="p-6 rounded-2xl bg-blue-50 border border-blue-100">
-                        <h4 className="font-bold text-blue-900 mb-2 flex items-center gap-2">
-                            <Calendar size={18} /> Venue Details
-                        </h4>
-                        <p className="text-sm text-blue-700 leading-relaxed">
-                            University House, New BEL Rd, M S R Nagar, Mathikere, Bengaluru, Karnataka 560054
-                        </p>
-                    </div>
-                </div>
-
-                {/* Right Side: Dynamic Schedule Timeline */}
-                <div className="lg:w-2/3">
-                    <div className="relative">
-                        {/* Vertical Timeline Line */}
-                        <div className="absolute left-6 top-0 bottom-0 w-px bg-slate-200 md:left-1/2 md:-translate-x-px"></div>
-
-                        <AnimatePresence mode="wait">
-                            <motion.div
-                                key={activeDay}
-                                initial={{ opacity: 0, x: 20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                exit={{ opacity: 0, x: -20 }}
-                                transition={{ duration: 0.3 }}
-                                className="space-y-8 relative z-10"
-                            >
-                                {SUMMIT_SCHEDULE[activeDay].map((item, idx) => {
-                                    // Cast item to any to access optional link property safely
-                                    const itemWithLink = item as any;
-                                    const hasSpeakers = itemWithLink.speakers && itemWithLink.speakers.length > 0;
-                                    const hasModerator = !!itemWithLink.moderator;
-                                    
-                                    return (
-                                    <div 
-                                        key={idx} 
-                                        className={`flex flex-col md:flex-row gap-6 md:gap-0 items-center md:items-start group ${
-                                            idx % 2 === 0 ? 'md:flex-row-reverse' : ''
-                                        }`}
-                                    >
-                                        {/* Time Indicator */}
-                                        <div className="w-full md:w-1/2 flex justify-center md:justify-start px-8">
-                                            <div className={`
-                                                flex items-center gap-3 py-2 px-4 rounded-full bg-white border border-slate-200 shadow-sm transition-all group-hover:border-blue-300 group-hover:shadow-md
-                                                ${idx % 2 === 0 ? 'md:mr-auto' : 'md:ml-auto'}
-                                            `}>
-                                                <Clock size={14} className="text-blue-500" />
-                                                <span className="text-sm font-bold text-slate-700">{item.time}</span>
-                                            </div>
-                                        </div>
-
-                                        {/* Timeline Node */}
-                                        <div className="absolute left-6 md:left-1/2 w-4 h-4 rounded-full bg-white border-4 border-blue-600 md:-translate-x-2 shadow-[0_0_0_4px_rgba(37,99,235,0.1)] group-hover:scale-125 transition-transform z-20"></div>
-
-                                        {/* Event Card */}
-                                        <div className="w-full md:w-1/2 px-8">
-                                            {itemWithLink.link ? (
-                                                <BorderGlow borderRadius={16} backgroundColor="#ffffff" glowColor="217 91% 60%">
-                                                    <a
-                                                        href={itemWithLink.link}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="block p-6 relative"
-                                                    >
-                                                        <div className="absolute top-4 right-4 text-blue-400 opacity-0 group-hover:opacity-100 transition-opacity">
-                                                            <ExternalLink size={16} />
-                                                        </div>
-                                                        <div className="flex items-center gap-4 mb-2">
-                                                            <div className="p-2 bg-slate-50 rounded-lg text-slate-400 group-hover:text-blue-600 group-hover:bg-blue-50 transition-colors">
-                                                                <item.icon size={20} />
-                                                            </div>
-                                                            <h3 className="font-bold text-slate-900 text-lg group-hover:text-blue-600 transition-colors">
-                                                                {item.event}
-                                                            </h3>
-                                                        </div>
-                                                        <p className="text-sm text-slate-500 leading-relaxed ml-12">
-                                                            Engagement session with industry experts and interactive networking.
-                                                        </p>
-                                                    </a>
-                                                </BorderGlow>
-                                            ) : (
-                                                <BorderGlow borderRadius={16} backgroundColor="#ffffff" glowColor="217 91% 60%">
-                                                    <div className="p-6">
-                                                        <div className="flex items-center gap-4 mb-2">
-                                                            <div className="p-2 bg-slate-50 rounded-lg text-slate-400 group-hover:text-blue-600 group-hover:bg-blue-50 transition-colors">
-                                                                <item.icon size={20} />
-                                                            </div>
-                                                            <h3 className="font-bold text-slate-900 text-lg group-hover:text-blue-600 transition-colors">
-                                                                {item.event}
-                                                            </h3>
-                                                        </div>
-
-                                                        {(hasSpeakers || hasModerator) && (
-                                                            <div className="ml-12 mt-4">
-                                                                <button
-                                                                    onClick={() => setSelectedSession(itemWithLink)}
-                                                                    className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg text-sm font-semibold hover:bg-blue-100 transition-colors"
-                                                                >
-                                                                    <Users size={16} />
-                                                                    View Speakers
-                                                                </button>
-                                                            </div>
-                                                        )}
-                                                    </div>
-                                                </BorderGlow>
-                                            )}
-                                        </div>
-                                    </div>
-                                )})}
-                            </motion.div>
-                        </AnimatePresence>
-                    </div>
-
-                    <div className="mt-12 text-center">
-                        <a 
-                          href={BROCHURE_URL} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-8 py-4 bg-slate-900 text-white rounded-full font-bold hover:bg-blue-600 transition-all shadow-xl group"
-                        >
-                            Download Complete PDF Brochure <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                        </a>
-                    </div>
-                </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Venture Tracks Interactive Selector */}
+        <div className="mb-16">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-widest text-ember-600 mb-2">
+                <Layers className="w-3.5 h-3.5" />
+                2027 Program Architecture
+              </span>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
+                Venture Tracks &amp; Themes
+              </h2>
             </div>
-        </SectionWrapper>
+            <p className="text-sm text-ink-secondary max-w-md">
+              Four specialized stages engineered for founders, deep-tech builders, institutional investors, and campus innovators.
+            </p>
+          </div>
 
-        {/* Speakers Modal */}
-        <AnimatePresence>
-            {selectedSession && (
-                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
-                    <motion.div 
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        onClick={() => setSelectedSession(null)}
-                        className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
-                    />
-                    <motion.div 
-                        initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 20, scale: 0.95 }}
-                        className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            {VENTURE_TRACKS.map((track) => {
+              const isSelected = track.code === activeTrack;
+              return (
+                <button
+                  key={track.code}
+                  type="button"
+                  onClick={() => setActiveTrack(track.code)}
+                  className={`btn-tactile text-left p-5 rounded-xl border transition-all ${
+                    isSelected
+                      ? 'bg-ink text-white border-ink shadow-ink-md'
+                      : 'bg-surface text-ink border-hairline hover:border-ink-muted'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <span
+                      className={`font-mono-code text-xs font-semibold px-2 py-0.5 rounded ${
+                        isSelected
+                          ? 'bg-ember-600 text-white'
+                          : 'bg-subtle text-ember-600'
+                      }`}
                     >
-                        <div className="p-6 border-b border-slate-100 flex items-start justify-between bg-slate-50">
-                            <div>
-                                <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold mb-3">
-                                    <Clock size={14} /> {selectedSession.time}
-                                </div>
-                                <h3 className="text-2xl font-bold text-slate-900">{selectedSession.event}</h3>
-                            </div>
-                            <button 
-                                onClick={() => setSelectedSession(null)}
-                                className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-200 rounded-full transition-colors flex-shrink-0"
-                            >
-                                <X size={24} />
-                            </button>
-                        </div>
-                        
-                        <div className="p-6 overflow-y-auto">
-                            {selectedSession.moderator && (
-                                <div className="mb-8">
-                                    <h4 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Moderator</h4>
-                                    <div className="flex items-center gap-4 p-4 rounded-2xl bg-indigo-50 border border-indigo-100">
-                                        <div className="w-16 h-16 rounded-full bg-indigo-200 overflow-hidden flex-shrink-0 flex items-center justify-center border-2 border-white shadow-sm">
-                                            {selectedSession.moderator.image ? (
-                                                <img src={selectedSession.moderator.image} alt={selectedSession.moderator.name} className="w-full h-full object-cover" />
-                                            ) : (
-                                                <User size={24} className="text-indigo-400" />
-                                            )}
-                                        </div>
-                                        <div>
-                                            <h5 className={`text-lg font-bold ${!selectedSession.moderator.confirmed ? 'text-slate-500' : 'text-slate-900'}`}>
-                                                {selectedSession.moderator.name}
-                                                {!selectedSession.moderator.confirmed && <span className="ml-2 text-xs font-normal px-2 py-0.5 bg-amber-100 text-amber-700 rounded-full">TBA</span>}
-                                            </h5>
-                                            <p className="text-indigo-700 font-medium text-sm">{selectedSession.moderator.role}</p>
-                                            {selectedSession.moderator.company && <p className="text-slate-500 text-sm">{selectedSession.moderator.company}</p>}
-                                        </div>
-                                    </div>
-                                </div>
-                            )}
+                      {track.code}
+                    </span>
+                    <Compass
+                      className={`w-4 h-4 ${
+                        isSelected ? 'text-ember-500' : 'text-ink-muted'
+                      }`}
+                    />
+                  </div>
+                  <h3 className="font-display text-lg font-bold leading-snug mb-1.5">
+                    {track.name}
+                  </h3>
+                  <p
+                    className={`text-xs ${
+                      isSelected ? 'text-white/75' : 'text-ink-muted'
+                    }`}
+                  >
+                    {track.audience}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
 
-                            {selectedSession.speakers && selectedSession.speakers.length > 0 && (
-                                <div>
-                                    <h4 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Speakers & Panelists</h4>
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                        {selectedSession.speakers.map((speaker: any, idx: number) => (
-                                            <div key={idx} className="flex items-start gap-4 p-4 rounded-2xl border border-slate-100 hover:border-blue-100 hover:shadow-md transition-all bg-white">
-                                                <div className="w-12 h-12 rounded-full bg-slate-100 overflow-hidden flex-shrink-0 flex items-center justify-center border-2 border-white shadow-sm">
-                                                    {speaker.image ? (
-                                                        <img src={speaker.image} alt={speaker.name} className="w-full h-full object-cover" />
-                                                    ) : (
-                                                        <User size={20} className="text-slate-400" />
-                                                    )}
-                                                </div>
-                                                <div>
-                                                    <h5 className={`font-bold ${!speaker.confirmed ? 'text-slate-500' : 'text-slate-900'}`}>
-                                                        {speaker.name}
-                                                        {!speaker.confirmed && <span className="ml-2 text-[10px] font-normal px-2 py-0.5 bg-amber-100 text-amber-700 rounded-full inline-block mt-1">TBA</span>}
-                                                    </h5>
-                                                    {speaker.role && <p className="text-blue-600 font-medium text-xs mt-0.5">{speaker.role}</p>}
-                                                    {speaker.company && <p className="text-slate-500 text-xs mt-0.5">{speaker.company}</p>}
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
+          <div className="summit-card p-6 bg-surface flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex items-start gap-4">
+              <span className="font-mono-code text-xs font-semibold px-2.5 py-1 rounded-lg bg-ember-50 text-ember-700 border border-ember-100 shrink-0 mt-0.5">
+                {selectedTrack.code}
+              </span>
+              <div>
+                <h4 className="font-display text-lg font-bold text-ink">
+                  {selectedTrack.name}
+                </h4>
+                <p className="text-sm text-ink-secondary mt-0.5">
+                  {selectedTrack.focus}
+                </p>
+              </div>
+            </div>
+            <span className="font-mono-code text-xs text-ink-muted shrink-0">
+              Audience: {selectedTrack.audience}
+            </span>
+          </div>
+        </div>
+
+        {/* Schedule + Agenda Topics Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Main Schedule Column */}
+          <div className="lg:col-span-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+              <div>
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-ink">
+                  Summit Schedule
+                </h2>
+                <p className="text-sm text-ink-secondary mt-1">
+                  Full two-day run-of-show at University House, RUAS Bengaluru.
+                </p>
+              </div>
+
+              <div
+                role="tablist"
+                aria-label="Summit schedule days"
+                className="inline-flex p-1 rounded-lg bg-subtle border border-hairline self-start"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeDay === 'day1'}
+                  onClick={() => setActiveDay('day1')}
+                  className={`px-4 py-2 rounded-lg text-xs font-mono-code font-semibold transition-colors ${
+                    activeDay === 'day1'
+                      ? 'bg-ink text-white'
+                      : 'text-ink-secondary hover:text-ink'
+                  }`}
+                >
+                  DAY 01
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeDay === 'day2'}
+                  onClick={() => setActiveDay('day2')}
+                  className={`px-4 py-2 rounded-lg text-xs font-mono-code font-semibold transition-colors ${
+                    activeDay === 'day2'
+                      ? 'bg-ink text-white'
+                      : 'text-ink-secondary hover:text-ink'
+                  }`}
+                >
+                  DAY 02
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              {scheduleItems.map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <motion.div
+                    key={`${activeDay}-${idx}-${item.time}`}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.25, delay: Math.min(idx * 0.02, 0.2) }}
+                    className="summit-card p-5 flex flex-col sm:flex-row sm:items-start gap-4"
+                  >
+                    <div className="flex items-center gap-3 sm:w-32 shrink-0">
+                      <div className="w-8 h-8 rounded-lg bg-ember-50 border border-ember-100 flex items-center justify-center text-ember-600 shrink-0">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <span className="font-mono-code text-xs font-semibold text-ink whitespace-nowrap">
+                        {item.time}
+                      </span>
+                    </div>
+
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-display text-base md:text-lg font-bold text-ink leading-snug">
+                        {item.event}
+                      </h3>
+
+                      {(item.moderator || (item.speakers && item.speakers.length > 0)) && (
+                        <div className="flex flex-wrap gap-2 mt-3">
+                          {item.moderator && (
+                            <SpeakerBadge person={item.moderator} isModerator />
+                          )}
+                          {item.speakers?.map((sp, sIdx) => (
+                            <SpeakerBadge key={`${sp.name}-${sIdx}`} person={sp} />
+                          ))}
                         </div>
-                    </motion.div>
+                      )}
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Core Agenda Topics Sidebar */}
+          <aside className="lg:col-span-4 lg:sticky lg:top-24">
+            <div className="summit-card p-6">
+              <div className="flex items-center justify-between mb-4 pb-4 border-b border-hairline">
+                <div className="flex items-center gap-2">
+                  <Calendar className="w-4 h-4 text-ember-600" />
+                  <h3 className="font-display text-lg font-bold text-ink">
+                    Core Discussion Topics
+                  </h3>
                 </div>
-            )}
-        </AnimatePresence>
-    </div>
+                <span className="font-mono-code text-xs text-ink-muted">
+                  0{AGENDA_TOPICS.length}
+                </span>
+              </div>
+
+              <ol className="space-y-3.5">
+                {AGENDA_TOPICS.map((topic, index) => (
+                  <li key={topic} className="flex items-start gap-3">
+                    <span className="font-mono-code text-xs font-semibold text-ember-600 mt-0.5 shrink-0">
+                      0{index + 1}
+                    </span>
+                    <p className="text-sm text-ink-secondary leading-relaxed">
+                      {topic}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="mt-6 pt-4 border-t border-hairline flex items-center gap-2 text-xs text-ink-muted font-mono-code">
+                <Clock className="w-3.5 h-3.5 text-ember-600" />
+                <span>Doors open 08:30 AM IST both days</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
   );
 };
 

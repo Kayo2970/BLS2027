@@ -1,47 +1,77 @@
-
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Plus, Minus, HelpCircle, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import SectionWrapper from './SectionWrapper';
 import { FAQ_DATA } from '../constants';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Minus, HelpCircle } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import BorderGlow from './BorderGlow';
 
-const FAQItem: React.FC<{ item: typeof FAQ_DATA[0], isOpen: boolean, toggle: () => void }> = ({ item, isOpen, toggle }) => {
+const FAQItem: React.FC<{
+  item: (typeof FAQ_DATA)[0];
+  index: number;
+  isOpen: boolean;
+  toggle: () => void;
+}> = ({ item, index, isOpen, toggle }) => {
+  const numLabel = String(index + 1).padStart(2, '0');
+
   return (
-    <div className="mb-4">
-      <BorderGlow borderRadius={16} backgroundColor={isOpen ? '#ffffff' : 'rgba(255,255,255,0.5)'} glowColor="217 91% 60%">
-        <div className="overflow-hidden">
-          <button
-            onClick={toggle}
-            className="w-full flex items-center justify-between p-6 text-left focus:outline-none group"
+    <div
+      className={`summit-card overflow-hidden transition-colors ${
+        isOpen ? 'border-ember-600 ring-1 ring-ember-600/15' : ''
+      }`}
+    >
+      <button
+        type="button"
+        onClick={toggle}
+        aria-expanded={isOpen}
+        className="w-full flex items-center justify-between gap-4 p-6 text-left focus:outline-none group"
+      >
+        <div className="flex items-center gap-4">
+          <span
+            className={`font-mono-code text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors ${
+              isOpen
+                ? 'bg-ember-50 text-ember-700 border-ember-200'
+                : 'bg-subtle text-ink-muted border-hairline'
+            }`}
           >
-            <span className={`text-lg font-bold transition-colors ${isOpen ? 'text-blue-600' : 'text-slate-800 group-hover:text-blue-500'}`}>
-              {item.question}
-            </span>
-            <div className={`p-2 rounded-xl transition-all duration-300 ${isOpen ? 'bg-blue-600 text-white rotate-0' : 'bg-slate-100 text-slate-500 rotate-90'}`}>
-              {isOpen ? <Minus size={18} /> : <Plus size={18} />}
-            </div>
-          </button>
-
-          <AnimatePresence>
-            {isOpen && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
-              >
-                <div className="px-6 pb-6 pt-0 border-t border-slate-50">
-                  <p className="text-slate-600 leading-relaxed pt-4">
-                    {item.answer}
-                  </p>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+            {numLabel}
+          </span>
+          <span
+            className={`font-display text-lg font-bold transition-colors ${
+              isOpen ? 'text-ember-600' : 'text-ink group-hover:text-ember-600'
+            }`}
+          >
+            {item.question}
+          </span>
         </div>
-      </BorderGlow>
+
+        <span
+          className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+            isOpen
+              ? 'bg-ember-600 text-white'
+              : 'bg-subtle text-ink-secondary group-hover:bg-ink group-hover:text-white'
+          }`}
+        >
+          {isOpen ? <Minus size={16} /> : <Plus size={16} />}
+        </span>
+      </button>
+
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="px-6 pb-6 pt-2 border-t border-hairline">
+              <p className="text-ink-secondary leading-relaxed pl-0 sm:pl-12">
+                {item.answer}
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
@@ -50,38 +80,47 @@ const FAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="bg-slate-50 py-24 relative overflow-hidden">
-        {/* Decorative Grid */}
-        <div className="absolute inset-0 bg-grid-slate opacity-30 pointer-events-none" />
-        
-        <SectionWrapper id="faq">
-            <div className="text-center mb-16 relative z-10">
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-bold text-slate-500 uppercase tracking-widest mb-6">
-                    <HelpCircle size={14} className="text-blue-500" /> Information Hub
-                </div>
-                <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">Frequently Asked <span className="text-blue-600">Questions</span></h2>
-                <p className="text-slate-500 max-w-2xl mx-auto text-lg">
-                    Everything you need to know about the Bharat Lead Summit 2027.
-                </p>
-            </div>
+    <div className="bg-canvas relative border-t border-hairline overflow-hidden">
+      <div className="absolute inset-0 bg-grid-architectural opacity-60 pointer-events-none" />
 
-            <div className="max-w-3xl mx-auto relative z-10">
-                {FAQ_DATA.map((item, idx) => (
-                    <FAQItem 
-                        key={idx} 
-                        item={item} 
-                        isOpen={openIndex === idx} 
-                        toggle={() => setOpenIndex(openIndex === idx ? null : idx)} 
-                    />
-                ))}
+      <SectionWrapper id="faq" className="relative z-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-surface border border-hairline rounded-full text-xs font-mono-code font-medium text-ink-secondary uppercase tracking-wider mb-4">
+              <HelpCircle size={14} className="text-ember-600" />
+              Information Desk
             </div>
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
+              Frequently Asked <span className="text-ember-600">Questions</span>
+            </h2>
+          </div>
+          <p className="text-ink-secondary max-w-md text-base">
+            Essential details for founders, delegates, and institutional partners attending Bharat Lead Summit 2027.
+          </p>
+        </div>
 
-            <div className="text-center mt-12 relative z-10">
-                <p className="text-slate-500 text-sm">
-                    Still have questions? <Link to="/contact" className="text-blue-600 font-bold hover:underline">Get in touch with our team</Link>
-                </p>
-            </div>
-        </SectionWrapper>
+        <div className="grid gap-4 max-w-4xl">
+          {FAQ_DATA.map((item, idx) => (
+            <FAQItem
+              key={idx}
+              item={item}
+              index={idx}
+              isOpen={openIndex === idx}
+              toggle={() => setOpenIndex(openIndex === idx ? null : idx)}
+            />
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center gap-3 text-sm text-ink-secondary">
+          <span>Still have a specific question for the organizing team?</span>
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-1.5 font-semibold text-ember-600 hover:text-ember-700 transition-colors"
+          >
+            Contact our desk <ArrowRight size={15} />
+          </Link>
+        </div>
+      </SectionWrapper>
     </div>
   );
 };

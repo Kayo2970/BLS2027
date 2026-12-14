@@ -1,34 +1,61 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import Hero from '../components/Hero';
-import Partners from '../components/Partners';
 import Stats from '../components/Stats';
 import HomeAboutTeaser from '../components/HomeAboutTeaser';
 import Highlights from '../components/Highlights';
-import Gallery from '../components/Gallery';
-import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Legacy from '../components/Legacy';
+import Partners from '../components/Partners';
+import SocialWall from '../components/SocialWall';
+import { SUMMIT_META } from '../constants';
 
 const Home: React.FC = () => {
   return (
     <>
       <Hero />
-      <Partners showCollaborators={false} />
       <Stats />
       <HomeAboutTeaser />
       <Highlights limit={3} />
-      <Gallery />
-      
-      {/* CTA Section */}
-      <div className="bg-slate-900 py-24 text-center relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
-        <div className="relative z-10 max-w-4xl mx-auto px-4">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Ready to Lead the Change?</h2>
-            <p className="text-slate-400 text-lg mb-8">Join 100+ delegates and industry leaders at the most significant sustainability summit of the year.</p>
-            <Link to="/register" className="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 text-white rounded-full font-bold hover:bg-blue-500 transition-colors shadow-lg shadow-blue-600/30">
-                Register Now <ArrowRight />
+      <Legacy />
+      <Partners showCollaborators={true} />
+      <SocialWall />
+
+      {/* Final Architectural CTA */}
+      <section className="bg-ink text-white py-20 md:py-24 relative overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-15 pointer-events-none"
+          style={{
+            backgroundSize: '40px 40px',
+            backgroundImage:
+              'linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px)',
+          }}
+        />
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-5">
+            Ready to Build What&apos;s Next?
+          </h2>
+          <p className="text-base sm:text-lg text-white/75 max-w-2xl mx-auto mb-9 leading-relaxed">
+            Join 100+ founders, venture investors, and ecosystem builders at{' '}
+            {SUMMIT_META.title} in Bengaluru.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link
+              to="/register"
+              className="btn-tactile inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-ember-600 hover:bg-ember-500 text-white font-semibold text-base shadow-ember-sm"
+            >
+              <span>Register Now</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
+            <Link
+              to="/sponsorship"
+              className="btn-tactile inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base"
+            >
+              <span>Partner With Us</span>
+            </Link>
+          </div>
         </div>
-      </div>
+      </section>
     </>
   );
 };

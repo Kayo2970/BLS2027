@@ -1,206 +1,162 @@
-
-
-import React, { useState } from 'react';
-import SectionWrapper from './SectionWrapper';
-import { Target, Eye, Globe, Zap, ShieldCheck, Activity, ChevronRight, Layers } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import BorderGlow from './BorderGlow';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Target, Compass, ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ENTREPRENEURSHIP_PILLARS, SUMMIT_META } from '../constants';
 
 const About: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'centre' | 'summit'>('centre');
-
   return (
-    <div className="bg-white py-24 relative overflow-hidden">
-        {/* Techy Background Elements - Light Theme */}
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-b from-blue-100/60 to-transparent rounded-full blur-[100px] pointer-events-none -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-t from-cyan-100/60 to-transparent rounded-full blur-[80px] pointer-events-none translate-y-1/2 -translate-x-1/4" />
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 pointer-events-none" />
-        
-        {/* Animated Grid */}
-        <div className="absolute inset-0 bg-grid-slate opacity-[0.05] pointer-events-none" />
-
-        <SectionWrapper id="about" className="relative z-10">
-            <div className="flex flex-col lg:flex-row gap-16 items-start">
-                
-                {/* Content Side (Tabs) */}
-                <div className="lg:w-1/2 relative z-10">
-                    <div className="mb-8">
-                        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-200 bg-blue-50 backdrop-blur-md mb-6 shadow-sm">
-                             <div className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-                             <span className="text-xs font-bold tracking-widest uppercase text-blue-700">Organization Profile</span>
-                        </div>
-                        
-                        <h2 className="text-4xl md:text-5xl font-black text-slate-900 leading-[1.1] mb-6">
-                            Shaping the <br/>
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-800">Future of Leadership</span>
-                        </h2>
-                    </div>
-
-                    {/* Tech Tab Switcher */}
-                    <div className="flex p-1 bg-slate-100/80 rounded-xl border border-slate-200 mb-8 w-fit relative">
-                        <button 
-                            onClick={() => setActiveTab('centre')}
-                            className={`relative px-6 py-3 rounded-lg text-sm font-bold transition-all duration-300 flex items-center gap-2 ${activeTab === 'centre' ? 'text-blue-600' : 'text-slate-500 hover:text-slate-700'}`}
-                        >
-                            {activeTab === 'centre' && (
-                                <motion.div layoutId="tab-bg" className="absolute inset-0 bg-white shadow-sm border border-slate-100 rounded-lg" transition={{ type: "spring", bounce: 0.2, duration: 0.6 }} />
-                            )}
-                            <span className="relative z-10">LEADS Next-Gen Centre</span>
-                        </button>
-                        <button 
-                            onClick={() => setActiveTab('summit')}
-                            className={`relative px-6 py-3 rounded-lg text-sm font-bold transition-all duration-300 flex items-center gap-2 ${activeTab === 'summit' ? 'text-orange-600' : 'text-slate-500 hover:text-slate-700'}`}
-                        >
-                            {activeTab === 'summit' && (
-                                <motion.div layoutId="tab-bg" className="absolute inset-0 bg-white shadow-sm border border-slate-100 rounded-lg" transition={{ type: "spring", bounce: 0.2, duration: 0.6 }} />
-                            )}
-                            <span className="relative z-10">Bharat Lead Summit</span>
-                        </button>
-                    </div>
-
-                    {/* Tab Content */}
-                    <div className="min-h-[300px]">
-                        <AnimatePresence mode="wait">
-                            {activeTab === 'centre' ? (
-                                <motion.div
-                                    key="centre"
-                                    initial={{ opacity: 0, x: -20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    exit={{ opacity: 0, x: 20 }}
-                                    transition={{ duration: 0.3 }}
-                                    className="space-y-6"
-                                >
-                                    <div className="flex items-center gap-3 mb-2">
-                                        <div className="p-2 bg-blue-100 text-blue-600 rounded-lg">
-                                            <Layers size={20} />
-                                        </div>
-                                        <h3 className="text-xl font-bold text-slate-800">About LEADS Next-Gen Centre</h3>
-                                    </div>
-                                    <p className="text-slate-600 text-lg leading-relaxed">
-                                        The Centre for Leadership Empowering Attitude Development for Sustainability is a premier, student-led initiative at RUAS, strategically evolved from the E-Cell to foster multidisciplinary leadership and a sustainability mindset. 
-                                    </p>
-                                    <p className="text-slate-600 text-lg leading-relaxed">
-                                        LEADS empowers students through experiential learning, ethical mentorship, and industry-aligned projects. Our mission is to cultivate future-ready leaders who are equipped to drive meaningful, sustainable impact across all sectors, redefining success through purposeful action and collaborative innovation.
-                                    </p>
-                                </motion.div>
-                            ) : (
-                                <motion.div
-                                    key="summit"
-                                    initial={{ opacity: 0, x: 20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    exit={{ opacity: 0, x: -20 }}
-                                    transition={{ duration: 0.3 }}
-                                    className="space-y-6"
-                                >
-                                    <div className="flex items-center gap-3 mb-2">
-                                        <div className="p-2 bg-orange-100 text-orange-600 rounded-lg">
-                                            <Globe size={20} />
-                                        </div>
-                                        <h3 className="text-xl font-bold text-slate-800">About Bharat Lead Summit</h3>
-                                    </div>
-                                    <p className="text-slate-600 text-lg leading-relaxed">
-                                        The BharatLead Summit 2027 by the LEADS Next-Gen Centre at RUAS is a strategic platform that prepares emerging executives for a resource-conscious global economy.
-                                    </p>
-                                    <p className="text-slate-600 text-lg leading-relaxed">
-                                        Bringing together industry leaders, policymakers, academics, and student innovators, the Summit focuses on practical strategies for building sustainable and scalable businesses. Through roundtables, real-world innovation challenges, and industry keynotes, participants learn to turn market pressures into opportunities and design responsible, future-ready enterprises.
-                                    </p>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-                    </div>
-                </div>
-
-                {/* Tech Visuals Side - Sticky on Desktop */}
-                <div className="lg:w-1/2 w-full relative lg:sticky lg:top-32">
-                    <div className="relative aspect-square md:aspect-[4/3] lg:aspect-square">
-                        
-                        {/* Decorative Rings */}
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] border border-blue-100 rounded-full animate-[spin_30s_linear_infinite]" />
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] h-[90%] border border-cyan-100 rounded-full animate-[spin_20s_linear_infinite_reverse]" />
-
-                        {/* Main Tech Card Cluster */}
-                        <div className="grid grid-cols-2 gap-4 h-full relative z-10 p-4">
-                            
-                            {/* Vision Card */}
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.2 }}
-                                className="col-span-2"
-                            >
-                              <BorderGlow borderRadius={32} backgroundColor="#ffffff" glowColor="217 91% 60%">
-                                <div className="group p-8 relative overflow-hidden">
-                                    <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:opacity-[0.06] transition-opacity">
-                                        <Eye size={120} />
-                                    </div>
-                                    <div className="relative z-10">
-                                        <div className="inline-flex items-center gap-2 mb-4">
-                                            <div className="w-2 h-2 bg-blue-600 rounded-full" />
-                                            <span className="text-xs font-bold uppercase tracking-widest text-blue-600">Our Vision</span>
-                                        </div>
-                                        <h3 className="text-2xl font-bold text-slate-900 mb-2 leading-tight">
-                                            Reshaping Bharat's Future
-                                        </h3>
-                                        <p className="text-slate-500 text-sm leading-relaxed max-w-lg">
-                                            To empower future leaders to be purpose-driven, ethical changemakers who champion sustainable innovation and shape an equitable, resilient future.
-                                        </p>
-                                    </div>
-                                    {/* Tech Scanline */}
-                                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-blue-200 to-transparent opacity-0 group-hover:opacity-100 animate-scan" />
-                                </div>
-                              </BorderGlow>
-                            </motion.div>
-
-                            {/* Mission Card */}
-                            <motion.div
-                                initial={{ opacity: 0, x: -20 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                transition={{ delay: 0.3 }}
-                            >
-                              <BorderGlow borderRadius={32} backgroundColor="#ffffff" glowColor="24 95% 53%" className="h-full">
-                                <div className="group p-6 flex flex-col justify-between h-full">
-                                    <div className="w-10 h-10 bg-orange-50 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                                        <Target className="text-orange-500 w-5 h-5" />
-                                    </div>
-                                    <div>
-                                        <h3 className="text-lg font-bold text-slate-900 mb-2">Mission</h3>
-                                        <p className="text-slate-500 text-xs font-medium leading-relaxed">
-                                            To empower future leaders through experiential learning, ethical mentorship, and sustainability-driven action for purposeful and impactful leadership.
-                                        </p>
-                                    </div>
-                                </div>
-                              </BorderGlow>
-                            </motion.div>
-
-                            {/* Interactive Data Card */}
-                            <motion.div
-                                initial={{ opacity: 0, x: 20 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                transition={{ delay: 0.4 }}
-                            >
-                              <BorderGlow borderRadius={32} backgroundColor="#1d4ed8" glowColor="217 91% 75%" className="h-full">
-                                <div className="group relative overflow-hidden cursor-pointer h-full p-6">
-                                    <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-30 mix-blend-overlay" />
-                                    <div className="relative z-10 h-full flex flex-col justify-between">
-                                         <div className="flex justify-between items-start">
-                                            <Activity className="text-white/80 w-6 h-6" />
-                                            <span className="text-[10px] font-bold bg-white/20 backdrop-blur-sm px-2 py-0.5 rounded text-white">GOAL</span>
-                                         </div>
-                                         <div>
-                                            <div className="text-3xl font-bold text-white mb-1">100+</div>
-                                            <p className="text-blue-100 text-xs font-medium">Delegates Expected</p>
-                                         </div>
-                                    </div>
-                                </div>
-                              </BorderGlow>
-                            </motion.div>
-                        </div>
-                    </div>
-                </div>
+    <section id="about" className="relative py-16 md:py-24 bg-canvas border-b border-hairline">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Institutional Narrative + Vision/Mission */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-5"
+          >
+            <span className="inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-widest text-ember-600 mb-3">
+              <span className="w-2 h-2 rounded-full bg-ember-600" />
+              2027 Mandate: Entrepreneurship
+            </span>
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink leading-tight mb-5">
+              From Campus Prototypes to Category-Defining Ventures.
+            </h2>
+            <p className="text-ink-secondary text-base leading-relaxed mb-4">
+              Hosted by the <strong className="text-ink font-semibold">{SUMMIT_META.organizer}</strong>, Bharat Lead Summit 2027 convenes founders, deep-tech researchers, venture investors, and policy architects at {SUMMIT_META.venue}.
+            </p>
+            <p className="text-ink-secondary text-base leading-relaxed mb-6">
+              Under the 2027 theme of <strong className="text-ink font-semibold">Entrepreneurship</strong>, our focus shifts from passive dialogue to venture execution: zero-to-one product discipline, sovereign AI and deep-tech commercialization, and direct capital readiness.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                to="/summit"
+                className="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-ink text-white text-sm font-semibold hover:bg-ember-600"
+              >
+                Explore Venture Tracks
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/register"
+                className="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface border border-hairline text-ink text-sm font-semibold hover:border-ink"
+              >
+                Delegate Passes
+              </Link>
             </div>
-        </SectionWrapper>
-    </div>
+          </motion.div>
+
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: 0.05 }}
+              className="summit-card p-6 md:p-7 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-5">
+                  <div className="w-10 h-10 rounded-lg bg-ember-50 border border-ember-100 flex items-center justify-center text-ember-600">
+                    <Compass className="w-5 h-5" />
+                  </div>
+                  <span className="font-mono-code text-xs text-ink-muted tracking-wider">
+                    01 / VISION
+                  </span>
+                </div>
+                <h3 className="font-display text-xl font-bold text-ink mb-3">
+                  Our Vision
+                </h3>
+                <p className="text-ink-secondary text-sm leading-relaxed">
+                  To cultivate an ecosystem where India's next generation of founders build globally competitive, capital-efficient, and socially grounded enterprises aligned with Viksit Bharat 2047.
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-hairline font-mono-code text-xs text-ink-muted">
+                Viksit Bharat 2047 Alignment
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: 0.1 }}
+              className="summit-card p-6 md:p-7 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-5">
+                  <div className="w-10 h-10 rounded-lg bg-subtle border border-hairline flex items-center justify-center text-ink">
+                    <Target className="w-5 h-5" />
+                  </div>
+                  <span className="font-mono-code text-xs text-ink-muted tracking-wider">
+                    02 / MISSION
+                  </span>
+                </div>
+                <h3 className="font-display text-xl font-bold text-ink mb-3">
+                  Our Mission
+                </h3>
+                <p className="text-ink-secondary text-sm leading-relaxed">
+                  To bridge academic research, operator mentorship, and institutional capital through live pitch rooms, deep-tech dialogues, and hands-on venture clinics in Bengaluru.
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-hairline font-mono-code text-xs text-ink-muted">
+                Build for Bharat. Scale for the World.
+              </div>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* 4 Entrepreneurship Pillars */}
+        <div className="pt-10 border-t border-hairline">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <h3 className="font-display text-2xl md:text-3xl font-bold text-ink">
+                Four Pillars of the 2027 Summit
+              </h3>
+              <p className="text-ink-secondary text-sm md:text-base mt-1">
+                Every keynote, panel, and workshop is anchored to one of four core venture disciplines.
+              </p>
+            </div>
+            <span className="font-mono-code text-xs text-ink-muted uppercase tracking-wider">
+              4 Core Tracks | 2 Days
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {ENTREPRENEURSHIP_PILLARS.map((pillar, idx) => {
+              const Icon = pillar.icon;
+              return (
+                <motion.div
+                  key={pillar.id}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: idx * 0.05 }}
+                  className="summit-card summit-card-accent p-6 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <div className="w-10 h-10 rounded-lg bg-ember-50 border border-ember-100 flex items-center justify-center text-ember-600">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="font-mono-code text-xs font-semibold text-ember-600">
+                        {pillar.index}
+                      </span>
+                    </div>
+                    <h4 className="font-display text-lg font-bold text-ink mb-2">
+                      {pillar.title}
+                    </h4>
+                    <p className="text-ink-secondary text-sm leading-relaxed">
+                      {pillar.summary}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 };
 
