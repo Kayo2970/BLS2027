@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, FileText, MapPin, Building2 } from 'lucide-react';
 import {
@@ -9,28 +9,41 @@ import {
   BROCHURE_URL,
 } from '../constants';
 
+const POWER3_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 const Hero: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
   const tickerLoop = [...EVENT_TICKER_ITEMS, ...EVENT_TICKER_ITEMS];
 
   return (
     <section className="min-h-[100dvh] flex flex-col justify-between bg-canvas bg-grid-architectural pt-20 md:pt-24 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex items-center py-10 md:py-14">
+      {/* Subtle Tricolor Ambient Depth */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-saffron-400/10 blur-3xl animate-pulse-slow"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-indiaGreen-500/10 blur-3xl animate-float-slow"
+      />
+
+      <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex items-center py-10 md:py-14 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center w-full">
           {/* Left Editorial Column */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            initial={prefersReducedMotion ? false : { opacity: 0.2, y: 32, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.65, ease: POWER3_OUT }}
             className="lg:col-span-7"
           >
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-ember-50 border border-ember-200 text-ember-700 font-mono-code text-xs uppercase tracking-wider mb-6">
-              <span className="w-2 h-2 rounded-full bg-ember-600 animate-pulse" />
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-saffron-50 border border-saffron-200 text-saffron-700 font-mono-code text-xs uppercase tracking-wider mb-6">
+              <span className="w-2 h-2 rounded-full bg-indiaGreen-500 animate-pulse" />
               <span>Theme 2027: {SUMMIT_META.theme}</span>
             </div>
 
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold text-ink leading-[1.03] tracking-tight mb-6">
+            <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] 2xl:text-[4.75rem] font-extrabold text-navy leading-[1.03] tracking-tight mb-6">
               Build for Bharat.
-              <span className="block text-ember-600 mt-1">Scale for the World.</span>
+              <span className="block tricolor-gradient-text mt-1">Scale for the World.</span>
             </h1>
 
             <p className="text-lg sm:text-xl text-ink-secondary max-w-2xl leading-relaxed mb-8">
@@ -40,7 +53,7 @@ const Hero: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4 mb-10">
               <Link
                 to="/register"
-                className="btn-tactile inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-ember-600 hover:bg-ember-500 text-white font-semibold text-base shadow-ember-sm"
+                className="btn-tactile inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-saffron-600 hover:bg-saffron-700 text-white font-semibold text-base shadow-ember-sm"
               >
                 <span>Register as Delegate</span>
                 <ArrowRight className="w-4 h-4" />
@@ -48,7 +61,7 @@ const Hero: React.FC = () => {
 
               <Link
                 to="/summit"
-                className="btn-tactile inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-surface border border-hairline-strong hover:border-ink text-ink font-semibold text-base shadow-ink-sm"
+                className="btn-tactile inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-surface border border-hairline-strong hover:border-navy text-navy font-semibold text-base shadow-ink-sm"
               >
                 <span>Explore Summit Agenda</span>
               </Link>
@@ -57,7 +70,7 @@ const Hero: React.FC = () => {
                 href={BROCHURE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold text-ink-secondary hover:text-ember-600 transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold text-ink-secondary hover:text-saffron-600 transition-colors"
               >
                 <FileText className="w-4 h-4" />
                 <span>Summit Brochure</span>
@@ -66,15 +79,15 @@ const Hero: React.FC = () => {
 
             <div className="pt-6 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-ink-secondary">
               <div className="flex items-start gap-2.5">
-                <Calendar className="w-4 h-4 text-ember-600 shrink-0 mt-0.5" />
+                <Calendar className="w-4 h-4 text-saffron-600 shrink-0 mt-0.5" />
                 <span>{SUMMIT_META.dates}</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-ember-600 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-indiaGreen-600 shrink-0 mt-0.5" />
                 <span>{SUMMIT_META.venue}</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <Building2 className="w-4 h-4 text-ember-600 shrink-0 mt-0.5" />
+                <Building2 className="w-4 h-4 text-navy shrink-0 mt-0.5" />
                 <span>{SUMMIT_META.organizer}</span>
               </div>
             </div>
@@ -82,58 +95,65 @@ const Hero: React.FC = () => {
 
           {/* Right Architectural Data & Visual Card */}
           <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            initial={prefersReducedMotion ? false : { opacity: 0.2, y: 40, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.65, delay: 0.1, ease: POWER3_OUT }}
             className="lg:col-span-5"
           >
-            <div className="summit-card p-5 sm:p-6 bg-surface">
-              <div className="flex items-center justify-between border-b border-hairline pb-3.5 mb-4 font-mono-code text-xs text-ink-muted">
-                <span>BLS // 2027 VENTURE INDEX</span>
-                <span className="text-ember-600 font-semibold">BENGALURU, IN</span>
-              </div>
-
-              <div className="relative rounded-xl overflow-hidden border border-hairline mb-5 aspect-[16/9] bg-subtle">
-                <img
-                  src="/images/core/og-banner.webp"
-                  alt="Bharat Lead Summit 2027 Entrepreneurship Conclave"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-ink/85 text-white font-mono-code text-[11px] tracking-wider uppercase">
-                  RUAS Flagship Conclave
+            <div className="summit-card summit-card-shimmer summit-card-accent bg-surface">
+              <div className="tricolor-bar h-1 w-full" />
+              <div className="p-5 sm:p-6">
+                <div className="flex items-center justify-between border-b border-hairline pb-3.5 mb-4 font-mono-code text-xs text-ink-muted">
+                  <span>BLS // 2027 VENTURE INDEX</span>
+                  <span className="text-indiaGreen-600 font-semibold">BENGALURU, IN</span>
                 </div>
-              </div>
 
-              <div className="divide-y divide-hairline border border-hairline rounded-xl overflow-hidden">
-                {VENTURE_TRACKS.map((track) => (
-                  <div
-                    key={track.code}
-                    className="px-4 py-3 bg-surface hover:bg-canvas transition-colors flex items-center justify-between gap-3"
-                  >
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2.5">
-                        <span className="font-mono-code text-[11px] font-semibold text-ember-600">
-                          {track.code}
-                        </span>
-                        <span className="font-display font-bold text-sm text-ink truncate">
-                          {track.name}
-                        </span>
-                      </div>
-                      <p className="text-xs text-ink-muted truncate mt-0.5">{track.audience}</p>
-                    </div>
+                <div className="relative rounded-xl overflow-hidden border border-hairline mb-5 aspect-[16/9] bg-subtle group">
+                  <img
+                    src="/images/core/og-banner.webp"
+                    alt="Bharat Lead Summit 2027 Entrepreneurship Conclave"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-navy-deep/90 text-white font-mono-code text-[11px] tracking-wider uppercase">
+                    RUAS Flagship Conclave
                   </div>
-                ))}
-              </div>
+                </div>
 
-              <div className="mt-4 pt-3.5 border-t border-hairline flex items-center justify-between text-xs font-semibold">
-                <span className="text-ink-muted font-mono-code">4 DEDICATED TRACKS</span>
-                <Link
-                  to="/summit#agenda"
-                  className="inline-flex items-center gap-1.5 text-ember-600 hover:text-ember-700 transition-colors"
-                >
-                  <span>View Full Schedule</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                <div className="divide-y divide-hairline border border-hairline rounded-xl overflow-hidden">
+                  {VENTURE_TRACKS.map((track, idx) => (
+                    <div
+                      key={track.code}
+                      className="px-4 py-3 bg-surface hover:bg-canvas transition-colors flex items-center justify-between gap-3"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2.5">
+                          <span
+                            className={`font-mono-code text-[11px] font-semibold ${
+                              idx % 2 === 0 ? 'text-saffron-600' : 'text-indiaGreen-600'
+                            }`}
+                          >
+                            {track.code}
+                          </span>
+                          <span className="font-display font-bold text-sm text-navy truncate">
+                            {track.name}
+                          </span>
+                        </div>
+                        <p className="text-xs text-ink-muted truncate mt-0.5">{track.audience}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-4 pt-3.5 border-t border-hairline flex items-center justify-between text-xs font-semibold">
+                  <span className="text-ink-muted font-mono-code">4 DEDICATED TRACKS</span>
+                  <Link
+                    to="/summit#agenda"
+                    className="inline-flex items-center gap-1.5 text-saffron-600 hover:text-saffron-700 transition-colors"
+                  >
+                    <span>View Full Schedule</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </div>
             </div>
           </motion.div>
@@ -141,7 +161,7 @@ const Hero: React.FC = () => {
       </div>
 
       {/* Bottom Live Architectural Ticker */}
-      <div className="border-t border-hairline bg-surface/95 py-3.5 overflow-hidden">
+      <div className="border-t border-hairline bg-surface/95 py-3.5 overflow-hidden relative z-10">
         <div className="flex w-max animate-marquee">
           {tickerLoop.map((item, idx) => (
             <div
@@ -149,7 +169,11 @@ const Hero: React.FC = () => {
               className="flex items-center gap-6 px-4 font-mono-code text-xs uppercase tracking-widest text-ink-secondary whitespace-nowrap"
             >
               <span>{item}</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-ember-600" />
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  idx % 2 === 0 ? 'bg-saffron-400' : 'bg-indiaGreen-500'
+                }`}
+              />
             </div>
           ))}
         </div>

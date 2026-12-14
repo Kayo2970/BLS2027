@@ -42,9 +42,11 @@ const Contact: React.FC = () => {
   return (
     <footer
       id="contact"
-      className="bg-ink text-white border-t border-white/10 pt-16 pb-10 relative overflow-hidden"
+      className="bg-navy-deep text-white relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="h-[3px] w-full tricolor-bar" aria-hidden="true" />
+
+      <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10 relative z-10">
         {/* Top Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
           {/* Brand & Organizer */}
@@ -59,15 +61,16 @@ const Contact: React.FC = () => {
               </div>
               <div>
                 <h2 className="font-display text-2xl font-bold tracking-tight leading-none text-white">
-                  BHARAT <span className="text-ember-500">LEAD</span>
+                  BHARAT <span className="text-saffron-400">LEAD</span>
                 </h2>
-                <span className="font-mono-code text-[10px] tracking-[0.2em] uppercase text-white/60 block mt-1">
+                <span className="font-mono-code text-[10px] tracking-[0.2em] uppercase text-white/70 inline-flex items-center gap-1.5 mt-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-indiaGreen-500 inline-block" />
                   {SUMMIT_META.theme} | 2027
                 </span>
               </div>
             </Link>
 
-            <p className="text-sm text-white/70 max-w-md leading-relaxed">
+            <p className="text-sm text-white/75 max-w-md leading-relaxed">
               {SUMMIT_META.tagline} Organized by Centre for Leadership Empowering Attitude
               Development for Sustainability ({SUMMIT_META.organizer}).
             </p>
@@ -81,7 +84,7 @@ const Contact: React.FC = () => {
                   rel="noopener noreferrer"
                   aria-label={label}
                   title={label}
-                  className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-ember-600 hover:border-ember-600 transition-colors"
+                  className="w-9 h-9 rounded-lg bg-white/5 border border-white/15 flex items-center justify-center text-white/75 hover:text-white hover:bg-saffron-600 hover:border-saffron-600 transition-colors"
                 >
                   <Icon size={16} />
                 </a>
@@ -91,7 +94,7 @@ const Contact: React.FC = () => {
 
           {/* Quick Navigation */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-mono-code text-xs uppercase tracking-[0.16em] text-white/50">
+            <h3 className="font-mono-code text-xs uppercase tracking-[0.16em] text-white/55">
               Navigation
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -108,7 +111,7 @@ const Contact: React.FC = () => {
               <li>
                 <Link
                   to="/register"
-                  className="text-ember-500 hover:text-white font-semibold transition-colors inline-flex items-center gap-1"
+                  className="text-saffron-400 hover:text-white font-semibold transition-colors inline-flex items-center gap-1"
                 >
                   <span>Register as Delegate</span>
                   <ArrowUpRight size={14} />
@@ -121,7 +124,7 @@ const Contact: React.FC = () => {
                   rel="noopener noreferrer"
                   className="text-white/75 hover:text-white transition-colors inline-flex items-center gap-1.5"
                 >
-                  <Download size={14} />
+                  <Download size={14} className="text-indiaGreen-500" />
                   <span>Summit Brochure</span>
                 </a>
               </li>
@@ -130,12 +133,12 @@ const Contact: React.FC = () => {
 
           {/* Contact & Venue */}
           <div className="lg:col-span-4 space-y-4">
-            <h3 className="font-mono-code text-xs uppercase tracking-[0.16em] text-white/50">
+            <h3 className="font-mono-code text-xs uppercase tracking-[0.16em] text-white/55">
               Contact &amp; Venue
             </h3>
             <ul className="space-y-4 text-sm text-white/75">
               <li className="flex items-start gap-3">
-                <span className="p-2 rounded-lg bg-white/5 border border-white/10 text-ember-500 shrink-0">
+                <span className="p-2 rounded-lg bg-white/5 border border-white/15 text-saffron-400 shrink-0">
                   <Phone size={15} />
                 </span>
                 <div className="font-mono-code text-xs leading-relaxed space-y-0.5 pt-0.5">
@@ -145,7 +148,7 @@ const Contact: React.FC = () => {
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <span className="p-2 rounded-lg bg-white/5 border border-white/10 text-ember-500 shrink-0">
+                <span className="p-2 rounded-lg bg-white/5 border border-white/15 text-indiaGreen-500 shrink-0">
                   <Mail size={15} />
                 </span>
                 <a
@@ -156,10 +159,10 @@ const Contact: React.FC = () => {
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <span className="p-2 rounded-lg bg-white/5 border border-white/10 text-ember-500 shrink-0">
+                <span className="p-2 rounded-lg bg-white/5 border border-white/15 text-saffron-400 shrink-0">
                   <MapPin size={15} />
                 </span>
-                <p className="text-xs leading-relaxed text-white/70 pt-0.5">
+                <p className="text-xs leading-relaxed text-white/75 pt-0.5">
                   <span className="text-white font-semibold block">{SUMMIT_META.venue}</span>
                   {SUMMIT_META.city}
                 </p>
@@ -169,7 +172,7 @@ const Contact: React.FC = () => {
         </div>
 
         {/* Map Card with Scroll-Trap Guard */}
-        <div className="my-10 rounded-xl border border-white/10 bg-white/5 overflow-hidden relative h-56">
+        <div className="my-10 rounded-xl border border-white/15 bg-white/5 overflow-hidden relative h-56">
           <iframe
             title="Ramaiah University of Applied Sciences Location Map"
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.082729289279!2d77.56345637507746!3d13.02941398729119!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae17d967b55555%3A0x76f576d756d1180!2sUniversity%20House!5e0!3m2!1sen!2sin"
@@ -184,13 +187,13 @@ const Contact: React.FC = () => {
           {!mapActive && (
             <div
               onClick={() => setMapActive(true)}
-              className="absolute inset-0 bg-ink/50 flex items-center justify-center cursor-pointer hover:bg-ink/40 transition-colors"
+              className="absolute inset-0 bg-navy-deep/55 flex items-center justify-center cursor-pointer hover:bg-navy-deep/40 transition-colors"
             >
               <button
                 type="button"
-                className="bg-ink text-white border border-white/20 px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 btn-tactile"
+                className="bg-navy-deep text-white border border-white/25 px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 btn-tactile"
               >
-                <MapIcon size={15} className="text-ember-500" />
+                <MapIcon size={15} className="text-saffron-400" />
                 <span>Click to Interact with Map</span>
               </button>
             </div>
@@ -198,7 +201,7 @@ const Contact: React.FC = () => {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/50">
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/55">
           <p>© 2027 {SUMMIT_META.organizer}. All rights reserved.</p>
           <p className="font-mono-code text-[11px] uppercase tracking-[0.14em]">
             {SUMMIT_META.dates}

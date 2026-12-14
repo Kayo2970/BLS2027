@@ -24,14 +24,12 @@ const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close menus on route or hash change
   useEffect(() => {
     setIsOpen(false);
     setActiveDropdown(null);
     setActiveNestedDropdown(null);
   }, [location.pathname, location.hash]);
 
-  // Close menus on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -70,13 +68,14 @@ const Navbar: React.FC = () => {
           scrolled ? 'shadow-ink-sm' : ''
         }`}
       >
-        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div className="h-[3px] w-full tricolor-bar" aria-hidden="true" />
+        <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto h-[calc(100%-3px)] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           {/* Brand Mark */}
           <Link
             to="/"
-            className="flex items-center gap-3 shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-600 rounded-lg"
+            className="flex items-center gap-3 shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron-600 rounded-lg"
           >
-            <div className="w-9 h-9 rounded-lg bg-surface border border-hairline flex items-center justify-center p-1 overflow-hidden transition-colors group-hover:border-hairline-strong">
+            <div className="w-9 h-9 rounded-lg bg-surface border border-hairline flex items-center justify-center p-1 overflow-hidden transition-colors group-hover:border-saffron-400">
               <img
                 src={LOGO_URL}
                 alt="Bharat Lead Summit Logo"
@@ -84,10 +83,11 @@ const Navbar: React.FC = () => {
               />
             </div>
             <div className="hidden sm:flex flex-col text-left">
-              <span className="font-display font-bold text-sm tracking-tight text-ink leading-none">
+              <span className="font-display font-bold text-sm tracking-tight text-navy leading-none">
                 BHARAT LEAD
               </span>
-              <span className="font-mono-code text-[10px] font-semibold tracking-[0.16em] uppercase text-ember-600 leading-none mt-1">
+              <span className="font-mono-code text-[10px] font-semibold tracking-[0.16em] uppercase text-saffron-600 leading-none mt-1 inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-indiaGreen-500 inline-block" />
                 SUMMIT 2027
               </span>
             </div>
@@ -114,15 +114,15 @@ const Navbar: React.FC = () => {
                     onFocus={() => hasSubLinks && handleMouseEnter(link.name)}
                     className={`inline-flex items-center gap-1 px-3 py-2 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-colors ${
                       isActive
-                        ? 'text-ember-600 bg-ember-50'
-                        : 'text-ink-secondary hover:text-ink hover:bg-subtle'
+                        ? 'text-saffron-600 bg-saffron-50'
+                        : 'text-ink-secondary hover:text-navy hover:bg-subtle'
                     }`}
                   >
                     <span>{link.name}</span>
                     {hasSubLinks && (
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                          isDropdownOpen ? 'rotate-180 text-ember-600' : 'text-ink-muted'
+                          isDropdownOpen ? 'rotate-180 text-saffron-600' : 'text-ink-muted'
                         }`}
                       />
                     )}
@@ -158,11 +158,11 @@ const Navbar: React.FC = () => {
                                 <Link
                                   to={sub.href}
                                   role="menuitem"
-                                  className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-subtle text-ink-secondary hover:text-ink transition-colors w-full text-xs font-semibold group/item"
+                                  className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-subtle text-ink-secondary hover:text-navy transition-colors w-full text-xs font-semibold group/item"
                                 >
                                   <div className="flex items-center gap-2.5">
                                     {sub.icon && (
-                                      <span className="w-6 h-6 rounded-md bg-canvas border border-hairline flex items-center justify-center text-ink-muted group-hover/item:text-ember-600 group-hover/item:border-ember-200 transition-colors">
+                                      <span className="w-6 h-6 rounded-md bg-canvas border border-hairline flex items-center justify-center text-ink-muted group-hover/item:text-saffron-600 group-hover/item:border-saffron-200 transition-colors">
                                         <sub.icon size={13} />
                                       </span>
                                     )}
@@ -171,7 +171,7 @@ const Navbar: React.FC = () => {
                                   {hasNestedLinks && (
                                     <ChevronRight
                                       size={13}
-                                      className="text-ink-muted group-hover/item:text-ember-600"
+                                      className="text-ink-muted group-hover/item:text-saffron-600"
                                     />
                                   )}
                                 </Link>
@@ -193,7 +193,7 @@ const Navbar: React.FC = () => {
                                             key={nIdx}
                                             to={nested.href}
                                             role="menuitem"
-                                            className="block px-3 py-2 rounded-lg hover:bg-subtle text-ink-secondary hover:text-ink text-xs font-medium transition-colors"
+                                            className="block px-3 py-2 rounded-lg hover:bg-subtle text-ink-secondary hover:text-navy text-xs font-medium transition-colors"
                                           >
                                             {nested.name}
                                           </Link>
@@ -220,15 +220,15 @@ const Navbar: React.FC = () => {
               href={BROCHURE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-ink-secondary bg-surface border border-hairline rounded-lg hover:border-hairline-strong hover:text-ink btn-tactile"
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-navy bg-surface border border-hairline rounded-lg hover:border-navy/30 hover:bg-subtle btn-tactile"
             >
-              <Download size={13} />
+              <Download size={13} className="text-indiaGreen-600" />
               <span>Brochure</span>
             </a>
 
             <Link
               to="/register"
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-ember-600 hover:bg-ember-700 text-white text-xs font-semibold rounded-lg btn-tactile shadow-ember-sm"
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-semibold rounded-lg btn-tactile shadow-saffron-sm"
             >
               <span>Register Now</span>
               <ArrowUpRight size={14} />
@@ -238,7 +238,7 @@ const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsOpen((prev) => !prev)}
-              className="lg:hidden p-2 rounded-lg bg-surface border border-hairline text-ink hover:border-hairline-strong transition-colors"
+              className="lg:hidden p-2 rounded-lg bg-surface border border-hairline text-navy hover:border-hairline-strong transition-colors"
               aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={isOpen}
             >
@@ -258,7 +258,7 @@ const Navbar: React.FC = () => {
             transition={{ duration: 0.18, ease: 'easeOut' }}
             className="fixed inset-0 top-16 md:top-[72px] z-40 bg-canvas border-t border-hairline lg:hidden overflow-y-auto"
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 pb-20 flex flex-col gap-2">
+            <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 py-6 pb-20 flex flex-col gap-2">
               {NAV_LINKS.map((link) => {
                 const hasSubLinks = link.subLinks && link.subLinks.length > 0;
                 const isExpanded = mobileExpanded === link.name;
@@ -271,7 +271,7 @@ const Navbar: React.FC = () => {
                         to={link.href}
                         onClick={() => setIsOpen(false)}
                         className={`font-display text-xl font-bold ${
-                          isActive ? 'text-ember-600' : 'text-ink'
+                          isActive ? 'text-saffron-600' : 'text-navy'
                         }`}
                       >
                         {link.name}
@@ -285,7 +285,7 @@ const Navbar: React.FC = () => {
                           aria-label={`Toggle ${link.name} submenu`}
                           aria-expanded={isExpanded}
                           className={`p-2 rounded-lg border border-hairline bg-surface transition-colors ${
-                            isExpanded ? 'text-ember-600 border-ember-200' : 'text-ink-muted'
+                            isExpanded ? 'text-saffron-600 border-saffron-200' : 'text-ink-muted'
                           }`}
                         >
                           <ChevronDown
@@ -317,10 +317,10 @@ const Navbar: React.FC = () => {
                                     <Link
                                       to={sub.href}
                                       onClick={() => setIsOpen(false)}
-                                      className="flex items-center gap-2.5 py-2 text-sm font-semibold text-ink-secondary hover:text-ink"
+                                      className="flex items-center gap-2.5 py-2 text-sm font-semibold text-ink-secondary hover:text-navy"
                                     >
                                       {sub.icon && (
-                                        <sub.icon size={15} className="text-ember-600" />
+                                        <sub.icon size={15} className="text-saffron-600" />
                                       )}
                                       <span>{sub.name}</span>
                                     </Link>
@@ -333,12 +333,12 @@ const Navbar: React.FC = () => {
                                           )
                                         }
                                         aria-label={`Toggle ${sub.name} links`}
-                                        className="p-1.5 rounded-lg text-ink-muted hover:text-ink"
+                                        className="p-1.5 rounded-lg text-ink-muted hover:text-navy"
                                       >
                                         <ChevronRight
                                           size={16}
                                           className={`transition-transform ${
-                                            isNestedOpen ? 'rotate-90 text-ember-600' : ''
+                                            isNestedOpen ? 'rotate-90 text-saffron-600' : ''
                                           }`}
                                         />
                                       </button>
@@ -358,7 +358,7 @@ const Navbar: React.FC = () => {
                                             key={nIdx}
                                             to={nested.href}
                                             onClick={() => setIsOpen(false)}
-                                            className="block py-1.5 text-xs font-medium text-ink-muted hover:text-ember-600"
+                                            className="block py-1.5 text-xs font-medium text-ink-muted hover:text-saffron-600"
                                           >
                                             {nested.name}
                                           </Link>
@@ -382,15 +382,15 @@ const Navbar: React.FC = () => {
                   href={BROCHURE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-surface border border-hairline rounded-lg text-sm font-semibold text-ink hover:border-hairline-strong btn-tactile"
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-surface border border-hairline rounded-lg text-sm font-semibold text-navy hover:border-navy/30 btn-tactile"
                 >
-                  <Download size={16} />
+                  <Download size={16} className="text-indiaGreen-600" />
                   <span>Download Brochure</span>
                 </a>
                 <Link
                   to="/register"
                   onClick={() => setIsOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 py-3.5 px-4 bg-ember-600 hover:bg-ember-700 text-white rounded-lg text-sm font-semibold btn-tactile shadow-ember-sm"
+                  className="w-full flex items-center justify-center gap-2 py-3.5 px-4 bg-saffron-600 hover:bg-saffron-700 text-white rounded-lg text-sm font-semibold btn-tactile shadow-saffron-sm"
                 >
                   <span>Register Now</span>
                   <ArrowUpRight size={16} />

@@ -31,7 +31,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 
   if (isChromeless) {
     return (
-      <div className="min-h-[100dvh] bg-black overflow-x-hidden">
+      <div className="min-h-[100dvh] bg-black overflow-x-clip">
         <ScrollToTop />
         <Analytics />
         {children}
@@ -40,7 +40,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   }
 
   return (
-    <div className="min-h-[100dvh] bg-canvas text-ink font-sans selection:bg-ember-100 selection:text-ember-900 overflow-x-hidden flex flex-col">
+    <div className="min-h-[100dvh] bg-canvas text-ink font-sans selection:bg-saffron-100 selection:text-saffron-900 overflow-x-clip flex flex-col">
       <ScrollToTop />
       <Analytics />
       <Navbar />

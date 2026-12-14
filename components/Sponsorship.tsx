@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   Check,
   ShieldCheck,
@@ -43,29 +44,34 @@ const SponsorshipCard: React.FC<SponsorshipCardProps> = ({
 }) => {
   return (
     <div
-      className={`summit-card p-7 flex flex-col justify-between relative h-full ${
-        isHighlighted ? 'border-ember-600 ring-1 ring-ember-600/20' : 'summit-card-accent'
+      className={`summit-card summit-card-shimmer p-7 flex flex-col justify-between h-full ${
+        isHighlighted
+          ? 'border-saffron-600 ring-1 ring-saffron-600/20 summit-card-accent'
+          : 'summit-card-accent'
       }`}
     >
-      {badgeText && (
-        <div className="absolute -top-3 right-6 bg-ember-600 text-white px-3 py-1 rounded-full text-[11px] font-mono-code font-semibold uppercase tracking-wider flex items-center gap-1 shadow-sm">
-          <Star size={11} fill="currentColor" />
-          {badgeText}
-        </div>
-      )}
-
       <div>
         <div className="pb-6 mb-6 border-b border-hairline">
-          <span
-            className={`inline-block px-3 py-1 rounded-lg text-xs font-mono-code font-semibold uppercase tracking-wider mb-3 ${
-              isHighlighted
-                ? 'bg-ember-50 text-ember-700 border border-ember-200'
-                : 'bg-subtle text-ink-secondary border border-hairline'
-            }`}
-          >
-            {name}
-          </span>
-          <div className="font-mono-code text-3xl md:text-4xl font-bold text-ink tracking-tight">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <span
+              className={`inline-block px-3 py-1 rounded-lg text-xs font-mono-code font-semibold uppercase tracking-wider ${
+                isHighlighted
+                  ? 'bg-saffron-50 text-saffron-700 border border-saffron-200'
+                  : 'bg-subtle text-ink-secondary border border-hairline'
+              }`}
+            >
+              {name}
+            </span>
+
+            {badgeText && (
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-saffron-600 text-white text-[11px] font-mono-code font-semibold uppercase tracking-wider">
+                <Star size={10} fill="currentColor" />
+                {badgeText}
+              </span>
+            )}
+          </div>
+
+          <div className="font-mono-code text-3xl md:text-4xl font-bold text-navy tracking-tight">
             {price}
           </div>
           <p className="text-sm text-ink-secondary mt-2.5 leading-relaxed">{description}</p>
@@ -74,7 +80,7 @@ const SponsorshipCard: React.FC<SponsorshipCardProps> = ({
         <ul className="space-y-3 mb-8">
           {features.map((feature, idx) => (
             <li key={idx} className="flex items-start gap-2.5 text-sm text-ink-secondary">
-              <Check size={15} className="text-ember-600 shrink-0 mt-0.5" />
+              <Check size={15} className="text-indiaGreen-600 shrink-0 mt-0.5" />
               <span className="leading-snug">{feature}</span>
             </li>
           ))}
@@ -86,8 +92,8 @@ const SponsorshipCard: React.FC<SponsorshipCardProps> = ({
         onClick={onSelect}
         className={`btn-tactile w-full py-3.5 px-4 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-colors ${
           isHighlighted
-            ? 'bg-ember-600 hover:bg-ember-700 text-white'
-            : 'bg-ink hover:bg-ember-600 text-white'
+            ? 'bg-saffron-600 hover:bg-saffron-700 text-white'
+            : 'bg-navy hover:bg-saffron-600 text-white'
         }`}
       >
         <span>Inquire for {name}</span>
@@ -99,6 +105,7 @@ const SponsorshipCard: React.FC<SponsorshipCardProps> = ({
 
 const Sponsorship: React.FC = () => {
   const navigate = useNavigate();
+  const shouldReduceMotion = useReducedMotion();
 
   const handleSelectPlan = (planName: string) => {
     navigate('/contact', { state: { plan: planName } });
@@ -156,15 +163,21 @@ const Sponsorship: React.FC = () => {
 
       <SectionWrapper id="sponsorship" className="scroll-mt-24 relative z-10">
         {/* Header + Action Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 mb-14 border-b border-hairline">
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0.2, y: 40, scale: 0.98 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 mb-14 border-b border-hairline"
+        >
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-surface border border-hairline rounded-full text-xs font-mono-code font-medium text-ink-secondary uppercase tracking-wider mb-4">
-              <ShieldCheck size={14} className="text-ember-600" />
+              <ShieldCheck size={14} className="text-saffron-600" />
               Partnership Matrix 2027
             </div>
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-ink tracking-tight">
+            <h2 className="font-display text-3xl md:text-5xl font-bold text-navy tracking-tight">
               Invest in India&apos;s Next{' '}
-              <span className="text-ember-600">Venture Builders</span>
+              <span className="tricolor-gradient-text">Venture Builders</span>
             </h2>
             <p className="text-ink-secondary text-base md:text-lg mt-4 leading-relaxed">
               Position your organization in front of startup founders, deep-tech researchers, institutional investors, and 1,500+ emerging leaders in Bengaluru.
@@ -176,41 +189,41 @@ const Sponsorship: React.FC = () => {
               href={BROCHURE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-tactile inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface border border-hairline-strong hover:border-ink text-ink font-semibold text-sm"
+              className="btn-tactile inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface border border-hairline-strong hover:border-navy text-navy font-semibold text-sm"
             >
-              <FileDown size={17} className="text-ember-600" />
+              <FileDown size={17} className="text-saffron-600" />
               <span>Download Brochure</span>
             </a>
             <a
               href={whatsappSponsorUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-tactile inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-ember-600 hover:bg-ember-700 text-white font-semibold text-sm"
+              className="btn-tactile inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-indiaGreen-600 hover:bg-indiaGreen-700 text-white font-semibold text-sm"
             >
               <MessageSquare size={17} />
               <span>WhatsApp Partner Desk</span>
             </a>
           </div>
-        </div>
+        </motion.div>
 
         {/* Corporate & Startup Sponsorships */}
         <div className="mb-20">
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 rounded-lg bg-subtle border border-hairline flex items-center justify-center text-ember-600">
+            <div className="w-10 h-10 rounded-lg bg-saffron-50 border border-saffron-200 flex items-center justify-center text-saffron-600">
               <Building2 size={20} />
             </div>
             <div>
               <span className="font-mono-code text-xs uppercase tracking-wider text-ink-muted">
                 Track 01
               </span>
-              <h3 className="font-display text-2xl font-bold text-ink">
+              <h3 className="font-display text-2xl font-bold text-navy">
                 {SPONSORSHIP_MATRIX.corporate.title}
               </h3>
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SPONSORSHIP_MATRIX.corporate.tiers.map((tier) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {SPONSORSHIP_MATRIX.corporate.tiers.map((tier, idx) => {
               const isPlatinum = tier.name.includes('Platinum');
               const isTitle = tier.name.includes('Title');
               const isGold = tier.name.includes('Gold');
@@ -220,19 +233,26 @@ const Sponsorship: React.FC = () => {
               else if (isTitle) badgeText = 'Exclusive';
 
               return (
-                <SponsorshipCard
+                <motion.div
                   key={tier.name}
-                  name={tier.name}
-                  price={tier.price}
-                  features={tier.benefits}
-                  isHighlighted={isPlatinum || isGold}
-                  badgeText={badgeText}
-                  description={
-                    corporateDescriptions[tier.name] ||
-                    'Strategic brand visibility and founder-stage engagement.'
-                  }
-                  onSelect={() => handleSelectPlan(tier.name)}
-                />
+                  initial={shouldReduceMotion ? false : { opacity: 0.2, y: 40, scale: 0.98 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ delay: idx * 0.06, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <SponsorshipCard
+                    name={tier.name}
+                    price={tier.price}
+                    features={tier.benefits}
+                    isHighlighted={isPlatinum || isGold}
+                    badgeText={badgeText}
+                    description={
+                      corporateDescriptions[tier.name] ||
+                      'Strategic brand visibility and founder-stage engagement.'
+                    }
+                    onSelect={() => handleSelectPlan(tier.name)}
+                  />
+                </motion.div>
               );
             })}
           </div>
@@ -241,36 +261,43 @@ const Sponsorship: React.FC = () => {
         {/* Educational Institution Sponsorships */}
         <div className="mb-20">
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 rounded-lg bg-subtle border border-hairline flex items-center justify-center text-ember-600">
+            <div className="w-10 h-10 rounded-lg bg-indiaGreen-50 border border-indiaGreen-200 flex items-center justify-center text-indiaGreen-600">
               <GraduationCap size={20} />
             </div>
             <div>
               <span className="font-mono-code text-xs uppercase tracking-wider text-ink-muted">
                 Track 02
               </span>
-              <h3 className="font-display text-2xl font-bold text-ink">
+              <h3 className="font-display text-2xl font-bold text-navy">
                 {SPONSORSHIP_MATRIX.educational.title}
               </h3>
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6 max-w-4xl">
-            {SPONSORSHIP_MATRIX.educational.tiers.map((tier) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+            {SPONSORSHIP_MATRIX.educational.tiers.map((tier, idx) => {
               const isAcademic = tier.name.includes('Academic');
               return (
-                <SponsorshipCard
+                <motion.div
                   key={tier.name}
-                  name={tier.name}
-                  price={tier.price}
-                  features={tier.benefits}
-                  isHighlighted={isAcademic}
-                  badgeText={isAcademic ? 'Recommended' : undefined}
-                  description={
-                    educationalDescriptions[tier.name] ||
-                    'Academic consortium partnership and delegate access.'
-                  }
-                  onSelect={() => handleSelectPlan(tier.name)}
-                />
+                  initial={shouldReduceMotion ? false : { opacity: 0.2, y: 40, scale: 0.98 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ delay: idx * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <SponsorshipCard
+                    name={tier.name}
+                    price={tier.price}
+                    features={tier.benefits}
+                    isHighlighted={isAcademic}
+                    badgeText={isAcademic ? 'Recommended' : undefined}
+                    description={
+                      educationalDescriptions[tier.name] ||
+                      'Academic consortium partnership and delegate access.'
+                    }
+                    onSelect={() => handleSelectPlan(tier.name)}
+                  />
+                </motion.div>
               );
             })}
           </div>
@@ -279,10 +306,10 @@ const Sponsorship: React.FC = () => {
         {/* Brand Amplification Matrix */}
         <div className="mb-16 pt-12 border-t border-hairline">
           <div className="mb-10 max-w-2xl">
-            <span className="font-mono-code text-xs uppercase tracking-wider text-ember-600 font-semibold">
+            <span className="font-mono-code text-xs uppercase tracking-wider text-saffron-600 font-semibold">
               Brand Amplification
             </span>
-            <h3 className="font-display text-2xl md:text-3xl font-bold text-ink mt-1">
+            <h3 className="font-display text-2xl md:text-3xl font-bold text-navy mt-1">
               Multi-Channel Partner Visibility
             </h3>
             <p className="text-ink-secondary text-sm md:text-base mt-2">
@@ -290,66 +317,82 @@ const Sponsorship: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {amplificationPillars.map((pillar) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {amplificationPillars.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
-                <div key={pillar.code} className="summit-card p-6 flex flex-col">
+                <motion.div
+                  key={pillar.code}
+                  initial={shouldReduceMotion ? false : { opacity: 0.2, y: 36, scale: 0.98 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ delay: idx * 0.06, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                  className="summit-card summit-card-shimmer summit-card-accent p-6 flex flex-col group"
+                >
                   <div className="flex items-center justify-between mb-5">
-                    <div className="w-10 h-10 rounded-lg bg-ember-50 border border-ember-200 text-ember-600 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-saffron-50 border border-saffron-200 text-saffron-600 flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
                       <Icon size={18} />
                     </div>
                     <span className="font-mono-code text-xs text-ink-muted">{pillar.code}</span>
                   </div>
-                  <h4 className="font-display text-lg font-bold text-ink mb-4">{pillar.title}</h4>
+                  <h4 className="font-display text-lg font-bold text-navy mb-4">{pillar.title}</h4>
                   <ul className="space-y-2.5 text-sm text-ink-secondary">
-                    {pillar.items.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <Check size={14} className="text-ember-600 shrink-0 mt-1" />
+                    {pillar.items.map((item, iIdx) => (
+                      <li key={iIdx} className="flex items-start gap-2">
+                        <Check size={14} className="text-indiaGreen-600 shrink-0 mt-1" />
                         <span className="leading-snug">{item}</span>
                       </li>
                     ))}
                   </ul>
-                </div>
+                </motion.div>
               );
             })}
           </div>
         </div>
 
         {/* Custom Partnership CTA Banner */}
-        <div className="rounded-xl bg-ink text-white p-8 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-ink">
-          <div className="max-w-2xl">
-            <span className="font-mono-code text-xs uppercase tracking-wider text-ember-500">
-              Custom Mandates
-            </span>
-            <h3 className="font-display text-2xl md:text-3xl font-bold mt-1">
-              Looking for a Custom Startup Pitch or Track Sponsorship?
-            </h3>
-            <p className="text-white/75 text-sm md:text-base mt-2">
-              Sponsor a dedicated Venture Pitch Room, Deep-Tech Masterclass, or Campus-to-Company Showcase tailored to your ecosystem goals.
-            </p>
-          </div>
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0.2, y: 40, scale: 0.98 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="rounded-xl bg-navy-deep text-white overflow-hidden border border-navy-deep"
+        >
+          <div className="tricolor-bar h-1 w-full" />
+          <div className="p-8 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="max-w-2xl">
+              <span className="font-mono-code text-xs uppercase tracking-wider text-saffron-400">
+                Custom Mandates
+              </span>
+              <h3 className="font-display text-2xl md:text-3xl font-bold mt-1">
+                Looking for a Custom Startup Pitch or Track Sponsorship?
+              </h3>
+              <p className="text-white/75 text-sm md:text-base mt-2">
+                Sponsor a dedicated Venture Pitch Room, Deep-Tech Masterclass, or Campus-to-Company Showcase tailored to your ecosystem goals.
+              </p>
+            </div>
 
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => handleSelectPlan('Custom Partnership Mandate')}
-              className="btn-tactile px-5 py-3 rounded-lg bg-ember-600 hover:bg-ember-700 text-white font-semibold text-sm inline-flex items-center gap-2"
-            >
-              <span>Request Custom Proposal</span>
-              <ArrowUpRight size={16} />
-            </button>
-            <a
-              href={whatsappSponsorUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-tactile px-5 py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 inline-flex items-center gap-2"
-            >
-              <MessageSquare size={16} />
-              <span>Chat on WhatsApp</span>
-            </a>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => handleSelectPlan('Custom Partnership Mandate')}
+                className="btn-tactile px-5 py-3 rounded-lg bg-saffron-600 hover:bg-saffron-700 text-white font-semibold text-sm inline-flex items-center gap-2"
+              >
+                <span>Request Custom Proposal</span>
+                <ArrowUpRight size={16} />
+              </button>
+              <a
+                href={whatsappSponsorUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-tactile px-5 py-3 rounded-lg bg-white/10 hover:bg-indiaGreen-600 text-white font-semibold text-sm border border-white/15 inline-flex items-center gap-2 transition-colors"
+              >
+                <MessageSquare size={16} />
+                <span>Chat on WhatsApp</span>
+              </a>
+            </div>
           </div>
-        </div>
+        </motion.div>
       </SectionWrapper>
     </div>
   );

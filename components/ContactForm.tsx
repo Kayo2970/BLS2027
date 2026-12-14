@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { WHATSAPP_NUMBER, GOOGLE_SCRIPT_URL } from '../constants';
@@ -15,6 +16,7 @@ const SUBJECT_OPTIONS = [
 
 const ContactForm: React.FC = () => {
   const location = useLocation();
+  const shouldReduceMotion = useReducedMotion();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -118,134 +120,143 @@ const ContactForm: React.FC = () => {
   };
 
   return (
-    <div className="summit-card p-6 sm:p-8 md:p-10">
-      <div className="mb-8 pb-6 border-b border-hairline">
-        <span className="font-mono-code text-xs uppercase tracking-wider text-ember-600 font-semibold">
-          Direct Inquiry
-        </span>
-        <h3 className="font-display text-2xl md:text-3xl font-bold text-ink mt-1">
-          Send Us a Message
-        </h3>
-        <p className="text-sm text-ink-secondary mt-2">
-          Submit your inquiry below. Your message is logged with our desk and opens WhatsApp for immediate follow-up.
-        </p>
-      </div>
-
-      {errorMsg && (
-        <div
-          role="alert"
-          className="mb-6 flex items-start gap-3 p-4 rounded-lg bg-ember-50 border border-ember-200 text-ember-900 text-sm"
-        >
-          <AlertCircle size={18} className="text-ember-600 shrink-0 mt-0.5" />
-          <span>{errorMsg}</span>
-        </div>
-      )}
-
-      {submitted && (
-        <div
-          role="status"
-          className="mb-6 flex items-start gap-3 p-4 rounded-lg bg-subtle border border-hairline-strong text-ink text-sm"
-        >
-          <CheckCircle2 size={18} className="text-ember-600 shrink-0 mt-0.5" />
-          <span>
-            Inquiry recorded and WhatsApp opened in a new tab. Our organizing team will respond shortly.
+    <motion.div
+      initial={shouldReduceMotion ? false : { opacity: 0.2, y: 40, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      className="summit-card summit-card-shimmer"
+    >
+      <div className="tricolor-bar h-1 w-full" />
+      <div className="p-6 sm:p-8 md:p-10">
+        <div className="mb-8 pb-6 border-b border-hairline">
+          <span className="font-mono-code text-xs uppercase tracking-wider text-saffron-600 font-semibold">
+            Direct Inquiry
           </span>
-        </div>
-      )}
-
-      <form className="space-y-5" onSubmit={handleSubmit} noValidate>
-        <div className="grid md:grid-cols-2 gap-5">
-          <div className="space-y-2">
-            <label htmlFor="contact-name" className="block text-sm font-semibold text-ink">
-              Full Name
-            </label>
-            <input
-              id="contact-name"
-              type="text"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              className="w-full px-4 py-3 rounded-lg bg-canvas border border-hairline text-ink placeholder:text-ink-muted focus:outline-none focus:border-ember-600 focus:ring-2 focus:ring-ember-600/15 transition-all"
-              placeholder="Aarav Sharma"
-              required
-            />
-          </div>
-
-          <div className="space-y-2">
-            <label htmlFor="contact-email" className="block text-sm font-semibold text-ink">
-              Email Address
-            </label>
-            <input
-              id="contact-email"
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              className="w-full px-4 py-3 rounded-lg bg-canvas border border-hairline text-ink placeholder:text-ink-muted focus:outline-none focus:border-ember-600 focus:ring-2 focus:ring-ember-600/15 transition-all"
-              placeholder="aarav@venture.in"
-              required
-            />
-          </div>
+          <h3 className="font-display text-2xl md:text-3xl font-bold text-navy mt-1">
+            Send Us a Message
+          </h3>
+          <p className="text-sm text-ink-secondary mt-2">
+            Submit your inquiry below. Your message is logged with our desk and opens WhatsApp for immediate follow-up.
+          </p>
         </div>
 
-        <div className="space-y-2">
-          <label htmlFor="contact-subject" className="block text-sm font-semibold text-ink">
-            Inquiry Topic
-          </label>
-          <select
-            id="contact-subject"
-            name="subject"
-            value={formData.subject}
-            onChange={handleChange}
-            className="w-full px-4 py-3 rounded-lg bg-canvas border border-hairline text-ink focus:outline-none focus:border-ember-600 focus:ring-2 focus:ring-ember-600/15 transition-all"
+        {errorMsg && (
+          <div
+            role="alert"
+            className="mb-6 flex items-start gap-3 p-4 rounded-lg bg-saffron-50 border border-saffron-200 text-saffron-900 text-sm"
           >
-            {SUBJECT_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
+            <AlertCircle size={18} className="text-saffron-600 shrink-0 mt-0.5" />
+            <span>{errorMsg}</span>
+          </div>
+        )}
 
-        <div className="space-y-2">
-          <label htmlFor="contact-message" className="block text-sm font-semibold text-ink">
-            Message
-          </label>
-          <textarea
-            id="contact-message"
-            name="message"
-            value={formData.message}
-            onChange={handleChange}
-            rows={5}
-            className="w-full px-4 py-3 rounded-lg bg-canvas border border-hairline text-ink placeholder:text-ink-muted focus:outline-none focus:border-ember-600 focus:ring-2 focus:ring-ember-600/15 transition-all resize-y"
-            placeholder="Share your questions, startup showcase details, or partnership goals..."
-            required
-          />
-        </div>
+        {submitted && (
+          <div
+            role="status"
+            className="mb-6 flex items-start gap-3 p-4 rounded-lg bg-indiaGreen-50 border border-indiaGreen-200 text-indiaGreen-700 text-sm"
+          >
+            <CheckCircle2 size={18} className="text-indiaGreen-600 shrink-0 mt-0.5" />
+            <span>
+              Inquiry recorded and WhatsApp opened in a new tab. Our organizing team will respond shortly.
+            </span>
+          </div>
+        )}
 
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="btn-tactile w-full py-3.5 px-6 bg-ember-600 hover:bg-ember-700 text-white font-semibold rounded-lg flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
-        >
-          {isSubmitting ? (
-            <>
-              <span>Submitting Inquiry</span>
-              <Loader2 className="animate-spin" size={18} />
-            </>
-          ) : (
-            <>
-              <span>Send via WhatsApp &amp; Log Inquiry</span>
-              <Send size={18} />
-            </>
-          )}
-        </button>
+        <form className="space-y-5" onSubmit={handleSubmit} noValidate>
+          <div className="grid md:grid-cols-2 gap-5">
+            <div className="space-y-2">
+              <label htmlFor="contact-name" className="block text-sm font-semibold text-navy">
+                Full Name
+              </label>
+              <input
+                id="contact-name"
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                className="w-full px-4 py-3 rounded-lg bg-canvas border border-hairline text-navy placeholder:text-ink-muted focus:outline-none focus:border-saffron-600 focus:ring-2 focus:ring-saffron-600/15 transition-all"
+                placeholder="Aarav Sharma"
+                required
+              />
+            </div>
 
-        <p className="text-xs text-center text-ink-muted pt-1">
-          Submitting logs your request and opens WhatsApp to connect directly with our organizing desk.
-        </p>
-      </form>
-    </div>
+            <div className="space-y-2">
+              <label htmlFor="contact-email" className="block text-sm font-semibold text-navy">
+                Email Address
+              </label>
+              <input
+                id="contact-email"
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                className="w-full px-4 py-3 rounded-lg bg-canvas border border-hairline text-navy placeholder:text-ink-muted focus:outline-none focus:border-saffron-600 focus:ring-2 focus:ring-saffron-600/15 transition-all"
+                placeholder="aarav@venture.in"
+                required
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <label htmlFor="contact-subject" className="block text-sm font-semibold text-navy">
+              Inquiry Topic
+            </label>
+            <select
+              id="contact-subject"
+              name="subject"
+              value={formData.subject}
+              onChange={handleChange}
+              className="w-full px-4 py-3 rounded-lg bg-canvas border border-hairline text-navy focus:outline-none focus:border-saffron-600 focus:ring-2 focus:ring-saffron-600/15 transition-all"
+            >
+              {SUBJECT_OPTIONS.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="space-y-2">
+            <label htmlFor="contact-message" className="block text-sm font-semibold text-navy">
+              Message
+            </label>
+            <textarea
+              id="contact-message"
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              rows={5}
+              className="w-full px-4 py-3 rounded-lg bg-canvas border border-hairline text-navy placeholder:text-ink-muted focus:outline-none focus:border-saffron-600 focus:ring-2 focus:ring-saffron-600/15 transition-all resize-y"
+              placeholder="Share your questions, startup showcase details, or partnership goals..."
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="btn-tactile w-full py-3.5 px-6 bg-saffron-600 hover:bg-saffron-700 text-white font-semibold rounded-lg flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            {isSubmitting ? (
+              <>
+                <span>Submitting Inquiry</span>
+                <Loader2 className="animate-spin" size={18} />
+              </>
+            ) : (
+              <>
+                <span>Send via WhatsApp &amp; Log Inquiry</span>
+                <Send size={18} />
+              </>
+            )}
+          </button>
+
+          <p className="text-xs text-center text-ink-muted pt-1">
+            Submitting logs your request and opens WhatsApp to connect directly with our organizing desk.
+          </p>
+        </form>
+      </div>
+    </motion.div>
   );
 };
 
