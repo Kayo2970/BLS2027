@@ -602,32 +602,46 @@ export const PARTNERS = {
 
 export const PAST_INITIATIVES = [
   {
-    title: 'LEADS Next Gen Centre Inauguration',
-    year: '2025',
+    title: 'Bharat Lead Summit 2026',
+    year: '2026',
     description:
-      'Formally opened by Dr. C. N. Manjunath and Mr. Ramanan Ramanathan under Sankalp Se Siddhi, inducting the student leadership council with 100+ delegates.',
-    image: '/images/gallery/g1.webp',
+      'Flagship national summit at Ramaiah University convening founders, policymakers, and industry pioneers on sustainable growth and Viksit Bharat 2047.',
+    image: '/images/events/bls-2026.jpg',
+  },
+  {
+    title: 'India AI Impact Summit 2026 Pre-Summit Roundtable',
+    year: '2026',
+    description:
+      'High-level roundtable on responsible AI deployment, sovereign digital infrastructure, and startup readiness ahead of the India AI Impact Summit.',
+    image: '/images/events/india-ai-presummit-2026.jpg',
+  },
+  {
+    title: 'Anvaya Innovation Summit 2026',
+    year: '2026',
+    description:
+      'Interdisciplinary innovation and venture showcase connecting campus builders, deep-tech mentors, and ecosystem partners.',
+    image: '/images/events/anvaya-2026.webp',
+  },
+  {
+    title: 'FKCCI Global MSME Conclave 2026',
+    year: '2026',
+    description:
+      'Delegates explored Industry 4.0 automation, cash-flow mastery, IPO readiness, and direct vendor-to-corporate buyer networks at Palace Grounds.',
+    image: '/images/events/fkcci-msme-2026.webp',
   },
   {
     title: 'National Leadership Day & Badging Ceremony',
     year: '2026',
     description:
       'Official induction of the LEADS Advisory & Core Council by Padmashree Awardee Dr. Vijayalakshmi Deshmane alongside BCIC and NHRD leaders.',
-    image: '/images/gallery/g2.webp',
+    image: '/images/events/national-leadership-day-2026.webp',
   },
   {
-    title: 'FKCCI Global MSME Conclave',
+    title: 'Catalyst Insight Leadership Talk Series 9.0',
     year: '2026',
     description:
-      'Delegates explored Industry 4.0 automation, cash-flow mastery, IPO readiness, and direct vendor-to-corporate buyer networks at Palace Grounds.',
-    image: '/images/gallery/g3.webp',
-  },
-  {
-    title: 'Catalyst Insight Leadership Talk Series',
-    year: '2025-26',
-    description:
-      'Flagship speaker series featuring founders and enterprise leaders on breaking barriers, AI-era leadership, and venture execution.',
-    image: '/images/gallery/g4.webp',
+      'Latest edition of the flagship speaker series featuring founders and enterprise leaders on breaking barriers, AI-era leadership, and venture execution.',
+    image: '/images/events/catalyst-insight-9.webp',
   },
 ];
 
