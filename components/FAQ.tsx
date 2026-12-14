@@ -16,7 +16,9 @@ const FAQItem: React.FC<{
   return (
     <div
       className={`summit-card summit-card-shimmer transition-colors ${
-        isOpen ? 'border-saffron-600 ring-1 ring-saffron-600/20' : 'summit-card-accent'
+        isOpen
+          ? 'border-saffron-600 ring-1 ring-saffron-600/20 dark:border-saffron-400/70 dark:ring-saffron-400/25'
+          : 'summit-card-accent'
       }`}
     >
       <button
@@ -29,7 +31,7 @@ const FAQItem: React.FC<{
           <span
             className={`font-mono-code text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors ${
               isOpen
-                ? 'bg-saffron-50 text-saffron-700 border-saffron-200'
+                ? 'bg-saffron-50 text-saffron-700 border-saffron-200 dark:bg-saffron-400/15 dark:text-orange-300 dark:border-saffron-400/30'
                 : 'bg-subtle text-ink-muted border-hairline'
             }`}
           >
@@ -37,7 +39,9 @@ const FAQItem: React.FC<{
           </span>
           <span
             className={`font-display text-lg font-bold transition-colors ${
-              isOpen ? 'text-saffron-600' : 'text-navy group-hover:text-saffron-600'
+              isOpen
+                ? 'text-saffron-600 dark:text-saffron-400'
+                : 'text-ink group-hover:text-saffron-600 dark:group-hover:text-saffron-400'
             }`}
           >
             {item.question}
@@ -48,7 +52,7 @@ const FAQItem: React.FC<{
           className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-105 ${
             isOpen
               ? 'bg-saffron-600 text-white'
-              : 'bg-subtle text-ink-secondary group-hover:bg-navy group-hover:text-white'
+              : 'bg-subtle text-ink-secondary group-hover:bg-navy dark:group-hover:bg-saffron-600 group-hover:text-white'
           }`}
         >
           {isOpen ? <Minus size={16} /> : <Plus size={16} />}
@@ -94,11 +98,11 @@ const FAQ: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-surface border border-hairline rounded-full text-xs font-mono-code font-medium text-ink-secondary uppercase tracking-wider mb-4">
-                <HelpCircle size={14} className="text-saffron-600" />
+                <HelpCircle size={14} className="text-saffron-600 dark:text-saffron-400" />
                 Information Desk
               </div>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-navy">
-                Frequently Asked <span className="text-saffron-600">Questions</span>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
+                Frequently Asked <span className="text-saffron-600 dark:text-saffron-400">Questions</span>
               </h2>
             </div>
             <p className="text-ink-secondary max-w-md text-base">
@@ -122,7 +126,7 @@ const FAQ: React.FC = () => {
             <span>Still have a specific question for the organizing team?</span>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-1.5 font-semibold text-saffron-600 hover:text-saffron-700 transition-colors"
+              className="inline-flex items-center gap-1.5 font-semibold text-saffron-600 hover:text-saffron-700 dark:text-saffron-400 dark:hover:text-orange-300 transition-colors"
             >
               Contact our desk <ArrowRight size={15} />
             </Link>

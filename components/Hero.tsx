@@ -28,6 +28,9 @@ const getTimeLeft = () => {
 const Hero: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
   const [countdown, setCountdown] = useState(getTimeLeft);
+  const [isDark, setIsDark] = useState<boolean>(() =>
+    typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+  );
   const tickerLoop = [...EVENT_TICKER_ITEMS, ...EVENT_TICKER_ITEMS];
 
   useEffect(() => {
@@ -35,22 +38,36 @@ const Hero: React.FC = () => {
     return () => window.clearInterval(id);
   }, []);
 
+  useEffect(() => {
+    const root = document.documentElement;
+    const syncTheme = () => setIsDark(root.classList.contains('dark'));
+    syncTheme();
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(root, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="min-h-[100dvh] flex flex-col justify-between bg-white bg-grid-architectural pt-20 md:pt-24 relative overflow-hidden">
+    <section className="min-h-[100dvh] flex flex-col justify-between bg-surface dark:bg-canvas bg-grid-architectural pt-20 md:pt-24 relative overflow-hidden">
       {/* Indian Tricolor WebGL2 Aurora Hero Background */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
         <Aurora
-          colorStops={['#FF9933', '#FFFFFF', '#FFFFFF', '#FFFFFF', '#138808']}
+          colorStops={
+            isDark
+              ? ['#FF9933', '#1E3A8A', '#0B1A4A', '#1E3A8A', '#138808']
+              : ['#FF9933', '#FFFFFF', '#FFFFFF', '#FFFFFF', '#138808']
+          }
           amplitude={1.1}
           blend={0.55}
           height={0.62}
           speed={0.9}
-          glow={0.65}
+          glow={isDark ? 0.5 : 0.65}
+          brightness={isDark ? 0.85 : 1}
           layers={2}
-          opacity={0.85}
-          lightMode={true}
+          opacity={isDark ? 0.55 : 0.85}
+          lightMode={!isDark}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-white/55 to-white/85 md:from-transparent md:via-white/20 md:to-white/45" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-white/55 to-white/85 md:from-transparent md:via-white/20 md:to-white/45 dark:from-[#060E2B]/35 dark:via-[#060E2B]/60 dark:to-[#060E2B]/90 md:dark:from-[#060E2B]/15 md:dark:via-[#060E2B]/40 md:dark:to-[#060E2B]/75" />
       </div>
 
       <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex items-center py-10 md:py-14 relative z-10">
@@ -62,8 +79,8 @@ const Hero: React.FC = () => {
             transition={{ duration: 0.65, ease: POWER3_OUT }}
             className="lg:col-span-7"
           >
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-saffron-50 border border-saffron-200 text-saffron-700 font-mono-code text-xs uppercase tracking-wider mb-6">
-              <span className="w-2 h-2 rounded-full bg-indiaGreen-500 animate-pulse" />
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-saffron-50 border border-saffron-200 text-saffron-700 dark:bg-saffron-400/15 dark:border-saffron-400/30 dark:text-orange-300 font-mono-code text-xs uppercase tracking-wider mb-6">
+              <span className="w-2 h-2 rounded-full bg-indiaGreen-500 dark:bg-emerald-400 animate-pulse" />
               <span>Theme 2027: {SUMMIT_META.theme}</span>
             </div>
 
@@ -76,7 +93,7 @@ const Hero: React.FC = () => {
                 letterSpacing={-0.03}
                 align="left"
                 tricolor={true}
-                accentColor="#C84B00"
+                accentColor={isDark ? '#FF9933' : '#C84B00'}
                 reveal="letter"
                 dashLength={4}
                 dashGap={2}
@@ -89,7 +106,7 @@ const Hero: React.FC = () => {
               />
             </div>
 
-            <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-navy leading-tight tracking-tight mb-5">
+            <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-ink leading-tight tracking-tight mb-5">
               Scale for the World.
             </h1>
 
@@ -101,14 +118,14 @@ const Hero: React.FC = () => {
             <div className="mb-8 inline-flex flex-col gap-2.5 p-4 rounded-xl bg-surface/90 backdrop-blur-md border border-hairline shadow-ink-sm">
               <div className="flex items-center justify-between gap-4 font-mono-code text-[11px] uppercase tracking-wider text-ink-muted">
                 <span>Countdown to Summit Launch</span>
-                <span className="text-saffron-600 font-semibold">Feb 11, 2027</span>
+                <span className="text-saffron-600 dark:text-saffron-400 font-semibold">Feb 11, 2027</span>
               </div>
               <div className="grid grid-cols-4 gap-3 sm:gap-4">
                 {[
-                  { label: 'Days', value: countdown.days, color: '#C84B00' },
-                  { label: 'Hours', value: countdown.hours, color: '#0B1F5C' },
-                  { label: 'Mins', value: countdown.minutes, color: '#0B1F5C' },
-                  { label: 'Secs', value: countdown.seconds, color: '#138808' },
+                  { label: 'Days', value: countdown.days, color: isDark ? '#FF9933' : '#C84B00' },
+                  { label: 'Hours', value: countdown.hours, color: isDark ? '#F1F5FF' : '#0B1F5C' },
+                  { label: 'Mins', value: countdown.minutes, color: isDark ? '#F1F5FF' : '#0B1F5C' },
+                  { label: 'Secs', value: countdown.seconds, color: isDark ? '#34D399' : '#138808' },
                 ].map(unit => (
                   <div
                     key={unit.label}
@@ -143,7 +160,7 @@ const Hero: React.FC = () => {
 
               <Link
                 to="/summit"
-                className="btn-tactile inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-surface border border-hairline-strong hover:border-navy text-navy font-semibold text-base shadow-ink-sm"
+                className="btn-tactile inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-surface border border-hairline-strong hover:border-navy dark:hover:border-saffron-400 text-ink font-semibold text-base shadow-ink-sm"
               >
                 <span>Explore Summit Agenda</span>
               </Link>
@@ -152,7 +169,7 @@ const Hero: React.FC = () => {
                 href={BROCHURE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold text-ink-secondary hover:text-saffron-600 transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold text-ink-secondary hover:text-saffron-600 dark:hover:text-saffron-400 transition-colors"
               >
                 <FileText className="w-4 h-4" />
                 <span>Summit Brochure</span>
@@ -161,15 +178,15 @@ const Hero: React.FC = () => {
 
             <div className="pt-6 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-ink-secondary">
               <div className="flex items-start gap-2.5">
-                <Calendar className="w-4 h-4 text-saffron-600 shrink-0 mt-0.5" />
+                <Calendar className="w-4 h-4 text-saffron-600 dark:text-saffron-400 shrink-0 mt-0.5" />
                 <span>{SUMMIT_META.dates}</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-indiaGreen-600 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-indiaGreen-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                 <span>{SUMMIT_META.venue}</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <Building2 className="w-4 h-4 text-navy shrink-0 mt-0.5" />
+                <Building2 className="w-4 h-4 text-ink shrink-0 mt-0.5" />
                 <span>{SUMMIT_META.organizer}</span>
               </div>
             </div>
@@ -187,7 +204,7 @@ const Hero: React.FC = () => {
               <div className="p-5 sm:p-6">
                 <div className="flex items-center justify-between border-b border-hairline pb-3.5 mb-4 font-mono-code text-xs text-ink-muted">
                   <span>BLS // 2027 VENTURE INDEX</span>
-                  <span className="text-indiaGreen-600 font-semibold">BENGALURU, IN</span>
+                  <span className="text-indiaGreen-600 dark:text-emerald-400 font-semibold">BENGALURU, IN</span>
                 </div>
 
                 <div className="relative rounded-xl overflow-hidden border border-hairline mb-5 aspect-[16/9] bg-subtle group">
@@ -196,7 +213,7 @@ const Hero: React.FC = () => {
                     alt="Bharat Lead Summit 2027 Entrepreneurship Conclave"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-navy-deep/90 text-white font-mono-code text-[11px] tracking-wider uppercase">
+                  <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-navy-deep/90 dark:bg-[#060E2B]/90 dark:border dark:border-blue-400/30 text-white font-mono-code text-[11px] tracking-wider uppercase">
                     RUAS Flagship Conclave
                   </div>
                 </div>
@@ -211,12 +228,14 @@ const Hero: React.FC = () => {
                         <div className="flex items-center gap-2.5">
                           <span
                             className={`font-mono-code text-[11px] font-semibold ${
-                              idx % 2 === 0 ? 'text-saffron-600' : 'text-indiaGreen-600'
+                              idx % 2 === 0
+                                ? 'text-saffron-600 dark:text-saffron-400'
+                                : 'text-indiaGreen-600 dark:text-emerald-400'
                             }`}
                           >
                             {track.code}
                           </span>
-                          <span className="font-display font-bold text-sm text-navy truncate">
+                          <span className="font-display font-bold text-sm text-ink truncate">
                             {track.name}
                           </span>
                         </div>
@@ -230,7 +249,7 @@ const Hero: React.FC = () => {
                   <span className="text-ink-muted font-mono-code">4 DEDICATED TRACKS</span>
                   <Link
                     to="/summit#agenda"
-                    className="inline-flex items-center gap-1.5 text-saffron-600 hover:text-saffron-700 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-saffron-600 hover:text-saffron-700 dark:text-saffron-400 dark:hover:text-orange-300 transition-colors"
                   >
                     <span>View Full Schedule</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -253,7 +272,7 @@ const Hero: React.FC = () => {
               <span>{item}</span>
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  idx % 2 === 0 ? 'bg-saffron-400' : 'bg-indiaGreen-500'
+                  idx % 2 === 0 ? 'bg-saffron-400' : 'bg-indiaGreen-500 dark:bg-emerald-400'
                 }`}
               />
             </div>

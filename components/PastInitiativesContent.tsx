@@ -24,11 +24,11 @@ const PastInitiativesContent: React.FC = () => {
         <div>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-widest text-saffron-600 mb-2">
+              <span className="inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-widest text-saffron-600 dark:text-saffron-400 mb-2">
                 <History className="w-3.5 h-3.5" />
                 Institutional Track Record
               </span>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-navy">
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
                 Flagship Conclaves &amp; Meets
               </h2>
             </div>
@@ -60,7 +60,9 @@ const PastInitiativesContent: React.FC = () => {
                     />
                     <span
                       className={`absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-surface/95 backdrop-blur-sm border border-hairline font-mono-code text-xs font-semibold ${
-                        isGreen ? 'text-indiaGreen-600' : 'text-saffron-600'
+                        isGreen
+                          ? 'text-indiaGreen-600 dark:text-emerald-400'
+                          : 'text-saffron-600 dark:text-saffron-400'
                       }`}
                     >
                       {item.year}
@@ -68,7 +70,7 @@ const PastInitiativesContent: React.FC = () => {
                   </div>
                   <div className="p-6 flex-1 flex flex-col justify-between">
                     <div>
-                      <h3 className="font-display text-xl md:text-2xl font-bold text-navy mb-2">
+                      <h3 className="font-display text-xl md:text-2xl font-bold text-ink mb-2">
                         {item.title}
                       </h3>
                       <p className="text-sm text-ink-secondary leading-relaxed">
@@ -86,14 +88,14 @@ const PastInitiativesContent: React.FC = () => {
         <div className="pt-12 border-t border-hairline">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
-              <h2 className="font-display text-2xl md:text-3xl font-bold text-navy">
+              <h2 className="font-display text-2xl md:text-3xl font-bold text-ink">
                 Milestone Conferences
               </h2>
               <p className="text-sm text-ink-secondary mt-1">
                 Major academic and entrepreneurial convenings delivered by the LEADS Next Gen Centre.
               </p>
             </div>
-            <span className="font-mono-code text-xs text-indiaGreen-600 font-semibold uppercase tracking-wider">
+            <span className="font-mono-code text-xs text-indiaGreen-600 dark:text-emerald-400 font-semibold uppercase tracking-wider">
               0{LEGACY_STATS.length} Flagship Editions
             </span>
           </div>
@@ -114,12 +116,14 @@ const PastInitiativesContent: React.FC = () => {
                 >
                   <span
                     className={`font-mono-code text-2xl font-bold mb-4 ${
-                      isGreen ? 'text-indiaGreen-600' : 'text-saffron-600'
+                      isGreen
+                        ? 'text-indiaGreen-600 dark:text-emerald-400'
+                        : 'text-saffron-600 dark:text-saffron-400'
                     }`}
                   >
                     {stat.count}
                   </span>
-                  <h3 className="font-display text-base font-bold text-navy leading-snug">
+                  <h3 className="font-display text-base font-bold text-ink leading-snug">
                     {stat.event}
                   </h3>
                 </motion.div>
@@ -141,11 +145,11 @@ const PastInitiativesContent: React.FC = () => {
             <div className="p-6 md:p-10">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 pb-6 border-b border-hairline">
                 <div>
-                  <div className="inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-widest text-saffron-600 mb-2">
+                  <div className="inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-widest text-saffron-600 dark:text-saffron-400 mb-2">
                     <Layers className="w-3.5 h-3.5" />
                     Continuous Programming
                   </div>
-                  <h2 className="font-display text-2xl md:text-3xl font-bold text-navy">
+                  <h2 className="font-display text-2xl md:text-3xl font-bold text-ink">
                     Year-Round Venture &amp; Leadership Series
                   </h2>
                 </div>
@@ -162,12 +166,12 @@ const PastInitiativesContent: React.FC = () => {
                 {ADDITIONAL_INITIATIVES.map((initiative, idx) => (
                   <div
                     key={initiative}
-                    className="px-4 py-3.5 rounded-lg bg-canvas border border-hairline flex items-center gap-3 hover:border-indiaGreen-500 transition-colors"
+                    className="px-4 py-3.5 rounded-lg bg-canvas border border-hairline flex items-center gap-3 hover:border-indiaGreen-500 dark:hover:border-emerald-400 transition-colors"
                   >
-                    <span className="font-mono-code text-xs font-semibold text-indiaGreen-600 shrink-0">
+                    <span className="font-mono-code text-xs font-semibold text-indiaGreen-600 dark:text-emerald-400 shrink-0">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
-                    <span className="text-sm font-semibold text-navy leading-snug">
+                    <span className="text-sm font-semibold text-ink leading-snug">
                       {initiative}
                     </span>
                   </div>

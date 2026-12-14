@@ -22,7 +22,7 @@ const Home: React.FC = () => {
       <SocialWall />
 
       {/* Final Architectural Tricolor CTA */}
-      <section className="bg-navy-deep text-white relative overflow-hidden">
+      <section className="bg-navy-deep dark:bg-[#0B1A4A] text-white relative overflow-hidden">
         <div className="tricolor-bar h-1.5 w-full" />
         <div
           className="absolute inset-0 opacity-15 pointer-events-none"
@@ -36,7 +36,7 @@ const Home: React.FC = () => {
           <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-5">
             Ready to Build What&apos;s Next?
           </h2>
-          <p className="text-base sm:text-lg text-white/80 max-w-2xl mx-auto mb-9 leading-relaxed">
+          <p className="text-base sm:text-lg text-white/85 max-w-2xl mx-auto mb-9 leading-relaxed">
             Join 100+ founders, venture investors, and ecosystem builders at{' '}
             {SUMMIT_META.title} in Bengaluru.
           </p>
@@ -50,7 +50,7 @@ const Home: React.FC = () => {
             </Link>
             <Link
               to="/sponsorship"
-              className="btn-tactile inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/25 hover:border-indiaGreen-500 text-white font-semibold text-base"
+              className="btn-tactile inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/25 hover:border-indiaGreen-500 dark:hover:border-emerald-400 text-white font-semibold text-base"
             >
               <span>Partner With Us</span>
             </Link>

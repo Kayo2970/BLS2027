@@ -57,30 +57,30 @@ const ContactPage: React.FC = () => {
               {/* Phone Desk */}
               <div className="summit-card summit-card-shimmer summit-card-accent p-6 group">
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-lg bg-saffron-50 border border-saffron-200 text-saffron-600 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+                  <div className="w-11 h-11 rounded-lg bg-saffron-50 border border-saffron-200 dark:bg-saffron-400/15 dark:border-saffron-400/30 text-saffron-600 dark:text-saffron-400 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
                     <Phone size={20} />
                   </div>
                   <div className="flex-grow">
                     <span className="font-mono-code text-[11px] uppercase tracking-wider text-ink-muted">
                       Organizing Desk
                     </span>
-                    <h4 className="font-display font-bold text-lg text-navy mt-0.5">Call Us</h4>
+                    <h4 className="font-display font-bold text-lg text-ink mt-0.5">Call Us</h4>
                     <div className="mt-2 space-y-1 font-mono-code text-sm text-ink-secondary">
                       <a
                         href="tel:+919110673919"
-                        className="block hover:text-saffron-600 transition-colors"
+                        className="block hover:text-saffron-600 dark:hover:text-saffron-400 transition-colors"
                       >
                         +91 91106 73919
                       </a>
                       <a
                         href="tel:+918018375553"
-                        className="block hover:text-saffron-600 transition-colors"
+                        className="block hover:text-saffron-600 dark:hover:text-saffron-400 transition-colors"
                       >
                         +91 80183 75553
                       </a>
                       <a
                         href="tel:+917899293097"
-                        className="block hover:text-saffron-600 transition-colors"
+                        className="block hover:text-saffron-600 dark:hover:text-saffron-400 transition-colors"
                       >
                         +91 78992 93097
                       </a>
@@ -96,14 +96,14 @@ const ContactPage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="summit-card summit-card-shimmer summit-card-green p-6 flex items-start gap-4 group block"
               >
-                <div className="w-11 h-11 rounded-lg bg-indiaGreen-50 border border-indiaGreen-200 text-indiaGreen-600 group-hover:bg-indiaGreen-600 group-hover:text-white group-hover:border-indiaGreen-600 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                <div className="w-11 h-11 rounded-lg bg-indiaGreen-50 border border-indiaGreen-200 dark:bg-emerald-400/15 dark:border-emerald-400/30 text-indiaGreen-600 dark:text-emerald-400 group-hover:bg-indiaGreen-600 dark:group-hover:bg-emerald-600 group-hover:text-white group-hover:border-indiaGreen-600 dark:group-hover:border-emerald-500 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
                   <MessageSquare size={20} />
                 </div>
                 <div className="flex-grow">
                   <span className="font-mono-code text-[11px] uppercase tracking-wider text-ink-muted">
                     Instant Desk
                   </span>
-                  <h4 className="font-display font-bold text-lg text-navy mt-0.5">
+                  <h4 className="font-display font-bold text-lg text-ink mt-0.5">
                     WhatsApp Concierge
                   </h4>
                   <p className="text-sm text-ink-secondary mt-1">
@@ -112,7 +112,7 @@ const ContactPage: React.FC = () => {
                 </div>
                 <ExternalLink
                   size={15}
-                  className="text-ink-muted group-hover:text-indiaGreen-600 shrink-0 mt-1 transition-colors"
+                  className="text-ink-muted group-hover:text-indiaGreen-600 dark:group-hover:text-emerald-400 shrink-0 mt-1 transition-colors"
                 />
               </a>
 
@@ -121,36 +121,36 @@ const ContactPage: React.FC = () => {
                 href={`mailto:${CONTACT_EMAIL}`}
                 className="summit-card summit-card-shimmer summit-card-accent p-6 flex items-start gap-4 group block"
               >
-                <div className="w-11 h-11 rounded-lg bg-subtle border border-hairline text-navy group-hover:bg-saffron-600 group-hover:text-white group-hover:border-saffron-600 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                <div className="w-11 h-11 rounded-lg bg-subtle border border-hairline text-ink group-hover:bg-saffron-600 group-hover:text-white group-hover:border-saffron-600 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
                   <Mail size={20} />
                 </div>
                 <div className="flex-grow min-w-0">
                   <span className="font-mono-code text-[11px] uppercase tracking-wider text-ink-muted">
                     Official Email
                   </span>
-                  <h4 className="font-display font-bold text-lg text-navy mt-0.5">Email Us</h4>
-                  <p className="text-sm text-ink-secondary mt-1 truncate group-hover:text-navy transition-colors">
+                  <h4 className="font-display font-bold text-lg text-ink mt-0.5">Email Us</h4>
+                  <p className="text-sm text-ink-secondary mt-1 truncate group-hover:text-ink transition-colors">
                     {CONTACT_EMAIL}
                   </p>
                 </div>
                 <ExternalLink
                   size={15}
-                  className="text-ink-muted group-hover:text-saffron-600 shrink-0 mt-1 transition-colors"
+                  className="text-ink-muted group-hover:text-saffron-600 dark:group-hover:text-saffron-400 shrink-0 mt-1 transition-colors"
                 />
               </a>
 
               {/* Venue Location */}
               <div id="location" className="summit-card summit-card-shimmer p-6 scroll-mt-24 group">
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-lg bg-subtle border border-hairline text-navy flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+                  <div className="w-11 h-11 rounded-lg bg-subtle border border-hairline text-ink flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
                     <MapPin size={20} />
                   </div>
                   <div>
                     <span className="font-mono-code text-[11px] uppercase tracking-wider text-ink-muted">
                       Summit Venue
                     </span>
-                    <h4 className="font-display font-bold text-lg text-navy mt-0.5">Visit Us</h4>
-                    <p className="text-sm font-semibold text-navy mt-1.5">{SUMMIT_META.venue}</p>
+                    <h4 className="font-display font-bold text-lg text-ink mt-0.5">Visit Us</h4>
+                    <p className="text-sm font-semibold text-ink mt-1.5">{SUMMIT_META.venue}</p>
                     <p className="text-sm text-ink-secondary mt-1 leading-relaxed">
                       {SUMMIT_META.city}
                     </p>
@@ -159,14 +159,14 @@ const ContactPage: React.FC = () => {
               </div>
 
               {/* Social Channels */}
-              <div className="rounded-xl bg-navy-deep text-white overflow-hidden border border-navy-deep">
+              <div className="rounded-xl bg-navy-deep dark:bg-[#0D1F5C] text-white overflow-hidden border border-navy-deep dark:border-[#243E8F]">
                 <div className="tricolor-bar h-1 w-full" />
                 <div className="p-7">
                   <span className="font-mono-code text-[11px] uppercase tracking-wider text-saffron-400">
                     Community Channels
                   </span>
                   <h4 className="font-display font-bold text-xl mt-1 mb-2">Follow BLS 2027</h4>
-                  <p className="text-sm text-white/75 mb-5">
+                  <p className="text-sm text-white/80 mb-5">
                     Real-time updates on founder keynotes, pitch slots, and speaker announcements.
                   </p>
                   <div className="flex flex-wrap gap-2.5">

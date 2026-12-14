@@ -7,6 +7,7 @@ import BackToTop from './components/BackToTop';
 import MagicBentoEffect from './components/MagicBentoEffect';
 import SplashCursor from './components/SplashCursor';
 import Analytics from './components/Analytics';
+import { ThemeProvider, useTheme } from './components/ThemeContext';
 
 // Pages
 import Home from './pages/Home';
@@ -28,6 +29,7 @@ const CHROMELESS_ROUTES = ['/designpro'];
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   const location = useLocation();
+  const { resolvedTheme } = useTheme();
   const isChromeless = CHROMELESS_ROUTES.includes(location.pathname);
   // Hide the global footer on the Contact page since it has its own contact info
   const showFooter = location.pathname !== '/contact' && !isChromeless;
@@ -43,7 +45,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   }
 
   return (
-    <div className="relative min-h-[100dvh] bg-canvas text-ink font-sans selection:bg-saffron-100 selection:text-saffron-900 overflow-x-clip flex flex-col">
+    <div className="relative min-h-[100dvh] bg-canvas text-ink font-sans selection:bg-saffron-100 selection:text-saffron-900 dark:selection:bg-saffron-400/25 dark:selection:text-saffron-100 overflow-x-clip flex flex-col">
       <SplashCursor
         colors={['#10b981', '#ffffff', '#f97316']}
         rainbow={false}
@@ -57,6 +59,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         momentum={0.7}
         glow={0.14}
         quality="high"
+        theme={resolvedTheme}
         contained
       />
       <ScrollToTop />
@@ -76,7 +79,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 
 function App() {
   return (
-    <Router>
+    <ThemeProvider>
+      <Router>
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -90,6 +94,7 @@ function App() {
         </Routes>
       </Layout>
     </Router>
+    </ThemeProvider>
   );
 }
 

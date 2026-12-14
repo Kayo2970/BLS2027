@@ -30,17 +30,17 @@ const SpeakerCard: React.FC<{ speaker: SpeakerItem }> = ({ speaker }) => (
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${speaker.name} on LinkedIn`}
-          className="btn-tactile absolute top-3 right-3 w-8 h-8 rounded-lg bg-surface/90 backdrop-blur-sm border border-hairline flex items-center justify-center text-navy hover:bg-saffron-600 hover:text-white hover:border-saffron-600"
+          className="btn-tactile absolute top-3 right-3 w-8 h-8 rounded-lg bg-white/90 dark:bg-[#0B1A4A]/90 backdrop-blur-sm border border-hairline flex items-center justify-center text-ink hover:bg-saffron-600 hover:text-white hover:border-saffron-600"
         >
           <Linkedin className="w-4 h-4" />
         </a>
       )}
     </div>
     <div className="p-5">
-      <h4 className="font-display text-lg font-bold text-navy leading-snug">
+      <h4 className="font-display text-lg font-bold text-ink leading-snug">
         {speaker.name}
       </h4>
-      <p className="font-mono-code text-xs text-saffron-600 font-medium mt-1 leading-snug">
+      <p className="font-mono-code text-xs text-saffron-600 dark:text-saffron-400 font-medium mt-1 leading-snug">
         {speaker.title}
       </p>
       <p className="text-xs text-ink-muted mt-1 leading-snug">
@@ -100,7 +100,7 @@ const Speakers: React.FC = () => {
       <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-8 border-b border-hairline">
           <div>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-navy">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
               Advisory Board &amp; Speakers
             </h2>
             <p className="text-ink-secondary text-base mt-2 max-w-2xl">
@@ -124,7 +124,7 @@ const Speakers: React.FC = () => {
                 className={`btn-tactile px-3.5 py-2 rounded-lg text-xs font-mono-code font-semibold border transition-colors ${
                   filter === tab.key
                     ? 'bg-saffron-600 text-white border-saffron-600'
-                    : 'bg-canvas text-ink-secondary border-hairline hover:text-navy hover:border-navy'
+                    : 'bg-canvas text-ink-secondary border-hairline hover:text-ink hover:border-ink'
                 }`}
               >
                 {tab.label}
@@ -146,10 +146,10 @@ const Speakers: React.FC = () => {
             >
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
                 <div className="flex items-baseline gap-3">
-                  <span className="font-mono-code text-sm font-semibold text-indiaGreen-600">
+                  <span className="font-mono-code text-sm font-semibold text-indiaGreen-600 dark:text-emerald-400">
                     {group.code}
                   </span>
-                  <h3 className="font-display text-2xl font-bold text-navy">
+                  <h3 className="font-display text-2xl font-bold text-ink">
                     {group.title}
                   </h3>
                 </div>

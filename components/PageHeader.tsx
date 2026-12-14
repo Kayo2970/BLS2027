@@ -27,14 +27,14 @@ const PageHeader: React.FC<PageHeaderProps> = ({
           transition={{ duration: shouldReduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           {eyebrow && (
-            <p className="font-mono-code text-xs uppercase tracking-[0.16em] text-saffron-600 font-semibold mb-3 inline-flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-indiaGreen-500 inline-block" />
+            <p className="font-mono-code text-xs uppercase tracking-[0.16em] text-saffron-600 dark:text-saffron-400 font-semibold mb-3 inline-flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-indiaGreen-500 dark:bg-emerald-400 inline-block" />
               {eyebrow}
             </p>
           )}
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-navy tracking-tight mb-4">
+          <h1 className="font-display text-4xl md:text-5xl font-bold text-ink tracking-tight mb-4">
             {title}{' '}
-            {highlight && <span className="text-saffron-600">{highlight}</span>}
+            {highlight && <span className="text-saffron-600 dark:text-saffron-400">{highlight}</span>}
           </h1>
           <p className="text-lg md:text-xl text-ink-secondary max-w-2xl leading-relaxed">
             {subtitle}

@@ -20,8 +20,8 @@ const Legacy: React.FC = () => {
             transition={{ duration: 0.65, ease: POWER3_OUT }}
             className="lg:col-span-5"
           >
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy tracking-tight mb-4">
-              Built on a Proven <span className="text-indiaGreen-600">Track Record.</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink tracking-tight mb-4">
+              Built on a Proven <span className="text-indiaGreen-600 dark:text-emerald-400">Track Record.</span>
             </h2>
             <p className="text-base text-ink-secondary leading-relaxed mb-8">
               From international renewable energy conclaves to regional innovation meets,
@@ -30,7 +30,7 @@ const Legacy: React.FC = () => {
             </p>
             <Link
               to="/past-initiatives"
-              className="btn-tactile inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-navy hover:bg-navy-light text-white text-sm font-semibold shadow-ink-sm"
+              className="btn-tactile inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-navy hover:bg-navy-light dark:bg-[#16307D] dark:hover:bg-[#1E3A8A] dark:border dark:border-blue-400/30 text-white text-sm font-semibold shadow-ink-sm"
             >
               <span>Explore Past Initiatives</span>
               <ArrowRight className="w-4 h-4" />
@@ -53,12 +53,14 @@ const Legacy: React.FC = () => {
                   <div className="flex items-center gap-4 min-w-0">
                     <span
                       className={`font-mono-code text-xs font-semibold shrink-0 ${
-                        idx % 2 === 0 ? 'text-saffron-600' : 'text-indiaGreen-600'
+                        idx % 2 === 0
+                          ? 'text-saffron-600 dark:text-saffron-400'
+                          : 'text-indiaGreen-600 dark:text-emerald-400'
                       }`}
                     >
                       {item.count}
                     </span>
-                    <span className="font-display font-bold text-base text-navy truncate">
+                    <span className="font-display font-bold text-base text-ink truncate">
                       {item.event}
                     </span>
                   </div>

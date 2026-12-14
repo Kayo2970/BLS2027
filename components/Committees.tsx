@@ -31,17 +31,17 @@ const MemberCard: React.FC<{ member: CommitteeMember; compact?: boolean }> = ({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${member.name} on LinkedIn`}
-          className="btn-tactile absolute top-2.5 right-2.5 w-8 h-8 rounded-lg bg-surface/90 backdrop-blur-sm border border-hairline flex items-center justify-center text-navy hover:bg-saffron-600 hover:text-white hover:border-saffron-600"
+          className="btn-tactile absolute top-2.5 right-2.5 w-8 h-8 rounded-lg bg-white/90 dark:bg-[#0B1A4A]/90 backdrop-blur-sm border border-hairline flex items-center justify-center text-ink hover:bg-saffron-600 hover:text-white hover:border-saffron-600"
         >
           <Linkedin className="w-3.5 h-3.5" />
         </a>
       )}
     </div>
     <div className={compact ? 'p-4' : 'p-5'}>
-      <h4 className={`font-display font-bold text-navy leading-snug ${compact ? 'text-base' : 'text-lg'}`}>
+      <h4 className={`font-display font-bold text-ink leading-snug ${compact ? 'text-base' : 'text-lg'}`}>
         {member.name}
       </h4>
-      <p className="font-mono-code text-[11px] text-saffron-600 font-medium mt-1 leading-snug">
+      <p className="font-mono-code text-[11px] text-saffron-600 dark:text-saffron-400 font-medium mt-1 leading-snug">
         {member.role}
       </p>
       <p className="text-xs text-ink-muted mt-1 leading-snug">
@@ -102,7 +102,7 @@ const Committees: React.FC = () => {
       <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-8 border-b border-hairline">
           <div>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-navy">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
               Summit Committees
             </h2>
             <p className="text-ink-secondary text-base mt-2 max-w-2xl">
@@ -114,9 +114,9 @@ const Committees: React.FC = () => {
               <a
                 key={sec.id}
                 href={`#${sec.id}`}
-                className="btn-tactile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-hairline text-xs font-medium text-ink-secondary hover:text-navy hover:border-navy"
+                className="btn-tactile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-hairline text-xs font-medium text-ink-secondary hover:text-ink hover:border-ink"
               >
-                <span className="font-mono-code text-saffron-600">{sec.code}</span>
+                <span className="font-mono-code text-saffron-600 dark:text-saffron-400">{sec.code}</span>
                 {sec.title}
               </a>
             ))}
@@ -136,10 +136,10 @@ const Committees: React.FC = () => {
             >
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
                 <div className="flex items-baseline gap-3">
-                  <span className="font-mono-code text-sm font-semibold text-saffron-600">
+                  <span className="font-mono-code text-sm font-semibold text-saffron-600 dark:text-saffron-400">
                     {section.code}
                   </span>
-                  <h3 className="font-display text-2xl font-bold text-navy">
+                  <h3 className="font-display text-2xl font-bold text-ink">
                     {section.title}
                   </h3>
                 </div>

@@ -27,12 +27,12 @@ const Stats: React.FC = () => {
                 <span
                   className={`w-2 h-2 rounded-full transition-colors ${
                     idx % 2 === 0
-                      ? 'bg-hairline-strong group-hover:bg-saffron-600'
-                      : 'bg-hairline-strong group-hover:bg-indiaGreen-500'
+                      ? 'bg-hairline-strong group-hover:bg-saffron-600 dark:group-hover:bg-saffron-400'
+                      : 'bg-hairline-strong group-hover:bg-indiaGreen-500 dark:group-hover:bg-emerald-400'
                   }`}
                 />
               </div>
-              <div className="font-mono-code text-4xl sm:text-5xl font-semibold text-navy tracking-tight tabular-nums mb-2">
+              <div className="font-mono-code text-4xl sm:text-5xl font-semibold text-ink tracking-tight tabular-nums mb-2">
                 {stat.value}
               </div>
               <div className="text-sm font-medium text-ink-secondary">

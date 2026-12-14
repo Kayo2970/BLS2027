@@ -27,8 +27,8 @@ const Partners: React.FC<PartnersProps> = ({
       <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy tracking-tight mb-3">
-              Partners &amp; <span className="text-saffron-600">Ecosystem Network</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink tracking-tight mb-3">
+              Partners &amp; <span className="text-saffron-600 dark:text-saffron-400">Ecosystem Network</span>
             </h2>
             <p className="text-base text-ink-secondary max-w-2xl">
               Backed by institutional collaborators, national media, and industry organizations
@@ -37,7 +37,7 @@ const Partners: React.FC<PartnersProps> = ({
           </div>
           <Link
             to="/sponsorship"
-            className="btn-tactile inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-saffron-600 transition-colors shrink-0"
+            className="btn-tactile inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-saffron-600 dark:hover:text-saffron-400 transition-colors shrink-0"
           >
             <span>Become a Partner</span>
             <ArrowRight className="w-4 h-4" />
@@ -62,29 +62,29 @@ const Partners: React.FC<PartnersProps> = ({
                 <span className="font-mono-code text-[11px] uppercase tracking-wider text-ink-muted">
                   Institutional Collaborator
                 </span>
-                <div className="h-16 flex items-center justify-center">
+                <div className="h-16 w-full max-w-[200px] px-4 py-2 rounded-lg dark:bg-white/95 dark:shadow-sm flex items-center justify-center">
                   <img
                     src={partner.logo}
                     alt={partner.name}
-                    className="max-h-14 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
+                    className="max-h-12 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
-                <span className="text-xs font-semibold text-navy">{partner.name}</span>
+                <span className="text-xs font-semibold text-ink">{partner.name}</span>
               </div>
             ))}
 
             <div className="summit-card summit-card-shimmer summit-card-accent p-6 flex flex-col items-center justify-center text-center gap-4 group">
-              <span className="font-mono-code text-[11px] uppercase tracking-wider text-saffron-600 font-semibold">
+              <span className="font-mono-code text-[11px] uppercase tracking-wider text-saffron-600 dark:text-saffron-400 font-semibold">
                 Official Media Partner
               </span>
-              <div className="h-16 flex items-center justify-center">
+              <div className="h-16 w-full max-w-[200px] px-4 py-2 rounded-lg dark:bg-white/95 dark:shadow-sm flex items-center justify-center">
                 <img
                   src={PARTNERS.media.logo}
                   alt={PARTNERS.media.name}
                   className="max-h-12 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
-              <span className="text-xs font-semibold text-navy">{PARTNERS.media.name}</span>
+              <span className="text-xs font-semibold text-ink">{PARTNERS.media.name}</span>
             </div>
           </motion.div>
         )}
@@ -97,7 +97,7 @@ const Partners: React.FC<PartnersProps> = ({
             {PARTNERS.industry.map((org) => (
               <span
                 key={org}
-                className="px-4 py-2 rounded-lg bg-surface border border-hairline text-xs sm:text-sm font-medium text-ink-secondary hover:border-saffron-400 hover:text-navy transition-colors"
+                className="px-4 py-2 rounded-lg bg-surface border border-hairline text-xs sm:text-sm font-medium text-ink-secondary hover:border-saffron-400 hover:text-ink transition-colors"
               >
                 {org}
               </span>

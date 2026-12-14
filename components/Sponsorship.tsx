@@ -46,7 +46,7 @@ const SponsorshipCard: React.FC<SponsorshipCardProps> = ({
     <div
       className={`summit-card summit-card-shimmer p-7 flex flex-col justify-between h-full ${
         isHighlighted
-          ? 'border-saffron-600 ring-1 ring-saffron-600/20 summit-card-accent'
+          ? 'border-saffron-600 ring-1 ring-saffron-600/20 dark:border-saffron-400/70 dark:ring-saffron-400/25 summit-card-accent'
           : 'summit-card-accent'
       }`}
     >
@@ -56,7 +56,7 @@ const SponsorshipCard: React.FC<SponsorshipCardProps> = ({
             <span
               className={`inline-block px-3 py-1 rounded-lg text-xs font-mono-code font-semibold uppercase tracking-wider ${
                 isHighlighted
-                  ? 'bg-saffron-50 text-saffron-700 border border-saffron-200'
+                  ? 'bg-saffron-50 text-saffron-700 border border-saffron-200 dark:bg-saffron-400/15 dark:text-orange-300 dark:border-saffron-400/30'
                   : 'bg-subtle text-ink-secondary border border-hairline'
               }`}
             >
@@ -71,7 +71,7 @@ const SponsorshipCard: React.FC<SponsorshipCardProps> = ({
             )}
           </div>
 
-          <div className="font-mono-code text-3xl md:text-4xl font-bold text-navy tracking-tight">
+          <div className="font-mono-code text-3xl md:text-4xl font-bold text-ink tracking-tight">
             {price}
           </div>
           <p className="text-sm text-ink-secondary mt-2.5 leading-relaxed">{description}</p>
@@ -80,7 +80,7 @@ const SponsorshipCard: React.FC<SponsorshipCardProps> = ({
         <ul className="space-y-3 mb-8">
           {features.map((feature, idx) => (
             <li key={idx} className="flex items-start gap-2.5 text-sm text-ink-secondary">
-              <Check size={15} className="text-indiaGreen-600 shrink-0 mt-0.5" />
+              <Check size={15} className="text-indiaGreen-600 dark:text-emerald-400 shrink-0 mt-0.5" />
               <span className="leading-snug">{feature}</span>
             </li>
           ))}
@@ -93,7 +93,7 @@ const SponsorshipCard: React.FC<SponsorshipCardProps> = ({
         className={`btn-tactile w-full py-3.5 px-4 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-colors ${
           isHighlighted
             ? 'bg-saffron-600 hover:bg-saffron-700 text-white'
-            : 'bg-navy hover:bg-saffron-600 text-white'
+            : 'bg-navy hover:bg-saffron-600 dark:bg-[#16307D] dark:hover:bg-saffron-600 dark:border dark:border-blue-400/30 text-white'
         }`}
       >
         <span>Inquire for {name}</span>
@@ -172,10 +172,10 @@ const Sponsorship: React.FC = () => {
         >
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-surface border border-hairline rounded-full text-xs font-mono-code font-medium text-ink-secondary uppercase tracking-wider mb-4">
-              <ShieldCheck size={14} className="text-saffron-600" />
+              <ShieldCheck size={14} className="text-saffron-600 dark:text-saffron-400" />
               Partnership Matrix 2027
             </div>
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-navy tracking-tight">
+            <h2 className="font-display text-3xl md:text-5xl font-bold text-ink tracking-tight">
               Invest in India&apos;s Next{' '}
               <span className="tricolor-gradient-text">Venture Builders</span>
             </h2>
@@ -189,16 +189,16 @@ const Sponsorship: React.FC = () => {
               href={BROCHURE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-tactile inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface border border-hairline-strong hover:border-navy text-navy font-semibold text-sm"
+              className="btn-tactile inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface border border-hairline-strong hover:border-navy dark:hover:border-blue-400 text-ink font-semibold text-sm"
             >
-              <FileDown size={17} className="text-saffron-600" />
+              <FileDown size={17} className="text-saffron-600 dark:text-saffron-400" />
               <span>Download Brochure</span>
             </a>
             <a
               href={whatsappSponsorUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-tactile inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-indiaGreen-600 hover:bg-indiaGreen-700 text-white font-semibold text-sm"
+              className="btn-tactile inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-indiaGreen-600 hover:bg-indiaGreen-700 dark:bg-emerald-700 dark:hover:bg-emerald-600 text-white font-semibold text-sm"
             >
               <MessageSquare size={17} />
               <span>WhatsApp Partner Desk</span>
@@ -209,14 +209,14 @@ const Sponsorship: React.FC = () => {
         {/* Corporate & Startup Sponsorships */}
         <div className="mb-20">
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 rounded-lg bg-saffron-50 border border-saffron-200 flex items-center justify-center text-saffron-600">
+            <div className="w-10 h-10 rounded-lg bg-saffron-50 border border-saffron-200 dark:bg-saffron-400/15 dark:border-saffron-400/30 flex items-center justify-center text-saffron-600 dark:text-saffron-400">
               <Building2 size={20} />
             </div>
             <div>
               <span className="font-mono-code text-xs uppercase tracking-wider text-ink-muted">
                 Track 01
               </span>
-              <h3 className="font-display text-2xl font-bold text-navy">
+              <h3 className="font-display text-2xl font-bold text-ink">
                 {SPONSORSHIP_MATRIX.corporate.title}
               </h3>
             </div>
@@ -261,14 +261,14 @@ const Sponsorship: React.FC = () => {
         {/* Educational Institution Sponsorships */}
         <div className="mb-20">
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 rounded-lg bg-indiaGreen-50 border border-indiaGreen-200 flex items-center justify-center text-indiaGreen-600">
+            <div className="w-10 h-10 rounded-lg bg-indiaGreen-50 border border-indiaGreen-200 dark:bg-emerald-400/15 dark:border-emerald-400/30 flex items-center justify-center text-indiaGreen-600 dark:text-emerald-400">
               <GraduationCap size={20} />
             </div>
             <div>
               <span className="font-mono-code text-xs uppercase tracking-wider text-ink-muted">
                 Track 02
               </span>
-              <h3 className="font-display text-2xl font-bold text-navy">
+              <h3 className="font-display text-2xl font-bold text-ink">
                 {SPONSORSHIP_MATRIX.educational.title}
               </h3>
             </div>
@@ -306,10 +306,10 @@ const Sponsorship: React.FC = () => {
         {/* Brand Amplification Matrix */}
         <div className="mb-16 pt-12 border-t border-hairline">
           <div className="mb-10 max-w-2xl">
-            <span className="font-mono-code text-xs uppercase tracking-wider text-saffron-600 font-semibold">
+            <span className="font-mono-code text-xs uppercase tracking-wider text-saffron-600 dark:text-saffron-400 font-semibold">
               Brand Amplification
             </span>
-            <h3 className="font-display text-2xl md:text-3xl font-bold text-navy mt-1">
+            <h3 className="font-display text-2xl md:text-3xl font-bold text-ink mt-1">
               Multi-Channel Partner Visibility
             </h3>
             <p className="text-ink-secondary text-sm md:text-base mt-2">
@@ -330,16 +330,16 @@ const Sponsorship: React.FC = () => {
                   className="summit-card summit-card-shimmer summit-card-accent p-6 flex flex-col group"
                 >
                   <div className="flex items-center justify-between mb-5">
-                    <div className="w-10 h-10 rounded-lg bg-saffron-50 border border-saffron-200 text-saffron-600 flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+                    <div className="w-10 h-10 rounded-lg bg-saffron-50 border border-saffron-200 dark:bg-saffron-400/15 dark:border-saffron-400/30 text-saffron-600 dark:text-saffron-400 flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
                       <Icon size={18} />
                     </div>
                     <span className="font-mono-code text-xs text-ink-muted">{pillar.code}</span>
                   </div>
-                  <h4 className="font-display text-lg font-bold text-navy mb-4">{pillar.title}</h4>
+                  <h4 className="font-display text-lg font-bold text-ink mb-4">{pillar.title}</h4>
                   <ul className="space-y-2.5 text-sm text-ink-secondary">
                     {pillar.items.map((item, iIdx) => (
                       <li key={iIdx} className="flex items-start gap-2">
-                        <Check size={14} className="text-indiaGreen-600 shrink-0 mt-1" />
+                        <Check size={14} className="text-indiaGreen-600 dark:text-emerald-400 shrink-0 mt-1" />
                         <span className="leading-snug">{item}</span>
                       </li>
                     ))}
@@ -356,7 +356,7 @@ const Sponsorship: React.FC = () => {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-xl bg-navy-deep text-white overflow-hidden border border-navy-deep"
+          className="rounded-xl bg-navy-deep dark:bg-[#0D1F5C] text-white overflow-hidden border border-navy-deep dark:border-[#243E8F]"
         >
           <div className="tricolor-bar h-1 w-full" />
           <div className="p-8 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">

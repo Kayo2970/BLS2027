@@ -20,9 +20,9 @@ const HomeAboutTeaser: React.FC = () => {
             transition={{ duration: 0.65, ease: POWER3_OUT }}
             className="lg:col-span-7"
           >
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-navy leading-[1.08] tracking-tight">
+            <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink leading-[1.08] tracking-tight">
               Where Campus Ambition Meets{' '}
-              <span className="text-saffron-600">Institutional Capital.</span>
+              <span className="text-saffron-600 dark:text-saffron-400">Institutional Capital.</span>
             </h2>
           </motion.div>
 
@@ -40,7 +40,7 @@ const HomeAboutTeaser: React.FC = () => {
             </p>
             <Link
               to="/about"
-              className="btn-tactile inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-saffron-600 transition-colors"
+              className="btn-tactile inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-saffron-600 dark:hover:text-saffron-400 transition-colors"
             >
               <span>About the Summit &amp; Leadership</span>
               <ArrowRight className="w-4 h-4" />
@@ -67,20 +67,24 @@ const HomeAboutTeaser: React.FC = () => {
                   <div className="flex items-center justify-between mb-6">
                     <span
                       className={`font-mono-code text-xs font-semibold ${
-                        isGreen ? 'text-indiaGreen-600' : 'text-saffron-600'
+                        isGreen
+                          ? 'text-indiaGreen-600 dark:text-emerald-400'
+                          : 'text-saffron-600 dark:text-saffron-400'
                       }`}
                     >
                       {pillar.index}
                     </span>
                     <div
                       className={`w-10 h-10 rounded-lg bg-subtle border border-hairline flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 ${
-                        isGreen ? 'text-indiaGreen-600' : 'text-saffron-600'
+                        isGreen
+                          ? 'text-indiaGreen-600 dark:text-emerald-400'
+                          : 'text-saffron-600 dark:text-saffron-400'
                       }`}
                     >
                       <Icon className="w-5 h-5" />
                     </div>
                   </div>
-                  <h3 className="font-display text-xl font-bold text-navy mb-3">
+                  <h3 className="font-display text-xl font-bold text-ink mb-3">
                     {pillar.title}
                   </h3>
                   <p className="text-sm text-ink-secondary leading-relaxed">

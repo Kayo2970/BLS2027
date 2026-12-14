@@ -41,11 +41,11 @@ const SpeakerBadge: React.FC<{ person: ScheduleSpeaker; isModerator?: boolean }>
     )}
     <div className="text-left">
       <div className="flex items-center gap-1.5">
-        <span className="text-xs font-semibold text-navy leading-none">
+        <span className="text-xs font-semibold text-ink leading-none">
           {person.name}
         </span>
         {isModerator && (
-          <span className="font-mono-code text-[10px] uppercase px-1.5 py-0.5 rounded bg-indiaGreen-50 text-indiaGreen-700 font-semibold">
+          <span className="font-mono-code text-[10px] uppercase px-1.5 py-0.5 rounded bg-indiaGreen-50 text-indiaGreen-700 border border-transparent dark:bg-emerald-400/15 dark:border-emerald-400/30 dark:text-emerald-300 font-semibold">
             Mod
           </span>
         )}
@@ -98,11 +98,11 @@ const Agenda: React.FC = () => {
         >
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
-              <span className="inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-widest text-saffron-600 mb-2">
+              <span className="inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-widest text-saffron-600 dark:text-saffron-400 mb-2">
                 <Layers className="w-3.5 h-3.5" />
                 2027 Program Architecture
               </span>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-navy">
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
                 Venture Tracks &amp; Themes
               </h2>
             </div>
@@ -121,8 +121,8 @@ const Agenda: React.FC = () => {
                   onClick={() => setActiveTrack(track.code)}
                   className={`group btn-tactile text-left p-5 rounded-xl border transition-all ${
                     isSelected
-                      ? 'bg-navy text-white border-navy shadow-ink-md'
-                      : 'bg-surface text-navy border-hairline hover:border-saffron-400'
+                      ? 'bg-navy text-white border-navy shadow-ink-md dark:bg-[#16307D] dark:border-blue-400/50'
+                      : 'bg-surface text-ink border-hairline hover:border-saffron-400 dark:hover:border-saffron-400'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-3">
@@ -130,7 +130,7 @@ const Agenda: React.FC = () => {
                       className={`font-mono-code text-xs font-semibold px-2 py-0.5 rounded ${
                         isSelected
                           ? 'bg-saffron-600 text-white'
-                          : 'bg-saffron-50 text-saffron-700'
+                          : 'bg-saffron-50 text-saffron-700 dark:bg-saffron-400/15 dark:text-saffron-200 dark:border dark:border-saffron-400/30'
                       }`}
                     >
                       {track.code}
@@ -160,11 +160,11 @@ const Agenda: React.FC = () => {
             <div className="tricolor-bar" />
             <div className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-start gap-4">
-                <span className="font-mono-code text-xs font-semibold px-2.5 py-1 rounded-lg bg-saffron-50 text-saffron-700 border border-saffron-100 shrink-0 mt-0.5">
+                <span className="font-mono-code text-xs font-semibold px-2.5 py-1 rounded-lg bg-saffron-50 text-saffron-700 border border-saffron-100 dark:bg-saffron-400/15 dark:border-saffron-400/30 dark:text-saffron-200 shrink-0 mt-0.5">
                   {selectedTrack.code}
                 </span>
                 <div>
-                  <h4 className="font-display text-lg font-bold text-navy">
+                  <h4 className="font-display text-lg font-bold text-ink">
                     {selectedTrack.name}
                   </h4>
                   <p className="text-sm text-ink-secondary mt-0.5">
@@ -172,7 +172,7 @@ const Agenda: React.FC = () => {
                   </p>
                 </div>
               </div>
-              <span className="font-mono-code text-xs text-indiaGreen-600 font-semibold shrink-0">
+              <span className="font-mono-code text-xs text-indiaGreen-600 dark:text-emerald-400 font-semibold shrink-0">
                 Audience: {selectedTrack.audience}
               </span>
             </div>
@@ -185,7 +185,7 @@ const Agenda: React.FC = () => {
           <div className="lg:col-span-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
-                <h2 className="font-display text-2xl md:text-3xl font-bold text-navy">
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-ink">
                   Summit Schedule
                 </h2>
                 <p className="text-sm text-ink-secondary mt-1">
@@ -206,7 +206,7 @@ const Agenda: React.FC = () => {
                   className={`px-4 py-2 rounded-lg text-xs font-mono-code font-semibold transition-colors ${
                     activeDay === 'day1'
                       ? 'bg-saffron-600 text-white'
-                      : 'text-ink-secondary hover:text-navy'
+                      : 'text-ink-secondary hover:text-ink'
                   }`}
                 >
                   DAY 01
@@ -218,8 +218,8 @@ const Agenda: React.FC = () => {
                   onClick={() => setActiveDay('day2')}
                   className={`px-4 py-2 rounded-lg text-xs font-mono-code font-semibold transition-colors ${
                     activeDay === 'day2'
-                      ? 'bg-indiaGreen-600 text-white'
-                      : 'text-ink-secondary hover:text-navy'
+                      ? 'bg-indiaGreen-600 text-white dark:bg-emerald-400 dark:text-[#060E2B]'
+                      : 'text-ink-secondary hover:text-ink'
                   }`}
                 >
                   DAY 02
@@ -239,16 +239,16 @@ const Agenda: React.FC = () => {
                     className="group summit-card summit-card-shimmer p-5 flex flex-col sm:flex-row sm:items-start gap-4"
                   >
                     <div className="flex items-center gap-3 sm:w-32 shrink-0">
-                      <div className="w-8 h-8 rounded-lg bg-saffron-50 border border-saffron-100 flex items-center justify-center text-saffron-600 shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+                      <div className="w-8 h-8 rounded-lg bg-saffron-50 border border-saffron-100 dark:bg-saffron-400/15 dark:border-saffron-400/30 flex items-center justify-center text-saffron-600 dark:text-saffron-400 shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
                         <Icon className="w-4 h-4" />
                       </div>
-                      <span className="font-mono-code text-xs font-semibold text-navy whitespace-nowrap">
+                      <span className="font-mono-code text-xs font-semibold text-ink whitespace-nowrap">
                         {item.time}
                       </span>
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-display text-base md:text-lg font-bold text-navy leading-snug">
+                      <h3 className="font-display text-base md:text-lg font-bold text-ink leading-snug">
                         {item.event}
                       </h3>
 
@@ -276,12 +276,12 @@ const Agenda: React.FC = () => {
               <div className="p-6">
                 <div className="flex items-center justify-between mb-4 pb-4 border-b border-hairline">
                   <div className="flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-saffron-600" />
-                    <h3 className="font-display text-lg font-bold text-navy">
+                    <Calendar className="w-4 h-4 text-saffron-600 dark:text-saffron-400" />
+                    <h3 className="font-display text-lg font-bold text-ink">
                       Core Discussion Topics
                     </h3>
                   </div>
-                  <span className="font-mono-code text-xs text-indiaGreen-600 font-semibold">
+                  <span className="font-mono-code text-xs text-indiaGreen-600 dark:text-emerald-400 font-semibold">
                     0{AGENDA_TOPICS.length}
                   </span>
                 </div>
@@ -289,7 +289,7 @@ const Agenda: React.FC = () => {
                 <ol className="space-y-3.5">
                   {AGENDA_TOPICS.map((topic, index) => (
                     <li key={topic} className="flex items-start gap-3">
-                      <span className="font-mono-code text-xs font-semibold text-saffron-600 mt-0.5 shrink-0">
+                      <span className="font-mono-code text-xs font-semibold text-saffron-600 dark:text-saffron-400 mt-0.5 shrink-0">
                         0{index + 1}
                       </span>
                       <p className="text-sm text-ink-secondary leading-relaxed">
@@ -300,7 +300,7 @@ const Agenda: React.FC = () => {
                 </ol>
 
                 <div className="mt-6 pt-4 border-t border-hairline flex items-center gap-2 text-xs text-ink-muted font-mono-code">
-                  <Clock className="w-3.5 h-3.5 text-indiaGreen-600" />
+                  <Clock className="w-3.5 h-3.5 text-indiaGreen-600 dark:text-emerald-400" />
                   <span>Doors open 08:30 AM IST both days</span>
                 </div>
               </div>

@@ -21,17 +21,17 @@ const Highlights: React.FC<HighlightsProps> = ({ limit, showTitle = true }) => {
         {showTitle && (
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indiaGreen-50 border border-indiaGreen-200 text-indiaGreen-700 font-mono-code text-xs uppercase tracking-wider mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indiaGreen-50 border border-indiaGreen-200 text-indiaGreen-700 dark:bg-emerald-400/15 dark:border-emerald-400/30 dark:text-emerald-300 font-mono-code text-xs uppercase tracking-wider mb-4">
                 <span>Venture Architecture</span>
               </div>
-              <h2 className="font-display text-3xl sm:text-5xl font-bold text-navy tracking-tight">
+              <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink tracking-tight">
                 Summit <span className="tricolor-gradient-text">Highlights</span>
               </h2>
             </div>
 
             <Link
               to="/summit"
-              className="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-canvas border border-hairline-strong hover:border-navy text-sm font-semibold text-navy self-start md:self-auto"
+              className="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-canvas border border-hairline-strong hover:border-navy dark:hover:border-saffron-400 text-sm font-semibold text-ink self-start md:self-auto"
             >
               <span>View Full Program</span>
               <ArrowRight className="w-4 h-4" />
@@ -46,8 +46,8 @@ const Highlights: React.FC<HighlightsProps> = ({ limit, showTitle = true }) => {
               idx % 3 === 0
                 ? 'bg-saffron-600'
                 : idx % 3 === 1
-                ? 'bg-navy'
-                : 'bg-indiaGreen-600';
+                ? 'bg-navy dark:bg-[#16307D] dark:border dark:border-blue-400/30'
+                : 'bg-indiaGreen-600 dark:bg-[#0E6B05] dark:border dark:border-emerald-400/30';
             const hoverVariant =
               idx % 3 === 2 ? 'summit-card-green' : 'summit-card-accent';
 
@@ -66,7 +66,7 @@ const Highlights: React.FC<HighlightsProps> = ({ limit, showTitle = true }) => {
                   >
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="font-display text-xl font-bold text-navy mb-3">
+                  <h3 className="font-display text-xl font-bold text-ink mb-3">
                     {item.title}
                   </h3>
                   <p className="text-sm text-ink-secondary leading-relaxed">
@@ -88,12 +88,12 @@ const Highlights: React.FC<HighlightsProps> = ({ limit, showTitle = true }) => {
           >
             <div className="tricolor-bar h-1 w-full" />
             <div className="px-6 py-4 border-b border-hairline flex flex-wrap items-center justify-between gap-2 bg-subtle/60">
-              <span className="font-mono-code text-xs uppercase tracking-wider text-navy font-semibold">
+              <span className="font-mono-code text-xs uppercase tracking-wider text-ink font-semibold">
                 2027 Venture Tracks
               </span>
               <Link
                 to="/summit#agenda"
-                className="font-mono-code text-xs text-saffron-600 hover:text-saffron-700 font-semibold inline-flex items-center gap-1"
+                className="font-mono-code text-xs text-saffron-700 hover:text-saffron-900 dark:text-saffron-400 dark:hover:text-orange-300 font-semibold inline-flex items-center gap-1"
               >
                 <span>Inspect Agenda</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -104,12 +104,14 @@ const Highlights: React.FC<HighlightsProps> = ({ limit, showTitle = true }) => {
                 <div key={track.code} className="p-5 sm:p-6">
                   <span
                     className={`font-mono-code text-xs font-semibold ${
-                      idx % 2 === 0 ? 'text-saffron-600' : 'text-indiaGreen-600'
+                      idx % 2 === 0
+                        ? 'text-saffron-600 dark:text-saffron-400'
+                        : 'text-indiaGreen-600 dark:text-emerald-400'
                     }`}
                   >
                     {track.code}
                   </span>
-                  <h4 className="font-display text-base font-bold text-navy mt-1.5 mb-2">
+                  <h4 className="font-display text-base font-bold text-ink mt-1.5 mb-2">
                     {track.name}
                   </h4>
                   <p className="text-xs text-ink-secondary leading-relaxed">

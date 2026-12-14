@@ -21,11 +21,11 @@ const SocialWall: React.FC = () => {
       <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-saffron-50 border border-saffron-200 text-saffron-700 font-mono-code text-xs uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-saffron-50 border border-saffron-200 text-saffron-700 dark:bg-saffron-400/15 dark:border-saffron-400/30 dark:text-orange-300 font-mono-code text-xs uppercase tracking-wider mb-4">
               <span>Media &amp; Community</span>
             </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-navy tracking-tight">
-              Summit Showreel &amp; <span className="text-saffron-600">Dispatches</span>
+            <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink tracking-tight">
+              Summit Showreel &amp; <span className="text-saffron-600 dark:text-saffron-400">Dispatches</span>
             </h2>
           </div>
 
@@ -36,7 +36,7 @@ const SocialWall: React.FC = () => {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface border border-hairline hover:border-saffron-400 text-xs font-semibold text-ink-secondary hover:text-saffron-600"
+                className="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface border border-hairline hover:border-saffron-400 text-xs font-semibold text-ink-secondary hover:text-saffron-600 dark:hover:text-saffron-400"
               >
                 <span>{item.label}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -55,11 +55,11 @@ const SocialWall: React.FC = () => {
             className="lg:col-span-7 summit-card summit-card-shimmer summit-card-accent overflow-hidden flex flex-col"
           >
             <div className="px-5 py-3.5 border-b border-hairline flex items-center justify-between bg-subtle/50">
-              <div className="flex items-center gap-2 font-mono-code text-xs font-semibold text-navy">
-                <Play className="w-3.5 h-3.5 text-saffron-600" />
+              <div className="flex items-center gap-2 font-mono-code text-xs font-semibold text-ink">
+                <Play className="w-3.5 h-3.5 text-saffron-600 dark:text-saffron-400" />
                 <span>OFFICIAL SUMMIT SHOWREEL</span>
               </div>
-              <span className="font-mono-code text-[11px] text-indiaGreen-600 font-semibold">
+              <span className="font-mono-code text-[11px] text-indiaGreen-600 dark:text-emerald-400 font-semibold">
                 LINKEDIN FEED
               </span>
             </div>
@@ -86,10 +86,10 @@ const SocialWall: React.FC = () => {
                 className="summit-card summit-card-shimmer summit-card-green overflow-hidden flex-1 flex flex-col"
               >
                 <div className="px-5 py-3 border-b border-hairline flex items-center justify-between bg-subtle/50">
-                  <span className="font-mono-code text-xs font-semibold text-navy">
+                  <span className="font-mono-code text-xs font-semibold text-ink">
                     {video.title}
                   </span>
-                  <span className="font-mono-code text-[11px] text-saffron-600 uppercase font-semibold">
+                  <span className="font-mono-code text-[11px] text-saffron-700 dark:text-saffron-400 uppercase font-semibold">
                     {video.type}
                   </span>
                 </div>

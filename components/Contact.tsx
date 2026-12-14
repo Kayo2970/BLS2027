@@ -42,7 +42,7 @@ const Contact: React.FC = () => {
   return (
     <footer
       id="contact"
-      className="bg-navy-deep text-white relative overflow-hidden"
+      className="bg-navy-deep dark:bg-[#040A20] text-white border-t border-white/10 dark:border-hairline relative overflow-hidden"
     >
       <div className="h-[3px] w-full tricolor-bar" aria-hidden="true" />
 
@@ -52,7 +52,7 @@ const Contact: React.FC = () => {
           {/* Brand & Organizer */}
           <div className="lg:col-span-5 space-y-5">
             <Link to="/" className="inline-flex items-center gap-3 group">
-              <div className="w-10 h-10 bg-surface rounded-lg flex items-center justify-center p-1 overflow-hidden">
+              <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center p-1 overflow-hidden">
                 <img
                   src={LOGO_URL}
                   alt={SUMMIT_META.title}
@@ -64,7 +64,7 @@ const Contact: React.FC = () => {
                   BHARAT <span className="text-saffron-400">LEAD</span>
                 </h2>
                 <span className="font-mono-code text-[10px] tracking-[0.2em] uppercase text-white/70 inline-flex items-center gap-1.5 mt-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-indiaGreen-500 inline-block" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
                   {SUMMIT_META.theme} | 2027
                 </span>
               </div>
@@ -124,7 +124,7 @@ const Contact: React.FC = () => {
                   rel="noopener noreferrer"
                   className="text-white/75 hover:text-white transition-colors inline-flex items-center gap-1.5"
                 >
-                  <Download size={14} className="text-indiaGreen-500" />
+                  <Download size={14} className="text-emerald-400" />
                   <span>Summit Brochure</span>
                 </a>
               </li>
@@ -148,7 +148,7 @@ const Contact: React.FC = () => {
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <span className="p-2 rounded-lg bg-white/5 border border-white/15 text-indiaGreen-500 shrink-0">
+                <span className="p-2 rounded-lg bg-white/5 border border-white/15 text-emerald-400 shrink-0">
                   <Mail size={15} />
                 </span>
                 <a
@@ -172,7 +172,7 @@ const Contact: React.FC = () => {
         </div>
 
         {/* Map Card with Scroll-Trap Guard */}
-        <div className="my-10 rounded-xl border border-white/15 bg-white/5 overflow-hidden relative h-56">
+        <div className="my-10 rounded-xl border border-white/15 dark:border-hairline bg-white/5 overflow-hidden relative h-56">
           <iframe
             title="Ramaiah University of Applied Sciences Location Map"
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.082729289279!2d77.56345637507746!3d13.02941398729119!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae17d967b55555%3A0x76f576d756d1180!2sUniversity%20House!5e0!3m2!1sen!2sin"
@@ -187,11 +187,11 @@ const Contact: React.FC = () => {
           {!mapActive && (
             <div
               onClick={() => setMapActive(true)}
-              className="absolute inset-0 bg-navy-deep/55 flex items-center justify-center cursor-pointer hover:bg-navy-deep/40 transition-colors"
+              className="absolute inset-0 bg-navy-deep/55 dark:bg-[#040A20]/65 flex items-center justify-center cursor-pointer hover:bg-navy-deep/40 dark:hover:bg-[#040A20]/45 transition-colors"
             >
               <button
                 type="button"
-                className="bg-navy-deep text-white border border-white/25 px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 btn-tactile"
+                className="bg-navy-deep dark:bg-[#112563] text-white border border-white/25 dark:border-blue-400/35 px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 btn-tactile"
               >
                 <MapIcon size={15} className="text-saffron-400" />
                 <span>Click to Interact with Map</span>

@@ -141,11 +141,11 @@ const RegisterContent: React.FC = () => {
             className="mb-12 flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-hairline"
           >
             <div>
-              <span className="font-mono-code text-xs uppercase tracking-wider text-saffron-600 font-semibold">
+              <span className="font-mono-code text-xs uppercase tracking-wider text-saffron-600 dark:text-saffron-400 font-semibold">
                 Step 01 / Delegate Profile
               </span>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-navy mt-1">
-                Choose Your <span className="text-saffron-600">Category</span>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mt-1">
+                Choose Your <span className="text-saffron-600 dark:text-saffron-400">Category</span>
               </h2>
             </div>
             <p className="text-ink-secondary max-w-md text-sm md:text-base">
@@ -168,7 +168,7 @@ const RegisterContent: React.FC = () => {
                   onClick={() => handleCategorySelect(cat.id)}
                   className={`summit-card summit-card-shimmer p-7 cursor-pointer flex flex-col justify-between group transition-all ${
                     isSelected
-                      ? 'border-indiaGreen-600 ring-2 ring-indiaGreen-600/20 summit-card-green'
+                      ? 'border-indiaGreen-600 ring-2 ring-indiaGreen-600/20 dark:border-emerald-400/80 dark:ring-emerald-400/25 summit-card-green'
                       : 'summit-card-accent'
                   }`}
                 >
@@ -177,8 +177,8 @@ const RegisterContent: React.FC = () => {
                       <div
                         className={`w-12 h-12 rounded-lg flex items-center justify-center border group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 ${
                           isSelected
-                            ? 'bg-indiaGreen-600 text-white border-indiaGreen-600'
-                            : 'bg-saffron-50 text-saffron-600 border-saffron-200'
+                            ? 'bg-indiaGreen-600 text-white border-indiaGreen-600 dark:bg-emerald-600 dark:border-emerald-500'
+                            : 'bg-saffron-50 text-saffron-600 border-saffron-200 dark:bg-saffron-400/15 dark:text-saffron-400 dark:border-saffron-400/30'
                         }`}
                       >
                         <Icon size={22} />
@@ -186,7 +186,7 @@ const RegisterContent: React.FC = () => {
                       <span
                         className={`font-mono-code text-xs uppercase tracking-wider px-2.5 py-1 rounded-full ${
                           isSelected
-                            ? 'bg-indiaGreen-50 text-indiaGreen-700 border border-indiaGreen-200 font-semibold'
+                            ? 'bg-indiaGreen-50 text-indiaGreen-700 border border-indiaGreen-200 dark:bg-emerald-400/15 dark:text-emerald-300 dark:border-emerald-400/30 font-semibold'
                             : 'text-ink-muted'
                         }`}
                       >
@@ -194,7 +194,7 @@ const RegisterContent: React.FC = () => {
                       </span>
                     </div>
 
-                    <h3 className="font-display text-xl font-bold text-navy mb-2">{cat.title}</h3>
+                    <h3 className="font-display text-xl font-bold text-ink mb-2">{cat.title}</h3>
                     <p className="text-sm text-ink-secondary mb-6 leading-relaxed">
                       {cat.description}
                     </p>
@@ -205,7 +205,9 @@ const RegisterContent: React.FC = () => {
                           <Check
                             size={15}
                             className={`shrink-0 mt-0.5 ${
-                              isSelected ? 'text-indiaGreen-600' : 'text-saffron-600'
+                              isSelected
+                                ? 'text-indiaGreen-600 dark:text-emerald-400'
+                                : 'text-saffron-600 dark:text-saffron-400'
                             }`}
                           />
                           <span>{feat}</span>
@@ -218,8 +220,8 @@ const RegisterContent: React.FC = () => {
                     type="button"
                     className={`btn-tactile w-full py-3 px-4 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-colors ${
                       isSelected
-                        ? 'bg-indiaGreen-600 text-white'
-                        : 'bg-subtle text-navy hover:bg-saffron-600 hover:text-white border border-hairline'
+                        ? 'bg-indiaGreen-600 dark:bg-emerald-700 text-white'
+                        : 'bg-subtle text-ink hover:bg-saffron-600 hover:text-white border border-hairline dark:hover:border-saffron-600'
                     }`}
                   >
                     {isSelected ? 'Category Selected' : 'Select Category'}
@@ -243,16 +245,16 @@ const RegisterContent: React.FC = () => {
               >
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
                   <div>
-                    <span className="font-mono-code text-xs uppercase tracking-wider text-saffron-600 font-semibold">
+                    <span className="font-mono-code text-xs uppercase tracking-wider text-saffron-600 dark:text-saffron-400 font-semibold">
                       Step 02 / Summit Access
                     </span>
-                    <h2 className="font-display text-3xl md:text-4xl font-bold text-navy mt-1">
-                      Select Your <span className="text-saffron-600">Pass Tier</span>
+                    <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mt-1">
+                      Select Your <span className="text-saffron-600 dark:text-saffron-400">Pass Tier</span>
                     </h2>
                   </div>
                   <p className="text-sm text-ink-secondary">
                     Showing eligible passes for{' '}
-                    <span className="font-semibold text-navy">{activeCategoryObj?.title}</span>.
+                    <span className="font-semibold text-ink">{activeCategoryObj?.title}</span>.
                   </p>
                 </div>
 
@@ -267,7 +269,7 @@ const RegisterContent: React.FC = () => {
                         onClick={() => handlePassSelect(pass.id)}
                         className={`summit-card summit-card-shimmer p-7 cursor-pointer flex flex-col justify-between transition-all ${
                           isSelected
-                            ? 'border-indiaGreen-600 ring-2 ring-indiaGreen-600/20 summit-card-green'
+                            ? 'border-indiaGreen-600 ring-2 ring-indiaGreen-600/20 dark:border-emerald-400/80 dark:ring-emerald-400/25 summit-card-green'
                             : 'summit-card-accent'
                         }`}
                       >
@@ -277,10 +279,10 @@ const RegisterContent: React.FC = () => {
                               <span
                                 className={`inline-block px-3 py-1 rounded-lg text-xs font-mono-code font-semibold uppercase tracking-wider ${
                                   isSelected
-                                    ? 'bg-indiaGreen-50 text-indiaGreen-700 border border-indiaGreen-200'
+                                    ? 'bg-indiaGreen-50 text-indiaGreen-700 border border-indiaGreen-200 dark:bg-emerald-400/15 dark:text-emerald-300 dark:border-emerald-400/30'
                                     : isPlatinum
-                                      ? 'bg-navy text-white'
-                                      : 'bg-saffron-50 text-saffron-700 border border-saffron-200'
+                                      ? 'bg-navy text-white dark:bg-[#16307D] dark:border dark:border-blue-400/30'
+                                      : 'bg-saffron-50 text-saffron-700 border border-saffron-200 dark:bg-saffron-400/15 dark:text-orange-300 dark:border-saffron-400/30'
                                 }`}
                               >
                                 {pass.name}
@@ -294,7 +296,7 @@ const RegisterContent: React.FC = () => {
                             </div>
 
                             <div className="flex items-baseline gap-2">
-                              <span className="font-mono-code text-4xl font-bold text-navy tracking-tight">
+                              <span className="font-mono-code text-4xl font-bold text-ink tracking-tight">
                                 {pass.price}
                               </span>
                               <span className="font-mono-code text-xs text-ink-muted uppercase">
@@ -309,7 +311,9 @@ const RegisterContent: React.FC = () => {
                                 <Check
                                   size={15}
                                   className={`shrink-0 mt-0.5 ${
-                                    isSelected ? 'text-indiaGreen-600' : 'text-saffron-600'
+                                    isSelected
+                                      ? 'text-indiaGreen-600 dark:text-emerald-400'
+                                      : 'text-saffron-600 dark:text-saffron-400'
                                   }`}
                                 />
                                 <span>{perk}</span>
@@ -321,7 +325,9 @@ const RegisterContent: React.FC = () => {
                                 <Check
                                   size={15}
                                   className={`shrink-0 mt-0.5 ${
-                                    isSelected ? 'text-indiaGreen-600' : 'text-saffron-600'
+                                    isSelected
+                                      ? 'text-indiaGreen-600 dark:text-emerald-400'
+                                      : 'text-saffron-600 dark:text-saffron-400'
                                   }`}
                                 />
                                 <span>Access to Micro-Panels</span>
@@ -334,7 +340,9 @@ const RegisterContent: React.FC = () => {
                                   <Check
                                     size={15}
                                     className={`shrink-0 mt-0.5 ${
-                                      isSelected ? 'text-indiaGreen-600' : 'text-saffron-600'
+                                      isSelected
+                                        ? 'text-indiaGreen-600 dark:text-emerald-400'
+                                        : 'text-saffron-600 dark:text-saffron-400'
                                     }`}
                                   />
                                   <span>Access to All Panels</span>
@@ -347,7 +355,7 @@ const RegisterContent: React.FC = () => {
                           type="button"
                           className={`btn-tactile w-full py-3.5 px-4 rounded-lg font-semibold text-sm transition-colors ${
                             isSelected
-                              ? 'bg-indiaGreen-600 hover:bg-indiaGreen-700 text-white'
+                              ? 'bg-indiaGreen-600 hover:bg-indiaGreen-700 dark:bg-emerald-700 dark:hover:bg-emerald-600 text-white'
                               : 'bg-saffron-600 hover:bg-saffron-700 text-white'
                           }`}
                         >
@@ -377,21 +385,21 @@ const RegisterContent: React.FC = () => {
                   <div className="p-6 sm:p-8 md:p-10">
                     <div className="mb-8 pb-6 border-b border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div>
-                        <span className="font-mono-code text-xs uppercase tracking-wider text-saffron-600 font-semibold">
+                        <span className="font-mono-code text-xs uppercase tracking-wider text-saffron-600 dark:text-saffron-400 font-semibold">
                           Step 03 / Delegate Details
                         </span>
-                        <h3 className="font-display text-2xl md:text-3xl font-bold text-navy mt-1">
+                        <h3 className="font-display text-2xl md:text-3xl font-bold text-ink mt-1">
                           Complete Your Registration
                         </h3>
                       </div>
 
-                      <div className="px-4 py-2.5 rounded-lg bg-indiaGreen-50 border border-indiaGreen-200 text-xs">
-                        <div className="text-indiaGreen-700 font-mono-code uppercase font-semibold">
+                      <div className="px-4 py-2.5 rounded-lg bg-indiaGreen-50 border border-indiaGreen-200 dark:bg-emerald-400/15 dark:border-emerald-400/30 text-xs">
+                        <div className="text-indiaGreen-700 dark:text-emerald-300 font-mono-code uppercase font-semibold">
                           Selected Plan
                         </div>
-                        <div className="font-semibold text-navy mt-0.5">
+                        <div className="font-semibold text-ink mt-0.5">
                           {activeCategoryObj?.title} |{' '}
-                          <span className="text-saffron-700">
+                          <span className="text-saffron-700 dark:text-saffron-400">
                             {activePassObj?.name} ({activePassObj?.price})
                           </span>
                         </div>
@@ -401,9 +409,9 @@ const RegisterContent: React.FC = () => {
                     {formError && (
                       <div
                         role="alert"
-                        className="mb-6 flex items-start gap-3 p-4 rounded-lg bg-saffron-50 border border-saffron-200 text-saffron-900 text-sm"
+                        className="mb-6 flex items-start gap-3 p-4 rounded-lg bg-saffron-50 border border-saffron-200 text-saffron-900 dark:bg-saffron-400/15 dark:border-saffron-400/30 dark:text-orange-200 text-sm"
                       >
-                        <AlertCircle size={18} className="text-saffron-600 shrink-0 mt-0.5" />
+                        <AlertCircle size={18} className="text-saffron-600 dark:text-saffron-400 shrink-0 mt-0.5" />
                         <span>{formError}</span>
                       </div>
                     )}
@@ -411,7 +419,7 @@ const RegisterContent: React.FC = () => {
                     <form onSubmit={handleInitialSubmit} className="space-y-5" noValidate>
                       <div className="grid md:grid-cols-2 gap-5">
                         <div className="space-y-2">
-                          <label htmlFor="reg-name" className="block text-sm font-semibold text-navy">
+                          <label htmlFor="reg-name" className="block text-sm font-semibold text-ink">
                             Full Name
                           </label>
                           <input
@@ -420,13 +428,13 @@ const RegisterContent: React.FC = () => {
                             name="name"
                             value={formData.name}
                             onChange={handleChange}
-                            className="w-full px-4 py-3 rounded-lg bg-canvas border border-hairline text-navy placeholder:text-ink-muted focus:outline-none focus:border-saffron-600 focus:ring-2 focus:ring-saffron-600/15 transition-all"
+                            className="w-full px-4 py-3 rounded-lg bg-canvas dark:bg-[#081338] border border-hairline dark:border-[#243E8F] text-ink dark:text-slate-100 placeholder:text-ink-muted dark:placeholder:text-slate-400 focus:outline-none focus:border-saffron-600 dark:focus:border-saffron-400 focus:ring-2 focus:ring-saffron-600/15 dark:focus:ring-saffron-400/25 transition-all"
                             placeholder="Ananya Rao"
                           />
                         </div>
 
                         <div className="space-y-2">
-                          <label htmlFor="reg-phone" className="block text-sm font-semibold text-navy">
+                          <label htmlFor="reg-phone" className="block text-sm font-semibold text-ink">
                             Phone Number
                           </label>
                           <input
@@ -436,14 +444,14 @@ const RegisterContent: React.FC = () => {
                             type="tel"
                             value={formData.phone}
                             onChange={handleChange}
-                            className="w-full px-4 py-3 rounded-lg bg-canvas border border-hairline text-navy placeholder:text-ink-muted focus:outline-none focus:border-saffron-600 focus:ring-2 focus:ring-saffron-600/15 transition-all font-mono-code"
+                            className="w-full px-4 py-3 rounded-lg bg-canvas dark:bg-[#081338] border border-hairline dark:border-[#243E8F] text-ink dark:text-slate-100 placeholder:text-ink-muted dark:placeholder:text-slate-400 focus:outline-none focus:border-saffron-600 dark:focus:border-saffron-400 focus:ring-2 focus:ring-saffron-600/15 dark:focus:ring-saffron-400/25 transition-all font-mono-code"
                             placeholder="+91 98765 43210"
                           />
                         </div>
                       </div>
 
                       <div className="space-y-2">
-                        <label htmlFor="reg-email" className="block text-sm font-semibold text-navy">
+                        <label htmlFor="reg-email" className="block text-sm font-semibold text-ink">
                           Email Address
                         </label>
                         <input
@@ -453,13 +461,13 @@ const RegisterContent: React.FC = () => {
                           type="email"
                           value={formData.email}
                           onChange={handleChange}
-                          className="w-full px-4 py-3 rounded-lg bg-canvas border border-hairline text-navy placeholder:text-ink-muted focus:outline-none focus:border-saffron-600 focus:ring-2 focus:ring-saffron-600/15 transition-all"
+                          className="w-full px-4 py-3 rounded-lg bg-canvas dark:bg-[#081338] border border-hairline dark:border-[#243E8F] text-ink dark:text-slate-100 placeholder:text-ink-muted dark:placeholder:text-slate-400 focus:outline-none focus:border-saffron-600 dark:focus:border-saffron-400 focus:ring-2 focus:ring-saffron-600/15 dark:focus:ring-saffron-400/25 transition-all"
                           placeholder="ananya@startup.in"
                         />
                       </div>
 
                       <div className="space-y-2">
-                        <label htmlFor="reg-org" className="block text-sm font-semibold text-navy">
+                        <label htmlFor="reg-org" className="block text-sm font-semibold text-ink">
                           Startup / Institution / Organization
                         </label>
                         <input
@@ -468,7 +476,7 @@ const RegisterContent: React.FC = () => {
                           name="organization"
                           value={formData.organization}
                           onChange={handleChange}
-                          className="w-full px-4 py-3 rounded-lg bg-canvas border border-hairline text-navy placeholder:text-ink-muted focus:outline-none focus:border-saffron-600 focus:ring-2 focus:ring-saffron-600/15 transition-all"
+                          className="w-full px-4 py-3 rounded-lg bg-canvas dark:bg-[#081338] border border-hairline dark:border-[#243E8F] text-ink dark:text-slate-100 placeholder:text-ink-muted dark:placeholder:text-slate-400 focus:outline-none focus:border-saffron-600 dark:focus:border-saffron-400 focus:ring-2 focus:ring-saffron-600/15 dark:focus:ring-saffron-400/25 transition-all"
                           placeholder="Ramaiah University / Venture Labs"
                         />
                       </div>
@@ -492,7 +500,7 @@ const RegisterContent: React.FC = () => {
                       </button>
 
                       <div className="flex items-center justify-center gap-2 text-xs text-ink-muted pt-2">
-                        <ShieldCheck size={14} className="text-indiaGreen-600 shrink-0" />
+                        <ShieldCheck size={14} className="text-indiaGreen-600 dark:text-emerald-400 shrink-0" />
                         <span>
                           You will be redirected to the official RUAS payment portal to complete checkout.
                         </span>

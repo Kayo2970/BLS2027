@@ -27,18 +27,18 @@ const About: React.FC = () => {
             transition={{ duration: 0.65, ease: MOTION_EASE }}
             className="lg:col-span-5"
           >
-            <span className="inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-widest text-saffron-600 mb-3">
-              <span className="w-2 h-2 rounded-full bg-saffron-600" />
+            <span className="inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-widest text-saffron-600 dark:text-saffron-400 mb-3">
+              <span className="w-2 h-2 rounded-full bg-saffron-600 dark:bg-saffron-400" />
               2027 Mandate: Entrepreneurship
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-navy leading-tight mb-5">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink leading-tight mb-5">
               From Campus Prototypes to Category-Defining Ventures.
             </h2>
             <p className="text-ink-secondary text-base leading-relaxed mb-4">
-              Hosted by the <strong className="text-navy font-semibold">{SUMMIT_META.organizer}</strong>, Bharat Lead Summit 2027 convenes founders, deep-tech researchers, venture investors, and policy architects at {SUMMIT_META.venue}.
+              Hosted by the <strong className="text-ink font-semibold">{SUMMIT_META.organizer}</strong>, Bharat Lead Summit 2027 convenes founders, deep-tech researchers, venture investors, and policy architects at {SUMMIT_META.venue}.
             </p>
             <p className="text-ink-secondary text-base leading-relaxed mb-6">
-              Under the 2027 theme of <strong className="text-navy font-semibold">Entrepreneurship</strong>, our focus shifts from passive dialogue to venture execution: zero-to-one product discipline, sovereign AI and deep-tech commercialization, and direct capital readiness.
+              Under the 2027 theme of <strong className="text-ink font-semibold">Entrepreneurship</strong>, our focus shifts from passive dialogue to venture execution: zero-to-one product discipline, sovereign AI and deep-tech commercialization, and direct capital readiness.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -50,7 +50,7 @@ const About: React.FC = () => {
               </Link>
               <Link
                 to="/register"
-                className="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface border border-hairline text-navy text-sm font-semibold hover:border-navy"
+                className="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface border border-hairline text-ink text-sm font-semibold hover:border-ink"
               >
                 Delegate Passes
               </Link>
@@ -69,21 +69,21 @@ const About: React.FC = () => {
               <div className="p-6 md:p-7 flex-1 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className="w-10 h-10 rounded-lg bg-saffron-50 border border-saffron-100 flex items-center justify-center text-saffron-600 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+                    <div className="w-10 h-10 rounded-lg bg-saffron-50 border border-saffron-100 dark:bg-saffron-400/15 dark:border-saffron-400/30 flex items-center justify-center text-saffron-600 dark:text-saffron-400 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
                       <Compass className="w-5 h-5" />
                     </div>
                     <span className="font-mono-code text-xs text-ink-muted tracking-wider">
                       01 / VISION
                     </span>
                   </div>
-                  <h3 className="font-display text-xl font-bold text-navy mb-3">
+                  <h3 className="font-display text-xl font-bold text-ink mb-3">
                     Our Vision
                   </h3>
                   <p className="text-ink-secondary text-sm leading-relaxed">
                     To cultivate an ecosystem where India's next generation of founders build globally competitive, capital-efficient, and socially grounded enterprises aligned with Viksit Bharat 2047.
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-hairline font-mono-code text-xs text-saffron-700">
+                <div className="mt-6 pt-4 border-t border-hairline font-mono-code text-xs text-saffron-700 dark:text-saffron-400">
                   Viksit Bharat 2047 Alignment
                 </div>
               </div>
@@ -96,25 +96,25 @@ const About: React.FC = () => {
               transition={{ duration: 0.65, delay: 0.1, ease: MOTION_EASE }}
               className="group summit-card summit-card-shimmer summit-card-green overflow-hidden flex flex-col justify-between"
             >
-              <div className="h-1 w-full bg-indiaGreen-500" />
+              <div className="h-1 w-full bg-indiaGreen-500 dark:bg-emerald-400" />
               <div className="p-6 md:p-7 flex-1 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className="w-10 h-10 rounded-lg bg-indiaGreen-50 border border-indiaGreen-100 flex items-center justify-center text-indiaGreen-600 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+                    <div className="w-10 h-10 rounded-lg bg-indiaGreen-50 border border-indiaGreen-100 dark:bg-emerald-400/15 dark:border-emerald-400/30 flex items-center justify-center text-indiaGreen-600 dark:text-emerald-400 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
                       <Target className="w-5 h-5" />
                     </div>
                     <span className="font-mono-code text-xs text-ink-muted tracking-wider">
                       02 / MISSION
                     </span>
                   </div>
-                  <h3 className="font-display text-xl font-bold text-navy mb-3">
+                  <h3 className="font-display text-xl font-bold text-ink mb-3">
                     Our Mission
                   </h3>
                   <p className="text-ink-secondary text-sm leading-relaxed">
                     To bridge academic research, operator mentorship, and institutional capital through live pitch rooms, deep-tech dialogues, and hands-on venture clinics in Bengaluru.
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-hairline font-mono-code text-xs text-indiaGreen-600">
+                <div className="mt-6 pt-4 border-t border-hairline font-mono-code text-xs text-indiaGreen-600 dark:text-emerald-400">
                   Build for Bharat. Scale for the World.
                 </div>
               </div>
@@ -126,14 +126,14 @@ const About: React.FC = () => {
         <div className="pt-10 border-t border-hairline">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
-              <h3 className="font-display text-2xl md:text-3xl font-bold text-navy">
+              <h3 className="font-display text-2xl md:text-3xl font-bold text-ink">
                 Four Pillars of the 2027 Summit
               </h3>
               <p className="text-ink-secondary text-sm md:text-base mt-1">
                 Every keynote, panel, and workshop is anchored to one of four core venture disciplines.
               </p>
             </div>
-            <span className="font-mono-code text-xs text-indiaGreen-600 font-semibold uppercase tracking-wider">
+            <span className="font-mono-code text-xs text-indiaGreen-600 dark:text-emerald-400 font-semibold uppercase tracking-wider">
               4 Core Tracks | 2 Days
             </span>
           </div>
@@ -158,21 +158,21 @@ const About: React.FC = () => {
                       <div
                         className={`w-10 h-10 rounded-lg flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 ${
                           isGreen
-                            ? 'bg-indiaGreen-50 border border-indiaGreen-100 text-indiaGreen-600'
-                            : 'bg-saffron-50 border border-saffron-100 text-saffron-600'
+                            ? 'bg-indiaGreen-50 border border-indiaGreen-100 text-indiaGreen-600 dark:bg-emerald-400/15 dark:border-emerald-400/30 dark:text-emerald-400'
+                            : 'bg-saffron-50 border border-saffron-100 text-saffron-600 dark:bg-saffron-400/15 dark:border-saffron-400/30 dark:text-saffron-400'
                         }`}
                       >
                         <Icon className="w-5 h-5" />
                       </div>
                       <span
                         className={`font-mono-code text-xs font-semibold ${
-                          isGreen ? 'text-indiaGreen-600' : 'text-saffron-600'
+                          isGreen ? 'text-indiaGreen-600 dark:text-emerald-400' : 'text-saffron-600 dark:text-saffron-400'
                         }`}
                       >
                         {pillar.index}
                       </span>
                     </div>
-                    <h4 className="font-display text-lg font-bold text-navy mb-2">
+                    <h4 className="font-display text-lg font-bold text-ink mb-2">
                       {pillar.title}
                     </h4>
                     <p className="text-ink-secondary text-sm leading-relaxed">

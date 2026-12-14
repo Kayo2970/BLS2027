@@ -16,6 +16,30 @@
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0B1F5C" />
 
+    <!-- FOUC Prevention: apply theme class before first paint -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('bls-theme');
+          var mode = stored === 'light' || stored === 'dark' || stored === 'auto' ? stored : 'auto';
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved = mode === 'auto' ? (prefersDark ? 'dark' : 'light') : mode;
+          var root = document.documentElement;
+          if (resolved === 'dark') {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+          root.setAttribute('data-theme', resolved);
+          root.style.colorScheme = resolved;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', resolved === 'dark' ? '#060E2B' : '#0B1F5C');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://bharatleadsummit.com/" />
@@ -41,6 +65,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
+        darkMode: 'class',
         theme: {
           extend: {
             screens: {
@@ -53,9 +78,9 @@
               mono: ['"JetBrains Mono"', 'monospace'],
             },
             colors: {
-              canvas: '#F9FAFB',
-              surface: '#FFFFFF',
-              subtle: '#F1F4F9',
+              canvas: 'rgb(var(--bg-canvas-rgb) / <alpha-value>)',
+              surface: 'rgb(var(--bg-surface-rgb) / <alpha-value>)',
+              subtle: 'rgb(var(--bg-subtle-rgb) / <alpha-value>)',
               navy: {
                 DEFAULT: '#0B1F5C',
                 deep: '#091540',
@@ -63,14 +88,14 @@
                 tint: '#EEF2FF',
               },
               ink: {
-                DEFAULT: '#0B1F5C',
-                deep: '#091540',
-                secondary: '#334155',
-                muted: '#526071',
+                DEFAULT: 'rgb(var(--ink-primary-rgb) / <alpha-value>)',
+                deep: 'rgb(var(--ink-deep-rgb) / <alpha-value>)',
+                secondary: 'rgb(var(--ink-secondary-rgb) / <alpha-value>)',
+                muted: 'rgb(var(--ink-muted-rgb) / <alpha-value>)',
               },
               hairline: {
-                DEFAULT: '#E2E8F0',
-                strong: '#CBD5E1',
+                DEFAULT: 'rgb(var(--border-hairline-rgb) / <alpha-value>)',
+                strong: 'rgb(var(--border-strong-rgb) / <alpha-value>)',
               },
               saffron: {
                 50: '#FFF7ED',
@@ -103,9 +128,9 @@
               },
             },
             boxShadow: {
-              'ink-sm': '0 2px 8px -2px rgba(11, 31, 92, 0.06)',
-              'ink-md': '0 12px 32px -8px rgba(11, 31, 92, 0.10)',
-              'ink-lg': '0 24px 48px -12px rgba(11, 31, 92, 0.15)',
+              'ink-sm': 'var(--shadow-ink-sm, 0 2px 8px -2px rgba(11, 31, 92, 0.06))',
+              'ink-md': 'var(--shadow-ink-md, 0 12px 32px -8px rgba(11, 31, 92, 0.10))',
+              'ink-lg': 'var(--shadow-ink-lg, 0 24px 48px -12px rgba(11, 31, 92, 0.15))',
               'ember-sm': '0 8px 24px -6px rgba(200, 75, 0, 0.25)',
               'saffron-sm': '0 8px 24px -6px rgba(200, 75, 0, 0.25)',
               'green-sm': '0 8px 24px -6px rgba(19, 136, 8, 0.22)',
@@ -140,7 +165,7 @@
       };
     </script>
   </head>
-  <body class="bg-canvas text-ink antialiased selection:bg-saffron-100 selection:text-saffron-900">
+  <body class="bg-canvas text-ink antialiased selection:bg-saffron-100 selection:text-saffron-900 dark:selection:bg-saffron-400/25 dark:selection:text-saffron-100">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

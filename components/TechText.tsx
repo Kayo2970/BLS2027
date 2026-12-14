@@ -7,6 +7,7 @@ const INHERIT = /^(currentcolor|inherit)$/i;
 const INTRO_DELAY = 0.15;
 const KICK_DECAY = 0.62;
 const TRICOLOR_STOPS = ['#C84B00', '#0B1F5C', '#138808'];
+const TRICOLOR_STOPS_DARK = ['#FF9933', '#F1F5FF', '#4ADE80'];
 
 const approach = (current: number, target: number, dt: number, seconds: number) =>
   current + (target - current) * (1 - Math.exp(-dt / seconds));
@@ -234,9 +235,12 @@ const TechText: React.FC<TechTextProps> = ({
       `${s.fontWeight} ${size}px ${family(s)}`;
 
     const palette = (s: NonNullable<typeof settingsRef.current>) => {
-      const current = getComputedStyle(container).color || '#000000';
+      const isDark = document.documentElement.classList.contains('dark');
+      const current = getComputedStyle(container).color || (isDark ? '#F1F5FF' : '#000000');
       const pick = (value: string) => (!value || INHERIT.test(String(value).trim()) ? current : value);
-      return { ink: pick(s.color), accent: pick(s.accentColor) };
+      const rawAccent = pick(s.accentColor);
+      const accent = isDark && rawAccent.trim().toUpperCase() === '#C84B00' ? '#FF9933' : rawAccent;
+      return { ink: pick(s.color), accent };
     };
 
     const setFont = (
@@ -275,11 +279,12 @@ const TechText: React.FC<TechTextProps> = ({
 
       let paint: string | CanvasGradient = ink;
       if (s.tricolor) {
+        const stops = document.documentElement.classList.contains('dark') ? TRICOLOR_STOPS_DARK : TRICOLOR_STOPS;
         const span = Math.max(1, view.right - view.left);
         const grad = c.createLinearGradient(view.left, 0, view.left + span, 0);
-        grad.addColorStop(0, TRICOLOR_STOPS[0]);
-        grad.addColorStop(0.5, TRICOLOR_STOPS[1]);
-        grad.addColorStop(1, TRICOLOR_STOPS[2]);
+        grad.addColorStop(0, stops[0]);
+        grad.addColorStop(0.5, stops[1]);
+        grad.addColorStop(1, stops[2]);
         paint = grad;
       }
 
@@ -312,6 +317,7 @@ const TechText: React.FC<TechTextProps> = ({
         s.align,
         ink,
         s.tricolor,
+        document.documentElement.classList.contains('dark'),
         s.dashLength,
         s.dashGap,
         s.strokeWidth,
