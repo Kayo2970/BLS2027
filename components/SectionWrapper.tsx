@@ -17,7 +17,7 @@ const SectionWrapper: React.FC<SectionWrapperProps> = ({
   return (
     <section
       id={id}
-      className={`relative py-16 md:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto scroll-mt-20 ${className}`}
+      className={`relative py-16 md:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto scroll-mt-28 ${className}`}
     >
       <AnimatedContent
         distance={50}

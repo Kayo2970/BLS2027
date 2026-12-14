@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import Navbar from './components/Navbar';
 import Contact from './components/Contact';
 import ScrollToTop from './components/ScrollToTop';
+import BackToTop from './components/BackToTop';
 import Analytics from './components/Analytics';
 
 // Pages
@@ -50,6 +51,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       </main>
 
       {showFooter && <Contact />}
+      <BackToTop />
     </div>
   );
 };

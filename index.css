@@ -220,3 +220,8 @@ h1, h2, h3, h4, h5, h6, .font-display {
     scroll-behavior: auto !important;
   }
 }
+
+/* Ensure anchor links clear the fixed CardNav header on mobile & desktop */
+[id] {
+  scroll-margin-top: 7.5rem;
+}
