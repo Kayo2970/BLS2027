@@ -50,7 +50,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         size={0.14}
         force={0.56}
         swirl={0.7}
-        trail={0.42}
+        trail={0.2}
         clickSplash
         colorSpeed={0.245}
         intensity={0.07}
