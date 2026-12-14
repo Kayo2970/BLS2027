@@ -31,8 +31,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   const location = useLocation();
   const { resolvedTheme } = useTheme();
   const isChromeless = CHROMELESS_ROUTES.includes(location.pathname);
-  // Hide the global footer on the Contact page since it has its own contact info
-  const showFooter = location.pathname !== '/contact' && !isChromeless;
+  // Render a compact footer on the Contact page since it already displays contact info
+  const isContactPage = location.pathname === '/contact';
 
   if (isChromeless) {
     return (
@@ -70,7 +70,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         {children}
       </main>
 
-      {showFooter && <Contact />}
+      {!isChromeless && <Contact compact={isContactPage} />}
       <BackToTop />
       <MagicBentoEffect />
     </div>

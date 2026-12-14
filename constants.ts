@@ -67,6 +67,12 @@ export const SUMMIT_META = {
   centrePhone: '+91 891 013 3283',
 };
 
+export const DEVELOPER_CREDIT = {
+  label: 'Designed & Developed by',
+  name: 'Kayomarz Pavri',
+  url: 'https://www.linkedin.com/in/kayomarz-pavri-4b2110188/',
+};
+
 export const ENTREPRENEURSHIP_PILLARS = [
   {
     id: 'zero-to-one',

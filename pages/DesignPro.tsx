@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Menu, X, ArrowRight, ArrowUpRight } from 'lucide-react';
 import ShinyText from '../components/ShinyText';
+import { DEVELOPER_CREDIT } from '../constants';
 
 const VIDEO_URL =
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_105406_16f4600d-7a92-4292-b96e-b19156c7830a.mp4';
@@ -142,6 +143,18 @@ const DesignPro: React.FC = () => {
             <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
           </motion.button>
         </div>
+
+        <footer className="pb-4 px-4 text-center text-xs text-white/65">
+          {DEVELOPER_CREDIT.label}{' '}
+          <a
+            href={DEVELOPER_CREDIT.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-white hover:text-white/90 font-medium underline underline-offset-4"
+          >
+            {DEVELOPER_CREDIT.name}
+          </a>
+        </footer>
       </div>
     </section>
   );

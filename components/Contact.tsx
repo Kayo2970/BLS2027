@@ -21,9 +21,14 @@ import {
   BROCHURE_URL,
   SUMMIT_META,
   NAV_LINKS,
+  DEVELOPER_CREDIT,
 } from '../constants';
 
-const Contact: React.FC = () => {
+interface ContactProps {
+  compact?: boolean;
+}
+
+const Contact: React.FC<ContactProps> = ({ compact = false }) => {
   const [mapActive, setMapActive] = useState(false);
 
   const formattedWhatsapp = WHATSAPP_NUMBER.startsWith('91')
@@ -46,8 +51,14 @@ const Contact: React.FC = () => {
     >
       <div className="h-[3px] w-full tricolor-bar" aria-hidden="true" />
 
-      <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10 relative z-10">
-        {/* Top Grid */}
+      <div
+        className={`max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 ${
+          compact ? 'py-8' : 'pt-16 pb-10'
+        }`}
+      >
+        {!compact && (
+          <>
+            {/* Top Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
           {/* Brand & Organizer */}
           <div className="lg:col-span-5 space-y-5">
@@ -199,10 +210,23 @@ const Contact: React.FC = () => {
             </div>
           )}
         </div>
+          </>
+        )}
 
         {/* Bottom Copyright Bar */}
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/55">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-white/60 text-center md:text-left">
           <p>© 2027 {SUMMIT_META.organizer}. All rights reserved.</p>
+          <p>
+            {DEVELOPER_CREDIT.label}{' '}
+            <a
+              href={DEVELOPER_CREDIT.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-saffron-400 hover:text-white font-semibold underline decoration-saffron-400/50 underline-offset-4 hover:decoration-white transition-colors"
+            >
+              {DEVELOPER_CREDIT.name}
+            </a>
+          </p>
           <p className="font-mono-code text-[11px] uppercase tracking-[0.14em]">
             {SUMMIT_META.dates}
           </p>
