@@ -36,20 +36,21 @@ const Hero: React.FC = () => {
   }, []);
 
   return (
-    <section className="min-h-[100dvh] flex flex-col justify-between bg-canvas bg-grid-architectural pt-20 md:pt-24 relative overflow-hidden">
+    <section className="min-h-[100dvh] flex flex-col justify-between bg-white bg-grid-architectural pt-20 md:pt-24 relative overflow-hidden">
       {/* Indian Tricolor WebGL2 Aurora Hero Background */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
         <Aurora
-          colorStops={['#FF9933', '#FFFFFF', '#138808']}
+          colorStops={['#FF9933', '#FFFFFF', '#FFFFFF', '#FFFFFF', '#138808']}
           amplitude={1.1}
           blend={0.55}
           height={0.62}
           speed={0.9}
           glow={0.65}
           layers={2}
-          opacity={0.9}
+          opacity={0.85}
           lightMode={true}
         />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-white/55 to-white/85 md:from-transparent md:via-white/20 md:to-white/45" />
       </div>
 
       <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex items-center py-10 md:py-14 relative z-10">
