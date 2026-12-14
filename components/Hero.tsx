@@ -81,7 +81,8 @@ const Hero: React.FC = () => {
                 dashGap={2}
                 specks={12}
                 intro="assemble"
-                introDuration={1.6}
+                introDuration={3.2}
+                speed={0.5}
                 clickKick={true}
                 guides={false}
               />
