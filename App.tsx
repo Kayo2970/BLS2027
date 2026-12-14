@@ -45,7 +45,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   return (
     <div className="relative min-h-[100dvh] bg-canvas text-ink font-sans selection:bg-saffron-100 selection:text-saffron-900 overflow-x-clip flex flex-col">
       <SplashCursor
-        rainbow
+        colors={['#10b981', '#ffffff', '#f97316']}
+        rainbow={false}
         size={0.6}
         force={0.8}
         swirl={1}
@@ -55,6 +56,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         intensity={0.35}
         momentum={2.6}
         glow={0.4}
+        quality="high"
         contained
       />
       <ScrollToTop />

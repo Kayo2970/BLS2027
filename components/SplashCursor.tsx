@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
 export interface SplashCursorProps {
+  colors?: string[];
   rainbow?: boolean;
   size?: number;
   force?: number;
@@ -40,7 +41,8 @@ interface DoubleFBO {
 }
 
 const SplashCursor: React.FC<SplashCursorProps> = ({
-  rainbow = true,
+  colors = ['#10b981', '#ffffff', '#f97316'],
+  rainbow = false,
   size = 0.6,
   force = 0.8,
   swirl = 1,
@@ -531,10 +533,33 @@ const SplashCursor: React.FC<SplashCursorProps> = ({
       }
     };
 
+    const parseHex = (hex: string): [number, number, number] => {
+      const clean = hex.replace('#', '').trim();
+      const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+      const n = parseInt(full, 16);
+      if (Number.isNaN(n)) return [0.95, 0.42, 0.08];
+      return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+    };
+
+    const paletteRgb = (colors.length ? colors : ['#10b981', '#ffffff', '#f97316']).map(parseHex);
+
     const nextColor = () => {
-      if (!rainbow) return [0.95, 0.42, 0.08];
-      const [r, g, b] = hsvToRgb(hue % 1, 0.9, 1.0);
-      return [r * 0.25, g * 0.25, b * 0.25];
+      if (rainbow) {
+        const [r, g, b] = hsvToRgb(hue % 1, 0.9, 1.0);
+        return [r * 0.25, g * 0.25, b * 0.25];
+      }
+      const len = paletteRgb.length;
+      const pos = ((hue % 1) + 1) % 1 * len;
+      const idx = Math.floor(pos) % len;
+      const next = (idx + 1) % len;
+      const t = pos - Math.floor(pos);
+      const a = paletteRgb[idx];
+      const b = paletteRgb[next];
+      return [
+        (a[0] + (b[0] - a[0]) * t) * 0.28,
+        (a[1] + (b[1] - a[1]) * t) * 0.28,
+        (a[2] + (b[2] - a[2]) * t) * 0.28,
+      ];
     };
 
     const splat = (x: number, y: number, dx: number, dy: number, col: number[]) => {
@@ -695,7 +720,7 @@ const SplashCursor: React.FC<SplashCursorProps> = ({
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
     };
-  }, [rainbow, size, force, swirl, trail, clickSplash, colorSpeed, intensity, momentum, glow, quality, theme]);
+  }, [colors, rainbow, size, force, swirl, trail, clickSplash, colorSpeed, intensity, momentum, glow, quality, theme]);
 
   return (
     <canvas
