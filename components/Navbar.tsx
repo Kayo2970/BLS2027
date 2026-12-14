@@ -89,8 +89,13 @@ const Navbar: React.FC = () => {
         <CardNav
           items={NAV_CARDS}
           logo={
-            <span className="inline-flex items-center gap-2.5">
-              <img src={LOGO_URL} alt="BLS 2027" className="h-7 w-auto object-contain" />
+            <span className="inline-flex h-7 items-center gap-2.5">
+              <img
+                src={LOGO_URL}
+                alt="BLS 2027"
+                style={{ height: '28px', width: '28px' }}
+                className="h-7 w-7 object-contain shrink-0"
+              />
               <span className="hidden sm:inline-flex flex-col leading-none text-left">
                 <span className="font-display font-bold text-xs tracking-wider uppercase text-navy">
                   Bharat Lead Summit
