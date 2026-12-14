@@ -53,7 +53,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         trail={0.6}
         clickSplash
         colorSpeed={0.35}
-        intensity={0.35}
+        intensity={0.1}
         momentum={2.6}
         glow={0.4}
         quality="high"
