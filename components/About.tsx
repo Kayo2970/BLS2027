@@ -45,7 +45,7 @@ const About: React.FC = () => {
                 to="/summit"
                 className="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-saffron-600 text-white text-sm font-semibold hover:bg-saffron-700"
               >
-                Explore Venture Tracks
+                Explore Engagement Activities
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
               <Link

@@ -89,7 +89,7 @@ const Highlights: React.FC<HighlightsProps> = ({ limit, showTitle = true }) => {
             <div className="tricolor-bar h-1 w-full" />
             <div className="px-6 py-4 border-b border-hairline flex flex-wrap items-center justify-between gap-2 bg-subtle/60">
               <span className="font-mono-code text-xs uppercase tracking-wider text-ink font-semibold">
-                2027 Venture Tracks
+                Special Engagement Activities
               </span>
               <Link
                 to="/summit#agenda"

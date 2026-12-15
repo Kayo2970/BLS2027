@@ -65,7 +65,7 @@ const getNavCards = (isDark: boolean): CardNavItem[] => [
   },
   {
     label: 'The Summit 2027',
-    description: 'Venture tracks, keynotes, speaker lineup, and past legacy.',
+    description: 'Engagement activities, keynotes, speaker lineup, and past legacy.',
     bgColor: isDark
       ? 'linear-gradient(180deg, #112563 0%, #091540 100%)'
       : 'linear-gradient(180deg, #0B1F5C 0%, #091540 100%)',

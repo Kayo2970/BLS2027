@@ -100,14 +100,14 @@ const Agenda: React.FC = () => {
             <div>
               <span className="inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-widest text-saffron-600 dark:text-saffron-400 mb-2">
                 <Layers className="w-3.5 h-3.5" />
-                2027 Program Architecture
+                Beyond the Sessions
               </span>
               <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
-                Venture Tracks &amp; Themes
+                Special Engagement Activities
               </h2>
             </div>
             <p className="text-sm text-ink-secondary max-w-md">
-              Four specialized stages engineered for founders, deep-tech builders, institutional investors, and campus innovators.
+              Four engagement formats connecting MedTech founders, investors, researchers, students, industry and healthcare institutions.
             </p>
           </div>
 
@@ -189,7 +189,7 @@ const Agenda: React.FC = () => {
                   Summit Schedule
                 </h2>
                 <p className="text-sm text-ink-secondary mt-1">
-                  Full two-day run-of-show at University House, RUAS Bengaluru.
+                  Proposed two-day programme, 11–12 February 2027, RUAS Bengaluru.
                 </p>
               </div>
 
@@ -278,7 +278,7 @@ const Agenda: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-saffron-600 dark:text-saffron-400" />
                     <h3 className="font-display text-lg font-bold text-ink">
-                      Core Discussion Topics
+                      Expected Outcomes
                     </h3>
                   </div>
                   <span className="font-mono-code text-xs text-indiaGreen-600 dark:text-emerald-400 font-semibold">
@@ -301,7 +301,7 @@ const Agenda: React.FC = () => {
 
                 <div className="mt-6 pt-4 border-t border-hairline flex items-center gap-2 text-xs text-ink-muted font-mono-code">
                   <Clock className="w-3.5 h-3.5 text-indiaGreen-600 dark:text-emerald-400" />
-                  <span>Doors open 08:30 AM IST both days</span>
+                  <span>Registration opens 09:00 AM IST both days</span>
                 </div>
               </div>
             </div>
