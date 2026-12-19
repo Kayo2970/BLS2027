@@ -60,6 +60,33 @@ const SplashCursor: React.FC<SplashCursorProps> = ({
   style,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const colorsKey = colors.join(',');
+  const settingsRef = useRef({
+    colors,
+    rainbow,
+    size,
+    force,
+    swirl,
+    trail,
+    clickSplash,
+    colorSpeed,
+    intensity,
+    momentum,
+    glow,
+  });
+  settingsRef.current = {
+    colors,
+    rainbow,
+    size,
+    force,
+    swirl,
+    trail,
+    clickSplash,
+    colorSpeed,
+    intensity,
+    momentum,
+    glow,
+  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -720,7 +747,7 @@ const SplashCursor: React.FC<SplashCursorProps> = ({
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
     };
-  }, [colors, rainbow, size, force, swirl, trail, clickSplash, colorSpeed, intensity, momentum, glow, quality, theme]);
+  }, [colorsKey, rainbow, size, force, swirl, trail, clickSplash, colorSpeed, intensity, momentum, glow, quality]);
 
   return (
     <canvas

@@ -5,6 +5,7 @@ import { ArrowRight, Calendar, FileText, MapPin, Building2 } from 'lucide-react'
 import Aurora from './Aurora';
 import TechText from './TechText';
 import Counter from './Counter';
+import { useTheme } from './ThemeContext';
 import {
   SUMMIT_META,
   VENTURE_TRACKS,
@@ -28,23 +29,13 @@ const getTimeLeft = () => {
 const Hero: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
   const [countdown, setCountdown] = useState(getTimeLeft);
-  const [isDark, setIsDark] = useState<boolean>(() =>
-    typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
-  );
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === 'dark';
   const tickerLoop = [...EVENT_TICKER_ITEMS, ...EVENT_TICKER_ITEMS];
 
   useEffect(() => {
     const id = window.setInterval(() => setCountdown(getTimeLeft()), 1000);
     return () => window.clearInterval(id);
-  }, []);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const syncTheme = () => setIsDark(root.classList.contains('dark'));
-    syncTheme();
-    const observer = new MutationObserver(syncTheme);
-    observer.observe(root, { attributes: true, attributeFilter: ['class', 'data-theme'] });
-    return () => observer.disconnect();
   }, []);
 
   return (
