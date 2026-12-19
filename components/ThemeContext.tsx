@@ -1,7 +1,13 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 export type ThemeMode = 'auto' | 'light' | 'dark';
 export type ResolvedTheme = 'light' | 'dark';
+
+export interface ThemeTransitionOrigin {
+  clientX: number;
+  clientY: number;
+}
 
 const STORAGE_KEY = 'bls-theme';
 const THEME_COLORS: Record<ResolvedTheme, string> = {
@@ -12,8 +18,8 @@ const THEME_COLORS: Record<ResolvedTheme, string> = {
 interface ThemeContextValue {
   mode: ThemeMode;
   resolvedTheme: ResolvedTheme;
-  setMode: (mode: ThemeMode) => void;
-  cycleMode: () => void;
+  setMode: (mode: ThemeMode, origin?: ThemeTransitionOrigin) => void;
+  cycleMode: (origin?: ThemeTransitionOrigin) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
@@ -36,6 +42,18 @@ const getSystemTheme = (): ResolvedTheme => {
     return 'light';
   }
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+};
+
+const applyThemeToDom = (resolved: ResolvedTheme) => {
+  const root = document.documentElement;
+  root.classList.toggle('dark', resolved === 'dark');
+  root.setAttribute('data-theme', resolved);
+  root.style.colorScheme = resolved;
+
+  const metaThemeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (metaThemeColor) {
+    metaThemeColor.setAttribute('content', THEME_COLORS[resolved]);
+  }
 };
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -63,15 +81,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const resolvedTheme: ResolvedTheme = mode === 'auto' ? systemTheme : mode;
 
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle('dark', resolvedTheme === 'dark');
-    root.setAttribute('data-theme', resolvedTheme);
-    root.style.colorScheme = resolvedTheme;
-
-    const metaThemeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (metaThemeColor) {
-      metaThemeColor.setAttribute('content', THEME_COLORS[resolvedTheme]);
-    }
+    applyThemeToDom(resolvedTheme);
   }, [resolvedTheme]);
 
   useEffect(() => {
@@ -82,13 +92,79 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [mode]);
 
-  const setMode = useCallback((nextMode: ThemeMode) => {
-    setModeState(nextMode);
-  }, []);
+  const runAnimatedSwitch = useCallback(
+    (computeNextMode: (prev: ThemeMode) => ThemeMode, origin?: ThemeTransitionOrigin) => {
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+      const startVT = (document as Document & {
+        startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+      }).startViewTransition;
 
-  const cycleMode = useCallback(() => {
-    setModeState((prev) => (prev === 'auto' ? 'light' : prev === 'light' ? 'dark' : 'auto'));
-  }, []);
+      if (reduced || typeof startVT !== 'function') {
+        if (!reduced) {
+          document.documentElement.classList.add('theme-transitioning');
+          window.setTimeout(() => document.documentElement.classList.remove('theme-transitioning'), 400);
+        }
+        setModeState(computeNextMode);
+        return;
+      }
+
+      const x = origin?.clientX ?? window.innerWidth - 48;
+      const y = origin?.clientY ?? 36;
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      const transition = startVT.call(document, () => {
+        flushSync(() => {
+          setModeState((prev) => {
+            const next = computeNextMode(prev);
+            const nextResolved: ResolvedTheme = next === 'auto' ? systemTheme : next;
+            applyThemeToDom(nextResolved);
+            return next;
+          });
+        });
+      });
+
+      transition.ready
+        .then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 540,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              pseudoElement: '::view-transition-new(root)',
+            }
+          );
+        })
+        .catch(() => {
+          // Ignore aborted transitions
+        });
+    },
+    [systemTheme]
+  );
+
+  const setMode = useCallback(
+    (nextMode: ThemeMode, origin?: ThemeTransitionOrigin) => {
+      runAnimatedSwitch(() => nextMode, origin);
+    },
+    [runAnimatedSwitch]
+  );
+
+  const cycleMode = useCallback(
+    (origin?: ThemeTransitionOrigin) => {
+      runAnimatedSwitch(
+        (prev) => (prev === 'auto' ? 'light' : prev === 'light' ? 'dark' : 'auto'),
+        origin
+      );
+    },
+    [runAnimatedSwitch]
+  );
 
   const value = useMemo(
     () => ({ mode, resolvedTheme, setMode, cycleMode }),

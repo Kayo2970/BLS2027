@@ -112,7 +112,7 @@ const Navbar: React.FC = () => {
   const themeCycleButton = (
     <button
       type="button"
-      onClick={cycleMode}
+      onClick={(e) => cycleMode(e)}
       aria-label={`Color theme: ${currentOption.label} (${resolvedTheme}). Switch to ${nextOption.label}`}
       title={`Theme: ${currentOption.label} — Click for ${nextOption.label}`}
       className="inline-flex h-[calc(var(--cn-bar)_-_var(--cn-inset)*2)] items-center gap-1.5 rounded-[calc(var(--cn-radius)_-_var(--cn-inset))] border border-[var(--cn-edge)] px-2.5 sm:px-3 text-xs font-mono-code font-semibold tracking-wide text-[var(--cn-text)] [background:none] hover:[background:var(--cn-hover)] transition-colors duration-200 cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--cn-ring)] shrink-0"
@@ -139,7 +139,7 @@ const Navbar: React.FC = () => {
           <button
             key={value}
             type="button"
-            onClick={() => setMode(value)}
+            onClick={(e) => setMode(value, e)}
             aria-pressed={active}
             tabIndex={open ? undefined : -1}
             className={`inline-flex items-center justify-center gap-1.5 h-9 rounded-[calc(var(--cn-radius)_-_var(--cn-inset)_-_3px)] text-xs font-mono-code font-semibold transition-all duration-150 cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--cn-ring)] ${
