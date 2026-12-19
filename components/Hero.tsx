@@ -13,7 +13,7 @@ import {
 } from '../constants';
 
 const POWER3_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const TARGET_DATE_MS = new Date('2027-02-11T09:00:00+05:30').getTime();
+const TARGET_DATE_MS = new Date('2027-02-25T09:00:00+05:30').getTime();
 
 const getTimeLeft = () => {
   const diff = Math.max(0, TARGET_DATE_MS - Date.now());
@@ -114,11 +114,11 @@ const Hero: React.FC = () => {
               {SUMMIT_META.subtitle}
             </p>
 
-            {/* Live Countdown to Feb 11, 2027 */}
+            {/* Live Countdown to Feb 25-26, 2027 */}
             <div className="mb-8 inline-flex flex-col gap-2.5 p-4 rounded-xl bg-surface/90 backdrop-blur-md border border-hairline shadow-ink-sm">
               <div className="flex items-center justify-between gap-4 font-mono-code text-[11px] uppercase tracking-wider text-ink-muted">
                 <span>Countdown to Summit Launch</span>
-                <span className="text-saffron-600 dark:text-saffron-400 font-semibold">Feb 11, 2027</span>
+                <span className="text-saffron-600 dark:text-saffron-400 font-semibold">Feb 25-26, 2027</span>
               </div>
               <div className="grid grid-cols-4 gap-3 sm:gap-4">
                 {[

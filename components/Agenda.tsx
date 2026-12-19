@@ -189,7 +189,7 @@ const Agenda: React.FC = () => {
                   Summit Schedule
                 </h2>
                 <p className="text-sm text-ink-secondary mt-1">
-                  Proposed two-day programme, 11–12 February 2027, RUAS Bengaluru.
+                  Proposed two-day programme, 25-26 February 2027, RUAS Bengaluru.
                 </p>
               </div>
 

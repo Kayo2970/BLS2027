@@ -59,7 +59,7 @@ export const SUMMIT_META = {
   tagline: 'Innovating Healthcare, Empowering Entrepreneurs, Transforming India',
   subtitle:
     'Two days of MedTech keynotes, startup showcases, investor roundtables, and academia–industry collaboration at Ramaiah University of Applied Sciences, Bengaluru.',
-  dates: '11–12 February 2027 | 2-Day Flagship Conclave',
+  dates: 'Feb 25-26, 2027 | 2-Day Flagship Conclave',
   venue: 'Gnanagangothri Campus, M. S. Ramaiah University of Applied Sciences',
   city: 'New BEL Road, MSR Nagar, Mathikere, Bengaluru, Karnataka 560054',
   organizer: 'LEADS Next Gen Centre, Faculty of Management and Commerce, RUAS',
