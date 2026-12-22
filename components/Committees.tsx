@@ -10,6 +10,7 @@ interface CommitteeMember {
   image: string;
   role: string;
   designation: string;
+  campus?: 'GG' | 'RTC';
   linkedin: string | null;
 }
 
@@ -18,13 +19,25 @@ const MemberCard: React.FC<{ member: CommitteeMember; compact?: boolean }> = ({
   compact = false,
 }) => (
   <div className="group summit-card summit-card-shimmer overflow-hidden flex flex-col justify-between">
-    <div className="relative aspect-square bg-subtle overflow-hidden border-b border-hairline">
+    <div className="relative aspect-[569/730] bg-subtle overflow-hidden border-b border-hairline">
       <img
         src={member.image}
         alt={member.name}
         loading="lazy"
         className="w-full h-full object-cover object-top portrait-grayscale group-hover:scale-105 transition-transform duration-500"
       />
+      {member.campus && (
+        <span
+          title={member.campus === 'GG' ? 'Gnanagangothri Campus' : 'Ramaiah Technology Campus'}
+          className={`absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-white/90 dark:bg-[#0B1A4A]/90 backdrop-blur-sm border font-mono-code text-[10px] font-semibold tracking-wide ${
+            member.campus === 'GG'
+              ? 'text-saffron-700 dark:text-saffron-400 border-saffron-200 dark:border-saffron-400/35'
+              : 'text-indiaGreen-700 dark:text-emerald-400 border-indiaGreen-200 dark:border-emerald-400/35'
+          }`}
+        >
+          {member.campus}
+        </span>
+      )}
       {member.linkedin && (
         <a
           href={member.linkedin}
@@ -69,30 +82,39 @@ const Committees: React.FC = () => {
       compact: false,
     },
     {
-      id: 'organizing-committee',
+      id: 'student-advisory-council',
       code: '02',
-      title: 'Organizing Committee',
-      subtitle: 'Senior student directors driving summit operations, partnerships, design, and research.',
+      title: 'Student Advisory Council',
+      subtitle: 'Senior student advisors mentoring committee strategy, branding, and cross-campus initiatives.',
+      members: COMMITTEES.studentAdvisory,
+      gridClass: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5',
+      compact: false,
+    },
+    {
+      id: 'core-committee',
+      code: '03',
+      title: 'Core Committee',
+      subtitle: 'Executive student leads across GG and RTC campuses driving summit operations, media, and finance.',
       members: COMMITTEES.core,
       gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
       compact: false,
     },
     {
-      id: 'organizing-members',
-      code: '03',
-      title: 'Organizing Members',
-      subtitle: 'Core execution leads managing logistics, marketing, finance, and delegate experience.',
-      members: COMMITTEES.organizingMembers,
+      id: 'trainee-associates',
+      code: '04',
+      title: 'Trainee Associates',
+      subtitle: 'Student trainee associates supporting multi-campus execution, hospitality, and delegate experience.',
+      members: COMMITTEES.traineeAssociates,
       gridClass: 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5',
       compact: true,
     },
     {
-      id: 'collaborative-partners',
-      code: '04',
-      title: 'Collaborative Partners',
-      subtitle: 'Industry and ecosystem specialists supporting strategic partnerships and outreach.',
-      members: COMMITTEES.collaborativePartners,
-      gridClass: 'grid-cols-1 sm:grid-cols-2 max-w-2xl',
+      id: 'alumni-student-council',
+      code: '05',
+      title: 'Alumni Student Council',
+      subtitle: 'Founding student directors guiding continuity, partnerships, and institutional legacy.',
+      members: COMMITTEES.alumniCouncil,
+      gridClass: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5',
       compact: false,
     },
   ];
@@ -106,7 +128,7 @@ const Committees: React.FC = () => {
               Summit Committees
             </h2>
             <p className="text-ink-secondary text-base mt-2 max-w-2xl">
-              The faculty council, student directors, and partner leads orchestrating Bharat Lead Summit 2027.
+              The faculty council, student advisory, core committee, trainee associates, and alumni directors orchestrating Bharat Lead Summit 2027.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
