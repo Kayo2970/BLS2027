@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Calendar, FileText, MapPin, Building2 } from 'lucide-react';
+import { ArrowRight, Calendar, MapPin, Building2 } from 'lucide-react';
 import Aurora from './Aurora';
 import TechText from './TechText';
 import Counter from './Counter';
 import { useTheme } from './ThemeContext';
 import {
+  LOGO_URL,
   SUMMIT_META,
   VENTURE_TRACKS,
   EVENT_TICKER_ITEMS,
-  BROCHURE_URL,
 } from '../constants';
 
 const POWER3_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -145,7 +145,7 @@ const Hero: React.FC = () => {
                 to="/register"
                 className="btn-tactile inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-saffron-600 hover:bg-saffron-700 text-white font-semibold text-base shadow-ember-sm"
               >
-                <span>Register as Delegate</span>
+                <span>Registration Opening Soon</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
@@ -155,16 +155,6 @@ const Hero: React.FC = () => {
               >
                 <span>Explore Summit Agenda</span>
               </Link>
-
-              <a
-                href={BROCHURE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold text-ink-secondary hover:text-saffron-600 dark:hover:text-saffron-400 transition-colors"
-              >
-                <FileText className="w-4 h-4" />
-                <span>Summit Brochure</span>
-              </a>
             </div>
 
             <div className="pt-6 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-ink-secondary">
@@ -190,9 +180,17 @@ const Hero: React.FC = () => {
             transition={{ duration: 0.65, delay: 0.1, ease: POWER3_OUT }}
             className="lg:col-span-5"
           >
-            <div className="summit-card summit-card-shimmer summit-card-accent bg-surface">
-              <div className="tricolor-bar h-1 w-full" />
-              <div className="p-5 sm:p-6">
+            <div className="relative">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 bg-white rounded-full px-2.5 py-1 shadow-sm border border-slate-200/80 dark:border-white/20 flex items-center justify-center">
+                <img
+                  src={LOGO_URL}
+                  alt="Bharat LEAD Summit Logo"
+                  className="h-6 w-auto object-contain"
+                />
+              </div>
+              <div className="summit-card summit-card-shimmer summit-card-accent bg-surface">
+                <div className="tricolor-bar h-1 w-full" />
+                <div className="p-5 sm:p-6 pt-6 sm:pt-7">
                 <div className="flex items-center justify-between border-b border-hairline pb-3.5 mb-4 font-mono-code text-xs text-ink-muted">
                   <span>BLS // 2027 VENTURE INDEX</span>
                   <span className="text-indiaGreen-600 dark:text-emerald-400 font-semibold">BENGALURU, IN</span>
@@ -246,6 +244,7 @@ const Hero: React.FC = () => {
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
+              </div>
               </div>
             </div>
           </motion.div>

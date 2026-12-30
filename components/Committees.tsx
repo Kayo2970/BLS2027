@@ -11,7 +11,7 @@ interface CommitteeMember {
   role: string;
   designation: string;
   campus?: 'GG' | 'RTC';
-  linkedin: string | null;
+  linkedin?: string | null;
 }
 
 const MemberCard: React.FC<{ member: CommitteeMember; compact?: boolean }> = ({
@@ -55,7 +55,7 @@ const MemberCard: React.FC<{ member: CommitteeMember; compact?: boolean }> = ({
         {member.name}
       </h4>
       <p className="font-mono-code text-[11px] text-saffron-600 dark:text-saffron-400 font-medium mt-1 leading-snug">
-        {member.role}
+        {member.campus ? `${member.role} (${member.campus})` : member.role}
       </p>
       <p className="text-xs text-ink-muted mt-1 leading-snug">
         {member.designation}
@@ -71,51 +71,53 @@ const Committees: React.FC = () => {
     ? { opacity: 1 }
     : { opacity: 0.2, y: 40, scale: 0.98 };
 
+  const committeesMap = COMMITTEES as unknown as Record<string, CommitteeMember[] | undefined>;
+
   const sections = [
     {
-      id: 'executive-council',
+      id: 'centers-leadership',
       code: '01',
-      title: 'Executive Council',
-      subtitle: 'Faculty leadership and strategic oversight from Ramaiah University of Applied Sciences.',
-      members: COMMITTEES.executive,
+      title: 'Centre Leadership',
+      subtitle: 'Institutional patronage, executive deanship, centre leadership, and faculty leads from RUAS.',
+      members: committeesMap.executive ?? [],
+      gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
+      compact: false,
+    },
+    {
+      id: 'alumni-student-council',
+      code: '02',
+      title: 'Alumni Student Council',
+      subtitle: 'Alumni student executive leadership spearheading legacy summits, mentorship, PR, and operations.',
+      members: committeesMap.alumni ?? committeesMap.core ?? [],
       gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
       compact: false,
     },
     {
       id: 'student-advisory-council',
-      code: '02',
+      code: '03',
       title: 'Student Advisory Council',
-      subtitle: 'Senior student advisors mentoring committee strategy, branding, and cross-campus initiatives.',
-      members: COMMITTEES.studentAdvisory,
-      gridClass: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5',
+      subtitle: 'Experienced student leaders providing strategic counsel, institutional continuity, and mentorship.',
+      members: committeesMap.studentAdvisory ?? committeesMap.collaborativePartners ?? [],
+      gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-5',
       compact: false,
     },
     {
       id: 'core-committee',
-      code: '03',
-      title: 'Core Committee',
-      subtitle: 'Executive student leads across GG and RTC campuses driving summit operations, media, and finance.',
-      members: COMMITTEES.core,
-      gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
-      compact: false,
-    },
-    {
-      id: 'trainee-associates',
       code: '04',
-      title: 'Trainee Associates',
-      subtitle: 'Student trainee associates supporting multi-campus execution, hospitality, and delegate experience.',
-      members: COMMITTEES.traineeAssociates,
+      title: 'Core Committee',
+      subtitle: 'Operational student leadership managing ground logistics, digital media, design, PR, and finance.',
+      members: committeesMap.coreCommittee ?? committeesMap.organizingMembers ?? [],
       gridClass: 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5',
       compact: true,
     },
     {
-      id: 'alumni-student-council',
+      id: 'training-associates',
       code: '05',
-      title: 'Alumni Student Council',
-      subtitle: 'Founding student directors guiding continuity, partnerships, and institutional legacy.',
-      members: COMMITTEES.alumniCouncil,
-      gridClass: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5',
-      compact: false,
+      title: 'Training Associates',
+      subtitle: 'Junior associate student trainees developing non-technical leadership and project execution capabilities.',
+      members: committeesMap.trainingAssociates ?? [],
+      gridClass: 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5',
+      compact: true,
     },
   ];
 

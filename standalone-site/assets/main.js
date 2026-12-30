@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Countdown
   const countdownEl = document.getElementById('countdown');
   if (countdownEl) {
-    const target = new Date('2027-04-10T09:00:00+05:30').getTime();
+    const target = new Date('2027-02-25T09:00:00+05:30').getTime();
     function tick() {
       const now = Date.now();
       const diff = target - now;

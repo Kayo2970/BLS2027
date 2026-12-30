@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Monitor, Moon, Sun, type LucideIcon } from 'lucide-react';
 import CardNav, { CardNavItem } from './CardNav';
 import { ThemeMode, useTheme } from './ThemeContext';
-import { BROCHURE_URL, LOGO_URL } from '../constants';
+import { LOGO_URL } from '../constants';
 
 interface RouterLinkAdapterProps {
   href?: string;
@@ -79,7 +79,7 @@ const getNavCards = (isDark: boolean): CardNavItem[] => [
   },
   {
     label: 'Partner & Connect',
-    description: 'Sponsorship tiers, campus venue, and summit brochure.',
+    description: 'Sponsorship tiers and campus venue.',
     bgColor: isDark
       ? 'linear-gradient(180deg, #0E6B05 0%, #0A5204 100%)'
       : 'linear-gradient(180deg, #138808 0%, #0E6B05 100%)',
@@ -87,7 +87,6 @@ const getNavCards = (isDark: boolean): CardNavItem[] => [
     links: [
       { label: 'Sponsorship', href: '/sponsorship' },
       { label: 'Contact & Venue', href: '/contact' },
-      { label: 'Summit Brochure', href: BROCHURE_URL },
     ],
   },
 ];
@@ -189,7 +188,7 @@ const Navbar: React.FC = () => {
           }
           logoAlt="Bharat Lead Summit 2027 Home"
           logoHref="/"
-          cta={{ label: 'Register Now', href: '/register' }}
+          cta={{ label: 'Registration Opening Soon', href: '/register' }}
           headerRight={themeCycleButton}
           drawerFooter={mobileThemeSegmented}
           theme={resolvedTheme}

@@ -1,10 +1,46 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Calendar, Layers, Compass, Clock } from 'lucide-react';
+import { Calendar, Layers, Compass, Clock, MapPin } from 'lucide-react';
 import { SUMMIT_SCHEDULE, AGENDA_TOPICS, VENTURE_TRACKS } from '../constants';
 
 const MOTION_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+type TrackGroup = 'L' | 'E' | 'A' | 'D';
+
+const TRACK_STYLES: Record<
+  TrackGroup,
+  { badge: string; dot: string; label: string; range: string }
+> = {
+  L: {
+    badge:
+      'bg-[#EEF2FF] text-[#0B1F5C] border-[#C7D2FE] dark:bg-blue-400/15 dark:text-blue-200 dark:border-blue-400/30',
+    dot: 'bg-[#0B1F5C] dark:bg-blue-300',
+    label: 'Leadership & Policy',
+    range: 'L1–L4',
+  },
+  E: {
+    badge:
+      'bg-emerald-50 text-emerald-900 border-emerald-200 dark:bg-emerald-400/15 dark:text-emerald-200 dark:border-emerald-400/30',
+    dot: 'bg-emerald-700 dark:bg-emerald-300',
+    label: 'Emerging Technologies',
+    range: 'E1–E3',
+  },
+  A: {
+    badge:
+      'bg-orange-50 text-orange-900 border-orange-200 dark:bg-orange-400/15 dark:text-orange-200 dark:border-orange-400/30',
+    dot: 'bg-orange-700 dark:bg-orange-300',
+    label: 'Accelerator Masterclasses',
+    range: 'A1–A3',
+  },
+  D: {
+    badge:
+      'bg-purple-50 text-purple-900 border-purple-200 dark:bg-purple-400/15 dark:text-purple-200 dark:border-purple-400/30',
+    dot: 'bg-purple-800 dark:bg-purple-300',
+    label: 'Dealroom & Discovery',
+    range: 'D1–D4',
+  },
+};
 
 interface ScheduleSpeaker {
   name: string;
@@ -17,6 +53,12 @@ interface ScheduleSpeaker {
 interface ScheduleItem {
   time: string;
   event: string;
+  subtitle?: string;
+  format?: string;
+  hall?: string;
+  parallelNote?: string;
+  trackCode?: string;
+  trackGroup?: TrackGroup;
   icon: React.ComponentType<{ className?: string }>;
   moderator?: ScheduleSpeaker;
   speakers?: ScheduleSpeaker[];
@@ -100,14 +142,14 @@ const Agenda: React.FC = () => {
             <div>
               <span className="inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-widest text-saffron-600 dark:text-saffron-400 mb-2">
                 <Layers className="w-3.5 h-3.5" />
-                Beyond the Sessions
+                Tracks &amp; Sessions
               </span>
               <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
-                Special Engagement Activities
+                Four Core Summit Tracks
               </h2>
             </div>
             <p className="text-sm text-ink-secondary max-w-md">
-              Four engagement formats connecting MedTech founders, investors, researchers, students, industry and healthcare institutions.
+              Four colour-coded programme tracks uniting policymakers, DeepTech and AI builders, investors, and student founders.
             </p>
           </div>
 
@@ -183,13 +225,18 @@ const Agenda: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Main Schedule Column */}
           <div className="lg:col-span-8">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
               <div>
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-ink">
                   Summit Schedule
                 </h2>
                 <p className="text-sm text-ink-secondary mt-1">
-                  Proposed two-day programme, 25-26 February 2027, RUAS Bengaluru.
+                  {activeDay === 'day1'
+                    ? 'Day One — Thursday, 25 February 2027'
+                    : 'Day Two — Friday, 26 February 2027'}
+                </p>
+                <p className="text-xs text-ink-muted mt-0.5">
+                  Sessions are in the Main Auditorium unless another hall is shown under the time.
                 </p>
               </div>
 
@@ -209,7 +256,7 @@ const Agenda: React.FC = () => {
                       : 'text-ink-secondary hover:text-ink'
                   }`}
                 >
-                  DAY 01
+                  DAY 01 · 25 FEB
                 </button>
                 <button
                   type="button"
@@ -222,35 +269,98 @@ const Agenda: React.FC = () => {
                       : 'text-ink-secondary hover:text-ink'
                   }`}
                 >
-                  DAY 02
+                  DAY 02 · 26 FEB
                 </button>
               </div>
+            </div>
+
+            {/* Track Colour Legend */}
+            <div className="flex flex-wrap items-center gap-2 mb-6 p-3 rounded-xl bg-surface border border-hairline">
+              <span className="font-mono-code text-[11px] uppercase tracking-wider text-ink-muted mr-1">
+                Tracks:
+              </span>
+              {(['L', 'E', 'A', 'D'] as TrackGroup[]).map((group) => {
+                const style = TRACK_STYLES[group];
+                return (
+                  <span
+                    key={group}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-xs font-medium ${style.badge}`}
+                  >
+                    <span className={`w-1.5 h-1.5 rounded-full ${style.dot}`} />
+                    <span className="font-mono-code font-semibold">{style.range}</span>
+                    <span>{style.label}</span>
+                  </span>
+                );
+              })}
             </div>
 
             <div className="space-y-3">
               {scheduleItems.map((item, idx) => {
                 const Icon = item.icon;
+                const trackStyle = item.trackGroup ? TRACK_STYLES[item.trackGroup] : null;
                 return (
                   <motion.div
                     key={`${activeDay}-${idx}-${item.time}`}
                     initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.35, delay: Math.min(idx * 0.02, 0.2), ease: MOTION_EASE }}
-                    className="group summit-card summit-card-shimmer p-5 flex flex-col sm:flex-row sm:items-start gap-4"
+                    className={`group summit-card summit-card-shimmer p-5 flex flex-col sm:flex-row sm:items-start gap-4 ${
+                      item.parallelNote
+                        ? 'border-l-4 border-l-purple-600 dark:border-l-purple-400'
+                        : ''
+                    }`}
                   >
-                    <div className="flex items-center gap-3 sm:w-32 shrink-0">
-                      <div className="w-8 h-8 rounded-lg bg-saffron-50 border border-saffron-100 dark:bg-saffron-400/15 dark:border-saffron-400/30 flex items-center justify-center text-saffron-600 dark:text-saffron-400 shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
-                        <Icon className="w-4 h-4" />
+                    <div className="flex sm:flex-col items-start gap-2.5 sm:w-44 shrink-0">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-8 h-8 rounded-lg bg-saffron-50 border border-saffron-100 dark:bg-saffron-400/15 dark:border-saffron-400/30 flex items-center justify-center text-saffron-600 dark:text-saffron-400 shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <span className="font-mono-code text-xs font-semibold text-ink whitespace-nowrap">
+                          {item.time}
+                        </span>
                       </div>
-                      <span className="font-mono-code text-xs font-semibold text-ink whitespace-nowrap">
-                        {item.time}
-                      </span>
+
+                      {item.hall && (
+                        <div className="sm:pl-10 flex flex-wrap items-center gap-1.5">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-subtle border border-hairline font-mono-code text-[11px] font-semibold text-ink-secondary">
+                            <MapPin className="w-3 h-3 text-saffron-600 dark:text-saffron-400" />
+                            {item.hall}
+                          </span>
+                          {item.parallelNote && (
+                            <span className="inline-flex items-center px-2 py-0.5 rounded bg-purple-50 text-purple-900 border border-purple-200 dark:bg-purple-400/15 dark:text-purple-200 dark:border-purple-400/30 font-mono-code text-[10px] font-semibold uppercase tracking-wide">
+                              {item.parallelNote}
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-display text-base md:text-lg font-bold text-ink leading-snug">
-                        {item.event}
-                      </h3>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {item.trackCode && trackStyle && (
+                          <span
+                            className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded border font-mono-code text-[11px] font-bold ${trackStyle.badge}`}
+                          >
+                            <span className={`w-1.5 h-1.5 rounded-full ${trackStyle.dot}`} />
+                            {item.trackCode}
+                          </span>
+                        )}
+                        <h3 className="font-display text-base md:text-lg font-bold text-ink leading-snug">
+                          {item.event}
+                        </h3>
+                      </div>
+
+                      {item.subtitle && (
+                        <p className="text-sm italic text-ink-secondary mt-1">
+                          {item.subtitle}
+                        </p>
+                      )}
+
+                      {item.format && (
+                        <p className="text-xs text-ink-muted mt-1.5 font-mono-code">
+                          Format: {item.format}
+                        </p>
+                      )}
 
                       {(item.moderator || (item.speakers && item.speakers.length > 0)) && (
                         <div className="flex flex-wrap gap-2 mt-3">

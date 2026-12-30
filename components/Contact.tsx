@@ -10,7 +10,6 @@ import {
   AtSign,
   Map as MapIcon,
   ArrowUpRight,
-  Download,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
@@ -18,7 +17,6 @@ import {
   CONTACT_EMAIL,
   WHATSAPP_NUMBER,
   LOGO_URL,
-  BROCHURE_URL,
   SUMMIT_META,
   NAV_LINKS,
   DEVELOPER_CREDIT,
@@ -124,20 +122,9 @@ const Contact: React.FC<ContactProps> = ({ compact = false }) => {
                   to="/register"
                   className="text-saffron-400 hover:text-white font-semibold transition-colors inline-flex items-center gap-1"
                 >
-                  <span>Register as Delegate</span>
+                  <span>Registration Opening Soon</span>
                   <ArrowUpRight size={14} />
                 </Link>
-              </li>
-              <li>
-                <a
-                  href={BROCHURE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white/75 hover:text-white transition-colors inline-flex items-center gap-1.5"
-                >
-                  <Download size={14} className="text-emerald-400" />
-                  <span>Summit Brochure</span>
-                </a>
               </li>
             </ul>
           </div>
