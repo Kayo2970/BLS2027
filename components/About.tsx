@@ -52,7 +52,7 @@ const About: React.FC = () => {
                 to="/register"
                 className="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface border border-hairline text-ink text-sm font-semibold hover:border-ink"
               >
-                Delegate Passes
+                Registration Opening Soon
               </Link>
             </div>
           </motion.div>
