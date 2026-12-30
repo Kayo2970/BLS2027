@@ -10,7 +10,8 @@ interface CommitteeMember {
   image: string;
   role: string;
   designation: string;
-  linkedin: string | null;
+  campus?: 'GG' | 'RTC';
+  linkedin?: string | null;
 }
 
 const MemberCard: React.FC<{ member: CommitteeMember; compact?: boolean }> = ({
@@ -25,6 +26,11 @@ const MemberCard: React.FC<{ member: CommitteeMember; compact?: boolean }> = ({
         loading="lazy"
         className="w-full h-full object-cover object-top portrait-grayscale group-hover:scale-105 transition-transform duration-500"
       />
+      {member.campus && (
+        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-white/90 dark:bg-[#0B1A4A]/90 backdrop-blur-sm border border-hairline font-mono-code text-[10px] font-bold tracking-wider text-ink">
+          {member.campus}
+        </span>
+      )}
       {member.linkedin && (
         <a
           href={member.linkedin}
@@ -42,7 +48,7 @@ const MemberCard: React.FC<{ member: CommitteeMember; compact?: boolean }> = ({
         {member.name}
       </h4>
       <p className="font-mono-code text-[11px] text-saffron-600 dark:text-saffron-400 font-medium mt-1 leading-snug">
-        {member.role}
+        {member.campus ? `${member.role} (${member.campus})` : member.role}
       </p>
       <p className="text-xs text-ink-muted mt-1 leading-snug">
         {member.designation}
@@ -58,42 +64,53 @@ const Committees: React.FC = () => {
     ? { opacity: 1 }
     : { opacity: 0.2, y: 40, scale: 0.98 };
 
+  const committeesMap = COMMITTEES as unknown as Record<string, CommitteeMember[] | undefined>;
+
   const sections = [
     {
-      id: 'executive-council',
+      id: 'centers-leadership',
       code: '01',
-      title: 'Executive Council',
-      subtitle: 'Faculty leadership and strategic oversight from Ramaiah University of Applied Sciences.',
-      members: COMMITTEES.executive,
+      title: 'Centre Leadership',
+      subtitle: 'Institutional patronage, executive deanship, centre leadership, and faculty leads from RUAS.',
+      members: committeesMap.executive ?? [],
       gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
       compact: false,
     },
     {
-      id: 'organizing-committee',
+      id: 'alumni-student-council',
       code: '02',
-      title: 'Organizing Committee',
-      subtitle: 'Senior student directors driving summit operations, partnerships, design, and research.',
-      members: COMMITTEES.core,
+      title: 'Alumni Student Council',
+      subtitle: 'Alumni student executive leadership spearheading legacy summits, mentorship, PR, and operations.',
+      members: committeesMap.alumni ?? committeesMap.core ?? [],
       gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
       compact: false,
     },
     {
-      id: 'organizing-members',
+      id: 'student-advisory-council',
       code: '03',
-      title: 'Organizing Members',
-      subtitle: 'Core execution leads managing logistics, marketing, finance, and delegate experience.',
-      members: COMMITTEES.organizingMembers,
+      title: 'Student Advisory Council',
+      subtitle: 'Experienced student leaders providing strategic counsel, institutional continuity, and mentorship.',
+      members: committeesMap.studentAdvisory ?? committeesMap.collaborativePartners ?? [],
+      gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-5',
+      compact: false,
+    },
+    {
+      id: 'core-committee',
+      code: '04',
+      title: 'Core Committee',
+      subtitle: 'Operational student leadership managing ground logistics, digital media, design, PR, and finance.',
+      members: committeesMap.coreCommittee ?? committeesMap.organizingMembers ?? [],
       gridClass: 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5',
       compact: true,
     },
     {
-      id: 'collaborative-partners',
-      code: '04',
-      title: 'Collaborative Partners',
-      subtitle: 'Industry and ecosystem specialists supporting strategic partnerships and outreach.',
-      members: COMMITTEES.collaborativePartners,
-      gridClass: 'grid-cols-1 sm:grid-cols-2 max-w-2xl',
-      compact: false,
+      id: 'training-associates',
+      code: '05',
+      title: 'Training Associates',
+      subtitle: 'Junior associate student trainees developing non-technical leadership and project execution capabilities.',
+      members: committeesMap.trainingAssociates ?? [],
+      gridClass: 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5',
+      compact: true,
     },
   ];
 

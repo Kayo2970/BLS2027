@@ -29,16 +29,16 @@ const About: React.FC = () => {
           >
             <span className="inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-widest text-saffron-600 dark:text-saffron-400 mb-3">
               <span className="w-2 h-2 rounded-full bg-saffron-600 dark:bg-saffron-400" />
-              2027 Mandate: Entrepreneurship
+              About the Centre &amp; Governance
             </span>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-ink leading-tight mb-5">
-              From Campus Prototypes to Category-Defining Ventures.
+              Centre for Leadership Empowering Attitude Development for Sustainability.
             </h2>
             <p className="text-ink-secondary text-base leading-relaxed mb-4">
-              Hosted by the <strong className="text-ink font-semibold">{SUMMIT_META.organizer}</strong>, Bharat Lead Summit 2027 convenes founders, deep-tech researchers, venture investors, and policy architects at {SUMMIT_META.venue}.
+              The <strong className="text-ink font-semibold">LEADS Next-Gen Centre</strong>, operating in strategic academic collaboration with the <strong className="text-ink font-semibold">{SUMMIT_META.organizer}</strong>, is a premier centre for excellence fostering multidisciplinary, non-technical leadership skill development towards strategic governance and future-ready capabilities across India.
             </p>
             <p className="text-ink-secondary text-base leading-relaxed mb-6">
-              Under the 2027 theme of <strong className="text-ink font-semibold">Entrepreneurship</strong>, our focus shifts from passive dialogue to venture execution: zero-to-one product discipline, sovereign AI and deep-tech commercialization, and direct capital readiness.
+              At <strong className="text-ink font-semibold">Bharat Lead Summit 2027</strong> at {SUMMIT_META.venue}, we combine empirical academic rigor with practical national leadership execution to empower future founders and institutional changemakers.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -80,7 +80,7 @@ const About: React.FC = () => {
                     Our Vision
                   </h3>
                   <p className="text-ink-secondary text-sm leading-relaxed">
-                    To cultivate an ecosystem where India's next generation of founders build globally competitive, capital-efficient, and socially grounded enterprises aligned with Viksit Bharat 2047.
+                    To empower future leaders to be purpose-driven, ethical changemakers who champion sustainable innovation, non-technical capability excellence, and shape an equitable, resilient future for Bharat and the world.
                   </p>
                 </div>
                 <div className="mt-6 pt-4 border-t border-hairline font-mono-code text-xs text-saffron-700 dark:text-saffron-400">
@@ -111,7 +111,7 @@ const About: React.FC = () => {
                     Our Mission
                   </h3>
                   <p className="text-ink-secondary text-sm leading-relaxed">
-                    To bridge academic research, operator mentorship, and institutional capital through live pitch rooms, deep-tech dialogues, and hands-on venture clinics in Bengaluru.
+                    To build an active ecosystem where experiential learning, high-stakes leadership simulations, and executive mentorship elevate individuals, enterprises, and communities — turning raw knowledge into purposeful, sustainable leadership action.
                   </p>
                 </div>
                 <div className="mt-6 pt-4 border-t border-hairline font-mono-code text-xs text-indiaGreen-600 dark:text-emerald-400">
