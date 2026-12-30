@@ -133,35 +133,7 @@ const Gallery: React.FC = () => {
 
   return (
     <>
-      <section id="gallery" className="py-16 md:py-24 bg-canvas border-b border-hairline">
-        <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
-              Summit Archive &amp; Moments
-            </h2>
-            <p className="text-ink-secondary text-base mt-2 max-w-2xl">
-              Highlights from keynotes, founder panels, Startup Expo showcases, and delegate dialogues at RUAS.
-            </p>
-          </div>
-
-          <Masonry
-            items={archiveItems}
-            columnWidth={260}
-            gap={14}
-            radius={12}
-            animateFrom="bottom"
-            hoverEffect="zoom"
-            captions="hover"
-            lightbox
-            draggable={false}
-            autoDrift
-            driftSpeed={24}
-            driftHeight={580}
-          />
-        </div>
-      </section>
-
-      <section id="glimpses-bls-2026" className="py-16 md:py-24 bg-surface border-b border-hairline">
+      <section id="glimpses-bls-2026" className="py-16 md:py-24 bg-canvas border-b border-hairline">
         <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
             <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
@@ -185,6 +157,34 @@ const Gallery: React.FC = () => {
             autoDrift
             driftSpeed={22}
             driftHeight={520}
+          />
+        </div>
+      </section>
+
+      <section id="gallery" className="py-16 md:py-24 bg-surface border-b border-hairline">
+        <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-10">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
+              Our Achievements
+            </h2>
+            <p className="text-ink-secondary text-base mt-2 max-w-2xl">
+              Highlights from keynotes, founder panels, Startup Expo showcases, and delegate dialogues at RUAS.
+            </p>
+          </div>
+
+          <Masonry
+            items={archiveItems}
+            columnWidth={260}
+            gap={14}
+            radius={12}
+            animateFrom="bottom"
+            hoverEffect="zoom"
+            captions="hover"
+            lightbox
+            draggable={false}
+            autoDrift
+            driftSpeed={24}
+            driftHeight={580}
           />
         </div>
       </section>
