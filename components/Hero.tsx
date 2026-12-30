@@ -7,6 +7,7 @@ import TechText from './TechText';
 import Counter from './Counter';
 import { useTheme } from './ThemeContext';
 import {
+  LOGO_URL,
   SUMMIT_META,
   VENTURE_TRACKS,
   EVENT_TICKER_ITEMS,
@@ -179,9 +180,17 @@ const Hero: React.FC = () => {
             transition={{ duration: 0.65, delay: 0.1, ease: POWER3_OUT }}
             className="lg:col-span-5"
           >
-            <div className="summit-card summit-card-shimmer summit-card-accent bg-surface">
-              <div className="tricolor-bar h-1 w-full" />
-              <div className="p-5 sm:p-6">
+            <div className="relative">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 bg-white rounded-full px-2.5 py-1 shadow-sm border border-slate-200/80 dark:border-white/20 flex items-center justify-center">
+                <img
+                  src={LOGO_URL}
+                  alt="Bharat LEAD Summit Logo"
+                  className="h-6 w-auto object-contain"
+                />
+              </div>
+              <div className="summit-card summit-card-shimmer summit-card-accent bg-surface">
+                <div className="tricolor-bar h-1 w-full" />
+                <div className="p-5 sm:p-6 pt-6 sm:pt-7">
                 <div className="flex items-center justify-between border-b border-hairline pb-3.5 mb-4 font-mono-code text-xs text-ink-muted">
                   <span>BLS // 2027 VENTURE INDEX</span>
                   <span className="text-indiaGreen-600 dark:text-emerald-400 font-semibold">BENGALURU, IN</span>
@@ -235,6 +244,7 @@ const Hero: React.FC = () => {
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
+              </div>
               </div>
             </div>
           </motion.div>
