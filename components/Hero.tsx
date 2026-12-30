@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, FileText, MapPin, Building2 } from 'lucide-react';
-import ParticleRays from './ParticleRays';
+import Aurora from './Aurora';
 import TechText from './TechText';
 import Counter from './Counter';
 import { useTheme } from './ThemeContext';
@@ -29,11 +29,6 @@ const getTimeLeft = () => {
 const Hero: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
   const [countdown, setCountdown] = useState(getTimeLeft);
-  const [isMobileViewport, setIsMobileViewport] = useState(() =>
-    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-      ? window.matchMedia('(max-width: 640px)').matches
-      : false
-  );
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === 'dark';
   const tickerLoop = [...EVENT_TICKER_ITEMS, ...EVENT_TICKER_ITEMS];
@@ -43,37 +38,25 @@ const Hero: React.FC = () => {
     return () => window.clearInterval(id);
   }, []);
 
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
-    const mq = window.matchMedia('(max-width: 640px)');
-    const onChange = (e: MediaQueryListEvent) => setIsMobileViewport(e.matches);
-    setIsMobileViewport(mq.matches);
-    if (typeof mq.addEventListener === 'function') {
-      mq.addEventListener('change', onChange);
-      return () => mq.removeEventListener('change', onChange);
-    }
-    mq.addListener(onChange);
-    return () => mq.removeListener(onChange);
-  }, []);
-
   return (
     <section className="min-h-[100dvh] flex flex-col justify-between bg-surface dark:bg-canvas bg-grid-architectural pt-20 md:pt-24 relative overflow-hidden">
-      {/* WebGL2 ParticleRays Hero Background */}
+      {/* Indian Tricolor WebGL2 Aurora Hero Background */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-        <ParticleRays
-          color="#f97316"
-          particleColor="#10b981"
-          angle={0}
-          spread={2.1}
-          particleCount={isMobileViewport ? 7500 : 16500}
-          sparkle={1}
-          rippleStrength={1}
-          intro={true}
-          length={0.6}
-          originX={0.55}
-          particleSize={1.4}
-          lightMode={resolvedTheme === 'light'}
-          className="absolute inset-0"
+        <Aurora
+          colorStops={
+            isDark
+              ? ['#FF9933', '#1E3A8A', '#0B1A4A', '#1E3A8A', '#138808']
+              : ['#FF9933', '#FFFFFF', '#FFFFFF', '#FFFFFF', '#138808']
+          }
+          amplitude={1.1}
+          blend={0.55}
+          height={0.62}
+          speed={0.9}
+          glow={isDark ? 0.5 : 0.65}
+          brightness={isDark ? 0.85 : 1}
+          layers={2}
+          opacity={isDark ? 0.55 : 0.85}
+          lightMode={!isDark}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-white/55 to-white/85 md:from-transparent md:via-white/20 md:to-white/45 dark:from-[#060E2B]/35 dark:via-[#060E2B]/60 dark:to-[#060E2B]/90 md:dark:from-[#060E2B]/15 md:dark:via-[#060E2B]/40 md:dark:to-[#060E2B]/75" />
       </div>
