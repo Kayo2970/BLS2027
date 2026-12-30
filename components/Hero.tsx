@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Calendar, FileText, MapPin, Building2 } from 'lucide-react';
+import { ArrowRight, Calendar, MapPin, Building2 } from 'lucide-react';
 import Aurora from './Aurora';
 import TechText from './TechText';
 import Counter from './Counter';
@@ -10,7 +10,6 @@ import {
   SUMMIT_META,
   VENTURE_TRACKS,
   EVENT_TICKER_ITEMS,
-  BROCHURE_URL,
 } from '../constants';
 
 const POWER3_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -155,16 +154,6 @@ const Hero: React.FC = () => {
               >
                 <span>Explore Summit Agenda</span>
               </Link>
-
-              <a
-                href={BROCHURE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold text-ink-secondary hover:text-saffron-600 dark:hover:text-saffron-400 transition-colors"
-              >
-                <FileText className="w-4 h-4" />
-                <span>Summit Brochure</span>
-              </a>
             </div>
 
             <div className="pt-6 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-ink-secondary">
