@@ -157,7 +157,7 @@ const PastInitiativesContent: React.FC = () => {
                   to="/register"
                   className="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-saffron-600 text-white text-sm font-semibold hover:bg-saffron-700 self-start lg:self-auto"
                 >
-                  Join BLS 2027
+                  View Registration Status
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>

@@ -189,7 +189,7 @@ const Navbar: React.FC = () => {
           }
           logoAlt="Bharat Lead Summit 2027 Home"
           logoHref="/"
-          cta={{ label: 'Register Now', href: '/register' }}
+          cta={{ label: 'Registration Opening Soon', href: '/register' }}
           headerRight={themeCycleButton}
           drawerFooter={mobileThemeSegmented}
           theme={resolvedTheme}

@@ -145,7 +145,7 @@ const Hero: React.FC = () => {
                 to="/register"
                 className="btn-tactile inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-saffron-600 hover:bg-saffron-700 text-white font-semibold text-base shadow-ember-sm"
               >
-                <span>Register as Delegate</span>
+                <span>Registration Opening Soon</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
 

@@ -124,7 +124,7 @@ const Contact: React.FC<ContactProps> = ({ compact = false }) => {
                   to="/register"
                   className="text-saffron-400 hover:text-white font-semibold transition-colors inline-flex items-center gap-1"
                 >
-                  <span>Register as Delegate</span>
+                  <span>Registration Opening Soon</span>
                   <ArrowUpRight size={14} />
                 </Link>
               </li>

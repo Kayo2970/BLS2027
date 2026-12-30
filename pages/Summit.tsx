@@ -12,7 +12,7 @@ const Summit: React.FC = () => {
       <PageHeader
         title="The"
         highlight="Summit"
-        subtitle="Two days of MedTech keynotes, startup showcases, investor roundtables, and academia–industry collaboration at Ramaiah University."
+        subtitle="Two days of policy dialogues, DeepTech & AI panels, founder playbooks, investor dealrooms, and student venture showcases at Ramaiah University."
       />
       <Agenda />
       <Highlights showTitle={false} />
