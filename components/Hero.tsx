@@ -94,6 +94,7 @@ const Hero: React.FC = () => {
                 speed={0.5}
                 clickKick={true}
                 guides={false}
+                selection={false}
               />
             </div>
 
