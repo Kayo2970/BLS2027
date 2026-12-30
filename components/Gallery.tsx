@@ -135,18 +135,13 @@ const Gallery: React.FC = () => {
     <>
       <section id="gallery" className="py-16 md:py-24 bg-canvas border-b border-hairline">
         <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
-                Summit Archive &amp; Moments
-              </h2>
-              <p className="text-ink-secondary text-base mt-2 max-w-2xl">
-                Highlights from keynotes, founder panels, Startup Expo showcases, and delegate dialogues at RUAS.
-              </p>
-            </div>
-            <span className="font-mono-code text-xs text-saffron-600 dark:text-saffron-400 font-semibold uppercase tracking-wider">
-              {archiveItems.length} Frames
-            </span>
+          <div className="mb-10">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
+              Summit Archive &amp; Moments
+            </h2>
+            <p className="text-ink-secondary text-base mt-2 max-w-2xl">
+              Highlights from keynotes, founder panels, Startup Expo showcases, and delegate dialogues at RUAS.
+            </p>
           </div>
 
           <Masonry
@@ -168,18 +163,13 @@ const Gallery: React.FC = () => {
 
       <section id="glimpses-bls-2026" className="py-16 md:py-24 bg-surface border-b border-hairline">
         <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
-                Glimpses of BLS 2026
-              </h2>
-              <p className="text-ink-secondary text-base mt-2 max-w-2xl">
-                Memorable moments from Bharat LEAD Summit 2026 at the RMC Council Hall, Ramaiah University of Applied Sciences.
-              </p>
-            </div>
-            <span className="font-mono-code text-xs text-saffron-600 dark:text-saffron-400 font-semibold uppercase tracking-wider">
-              {BLS_2026_GLIMPSES.length} Frames
-            </span>
+          <div className="mb-10">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
+              Glimpses of BLS 2026
+            </h2>
+            <p className="text-ink-secondary text-base mt-2 max-w-2xl">
+              Memorable moments from Bharat LEAD Summit 2026 at the RMC Council Hall, Ramaiah University of Applied Sciences.
+            </p>
           </div>
 
           <Masonry
