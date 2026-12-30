@@ -1,158 +1,204 @@
-import React, { useEffect, useState, useCallback } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import React, { useMemo } from 'react';
 import { GALLERY_IMAGES } from '../constants';
+import Masonry, { MasonryItem } from './Masonry';
 
-const MOTION_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const GALLERY_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  '/images/gallery/g1.webp': { width: 1400, height: 1050 },
+  '/images/gallery/g2.webp': { width: 1400, height: 1866 },
+  '/images/gallery/g3.webp': { width: 1400, height: 1866 },
+  '/images/gallery/g4.webp': { width: 1400, height: 1867 },
+  '/images/gallery/g5.webp': { width: 1400, height: 1867 },
+  '/images/gallery/g6.webp': { width: 1400, height: 1050 },
+  '/images/gallery/g7.webp': { width: 1400, height: 1050 },
+  '/images/gallery/g8.webp': { width: 1400, height: 1867 },
+  '/images/gallery/g9.webp': { width: 1400, height: 1867 },
+  '/images/gallery/g10.webp': { width: 1400, height: 1867 },
+  '/images/gallery/g11.webp': { width: 1400, height: 1867 },
+  '/images/gallery/g12.webp': { width: 1400, height: 1050 },
+  '/images/gallery/g13.webp': { width: 1400, height: 1867 },
+  '/images/gallery/g14.webp': { width: 1400, height: 1050 },
+  '/images/gallery/g15.webp': { width: 1400, height: 1050 },
+  '/images/gallery/g16.webp': { width: 1400, height: 1867 },
+};
+
+const BLS_2026_GLIMPSES: MasonryItem[] = [
+  {
+    id: 'bls2026-1',
+    img: '/images/gallery/bls-2026/01-welcome-dance.jpg',
+    width: 1600,
+    height: 900,
+    title: 'Inaugural Cultural Welcome',
+    description: 'Two classical Bharatanatyam dancers on stage welcoming Bharat LEAD Summit 2026',
+    alt: 'Two classical Bharatanatyam dancers on stage welcoming Bharat LEAD Summit 2026',
+  },
+  {
+    id: 'bls2026-2',
+    img: '/images/gallery/bls-2026/02-inaugural-dais.jpg',
+    width: 1200,
+    height: 1600,
+    title: 'Inaugural Dais',
+    description: 'Inaugural dais with dignitaries at RMC Council Hall',
+    alt: 'Inaugural dais with dignitaries at RMC Council Hall',
+  },
+  {
+    id: 'bls2026-3',
+    img: '/images/gallery/bls-2026/03-keynote-address.jpg',
+    width: 1200,
+    height: 1600,
+    title: 'Leadership Address',
+    description: 'Prof. (Dr.) K. M. Sharath Kumar delivering address at the podium',
+    alt: 'Prof. (Dr.) K. M. Sharath Kumar delivering address at the podium',
+  },
+  {
+    id: 'bls2026-4',
+    img: '/images/gallery/bls-2026/04-sapling-exchange.jpg',
+    width: 900,
+    height: 1600,
+    title: 'Green Welcome Gesture',
+    description: 'Dr. C. N. Manjunath and Prof. (Dr.) K. M. Sharath Kumar exchanging a sapling on stage',
+    alt: 'Dr. C. N. Manjunath and Prof. (Dr.) K. M. Sharath Kumar exchanging a sapling on stage',
+  },
+  {
+    id: 'bls2026-5',
+    img: '/images/gallery/bls-2026/05-deeptech-panel.jpg',
+    width: 1600,
+    height: 1200,
+    title: 'Deep-Tech Leadership Panel',
+    description: "Panel discussion: 'Leading the Deep-Tech Revolution: Startups and Leadership for a New Bharat'",
+    alt: "Panel discussion: 'Leading the Deep-Tech Revolution: Startups and Leadership for a New Bharat'",
+  },
+  {
+    id: 'bls2026-6',
+    img: '/images/gallery/bls-2026/06-fireside-chat.jpg',
+    width: 1600,
+    height: 900,
+    title: 'Viksit Bharat 2047 Fireside Chat',
+    description: "Fireside Chat: 'Leadership for Sustainable Innovation and Entrepreneurship: Pathways to Viksit Bharat 2047'",
+    alt: "Fireside Chat: 'Leadership for Sustainable Innovation and Entrepreneurship: Pathways to Viksit Bharat 2047'",
+  },
+  {
+    id: 'bls2026-7',
+    img: '/images/gallery/bls-2026/07-classical-dance.jpg',
+    width: 900,
+    height: 1600,
+    title: 'Classical Dance Showcase',
+    description: 'Solo classical dance performance on stage',
+    alt: 'Solo classical dance performance on stage',
+  },
+  {
+    id: 'bls2026-8',
+    img: '/images/gallery/bls-2026/08-sapling-presentation.jpg',
+    width: 1200,
+    height: 1600,
+    title: 'Felicitation on Stage',
+    description: 'Prof. (Dr.) Nimisha K M presenting a sapling to the classical dancer',
+    alt: 'Prof. (Dr.) Nimisha K M presenting a sapling to the classical dancer',
+  },
+  {
+    id: 'bls2026-9',
+    img: '/images/gallery/bls-2026/09-council-hall-delegates.jpg',
+    width: 1600,
+    height: 1200,
+    title: 'Council Hall Assembly',
+    description: 'Delegates and dignitaries standing in the RMC Council Hall',
+    alt: 'Delegates and dignitaries standing in the RMC Council Hall',
+  },
+  {
+    id: 'bls2026-10',
+    img: '/images/gallery/bls-2026/10-campus-group-photo.jpg',
+    width: 1600,
+    height: 1200,
+    title: 'BLS 2026 Community',
+    description: 'Full group photo of dignitaries, faculty, and students on the campus steps',
+    alt: 'Full group photo of dignitaries, faculty, and students on the campus steps',
+  },
+];
 
 const Gallery: React.FC = () => {
-  const prefersReducedMotion = useReducedMotion();
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-
-  const closeLightbox = useCallback(() => setSelectedIndex(null), []);
-
-  const showPrev = useCallback(() => {
-    setSelectedIndex((prev) =>
-      prev === null ? null : (prev - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length
-    );
-  }, []);
-
-  const showNext = useCallback(() => {
-    setSelectedIndex((prev) =>
-      prev === null ? null : (prev + 1) % GALLERY_IMAGES.length
-    );
-  }, []);
-
-  useEffect(() => {
-    if (selectedIndex === null) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') showPrev();
-      if (e.key === 'ArrowRight') showNext();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedIndex, closeLightbox, showPrev, showNext]);
+  const archiveItems: MasonryItem[] = useMemo(
+    () =>
+      GALLERY_IMAGES.map((img, idx) => {
+        const dims = GALLERY_DIMENSIONS[img.src] ?? { width: 1400, height: 1050 };
+        return {
+          id: `archive-${idx + 1}`,
+          img: img.src,
+          width: dims.width,
+          height: dims.height,
+          title: img.alt,
+          alt: img.alt,
+        };
+      }),
+    []
+  );
 
   return (
-    <section id="gallery" className="py-16 md:py-24 bg-canvas border-b border-hairline">
-      <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
-              Summit Archive &amp; Moments
-            </h2>
-            <p className="text-ink-secondary text-base mt-2 max-w-2xl">
-              Highlights from keynotes, founder panels, Startup Expo showcases, and delegate dialogues at RUAS.
-            </p>
-          </div>
-          <span className="font-mono-code text-xs text-saffron-600 dark:text-saffron-400 font-semibold uppercase tracking-wider">
-            {GALLERY_IMAGES.length} Frames
-          </span>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {GALLERY_IMAGES.map((img, idx) => (
-            <motion.button
-              key={img.src}
-              type="button"
-              onClick={() => setSelectedIndex(idx)}
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0.2, y: 30, scale: 0.98 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.55, delay: Math.min(idx * 0.025, 0.25), ease: MOTION_EASE }}
-              className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-hairline bg-subtle text-left focus:outline-none focus:ring-2 focus:ring-saffron-600 dark:focus:ring-saffron-400"
-            >
-              <img
-                src={img.src}
-                alt={img.alt}
-                loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-navy-deep/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
-                <div>
-                  <span className="font-mono-code text-[10px] text-saffron-400 block">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span className="text-xs font-semibold text-white">
-                    {img.alt}
-                  </span>
-                </div>
-                <span className="w-7 h-7 rounded-lg bg-white/95 dark:bg-[#0B1A4A]/95 text-ink dark:border dark:border-hairline flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                  <Maximize2 className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </motion.button>
-          ))}
-        </div>
-      </div>
-
-      {/* Lightbox Modal */}
-      <AnimatePresence>
-        {selectedIndex !== null && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={closeLightbox}
-            className="fixed inset-0 z-50 bg-navy-deep/90 dark:bg-[#030717]/90 backdrop-blur-sm flex items-center justify-center p-4"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Gallery image viewer"
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-w-5xl w-full bg-surface rounded-xl border border-hairline dark:border-hairline-strong overflow-hidden shadow-ink-md"
-            >
-              <div className="tricolor-bar" />
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-hairline bg-canvas">
-                <div className="flex items-center gap-3">
-                  <span className="font-mono-code text-xs font-semibold text-saffron-600 dark:text-saffron-400">
-                    {String(selectedIndex + 1).padStart(2, '0')} / {String(GALLERY_IMAGES.length).padStart(2, '0')}
-                  </span>
-                  <span className="text-sm font-semibold text-ink">
-                    {GALLERY_IMAGES[selectedIndex].alt}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={closeLightbox}
-                  aria-label="Close gallery"
-                  className="btn-tactile w-8 h-8 rounded-lg bg-surface border border-hairline flex items-center justify-center text-ink hover:bg-saffron-600 hover:text-white hover:border-saffron-600"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              <div className="relative bg-navy-deep dark:bg-[#04091E] flex items-center justify-center max-h-[75dvh]">
-                <img
-                  src={GALLERY_IMAGES[selectedIndex].src}
-                  alt={GALLERY_IMAGES[selectedIndex].alt}
-                  className="max-h-[75dvh] w-auto object-contain"
-                />
-
-                <button
-                  type="button"
-                  onClick={showPrev}
-                  aria-label="Previous image"
-                  className="btn-tactile absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-lg bg-white/95 dark:bg-[#0B1A4A]/95 border border-hairline flex items-center justify-center text-ink hover:bg-saffron-600 hover:text-white hover:border-saffron-600"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={showNext}
-                  aria-label="Next image"
-                  className="btn-tactile absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-lg bg-white/95 dark:bg-[#0B1A4A]/95 border border-hairline flex items-center justify-center text-ink hover:bg-saffron-600 hover:text-white hover:border-saffron-600"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </div>
+    <>
+      <section id="gallery" className="py-16 md:py-24 bg-canvas border-b border-hairline">
+        <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
+                Summit Archive &amp; Moments
+              </h2>
+              <p className="text-ink-secondary text-base mt-2 max-w-2xl">
+                Highlights from keynotes, founder panels, Startup Expo showcases, and delegate dialogues at RUAS.
+              </p>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </section>
+            <span className="font-mono-code text-xs text-saffron-600 dark:text-saffron-400 font-semibold uppercase tracking-wider">
+              {archiveItems.length} Frames
+            </span>
+          </div>
+
+          <Masonry
+            items={archiveItems}
+            columnWidth={260}
+            gap={14}
+            radius={12}
+            animateFrom="bottom"
+            hoverEffect="zoom"
+            captions="hover"
+            lightbox
+            draggable={false}
+            autoDrift
+            driftSpeed={24}
+            driftHeight={580}
+          />
+        </div>
+      </section>
+
+      <section id="glimpses-bls-2026" className="py-16 md:py-24 bg-surface border-b border-hairline">
+        <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
+                Glimpses of BLS 2026
+              </h2>
+              <p className="text-ink-secondary text-base mt-2 max-w-2xl">
+                Memorable moments from Bharat LEAD Summit 2026 at the RMC Council Hall, Ramaiah University of Applied Sciences.
+              </p>
+            </div>
+            <span className="font-mono-code text-xs text-saffron-600 dark:text-saffron-400 font-semibold uppercase tracking-wider">
+              {BLS_2026_GLIMPSES.length} Frames
+            </span>
+          </div>
+
+          <Masonry
+            items={BLS_2026_GLIMPSES}
+            columnWidth={320}
+            gap={14}
+            radius={12}
+            animateFrom="bottom"
+            hoverEffect="zoom"
+            captions="hover"
+            lightbox
+            draggable={false}
+            autoDrift
+            driftSpeed={22}
+            driftHeight={520}
+          />
+        </div>
+      </section>
+    </>
   );
 };
 
