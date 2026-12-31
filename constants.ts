@@ -32,7 +32,7 @@ export const CONTACT_EMAIL = 'info@bharatleadsummit.com';
 export const GOOGLE_SCRIPT_URL =
   'https://script.google.com/macros/s/AKfycbyQwlYQ503cSWc8v4gmCq3cy1KCFOTlQ2FLclW1RGAWw7PPIGPdXBkwnMcg7fLqjgXO/exec';
 export const BROCHURE_URL =
-  'https://drive.google.com/file/d/1JqdGKb6S6RprLlXKw1yoySM9Y8SJlGPw/view?usp=sharing';
+  'https://msruas-my.sharepoint.com/:b:/r/personal/bls_leads_msruas_ac_in/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fbls%5Fleads%5Fmsruas%5Fac%5Fin%2FDocuments%2FBLS%202027%2FBLS%202027%2Epdf&parent=%2Fpersonal%2Fbls%5Fleads%5Fmsruas%5Fac%5Fin%2FDocuments%2FBLS%202027&share=cQpkHE3Bjo3aSafNj2kGsLFSEgUEx4GCFv4oOwa0qNMv94EWXw';
 export const SHOWREEL_EMBED_URL =
   'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7417166440669253632?compact=1';
 
