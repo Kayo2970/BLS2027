@@ -4,6 +4,7 @@ import {
   Check,
   ShieldCheck,
   Star,
+  FileDown,
   MessageSquare,
   ArrowUpRight,
   Globe,
@@ -18,6 +19,7 @@ import SectionWrapper from './SectionWrapper';
 import {
   SPONSORSHIP_MATRIX,
   BRAND_AMPLIFICATION,
+  BROCHURE_URL,
   WHATSAPP_NUMBER,
 } from '../constants';
 
@@ -182,7 +184,16 @@ const Sponsorship: React.FC = () => {
             </p>
           </div>
 
-          <div className="shrink-0">
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <a
+              href={BROCHURE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-tactile inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface border border-hairline-strong hover:border-navy dark:hover:border-blue-400 text-ink font-semibold text-sm"
+            >
+              <FileDown size={17} className="text-saffron-600 dark:text-saffron-400" />
+              <span>Download Brochure</span>
+            </a>
             <a
               href={whatsappSponsorUrl}
               target="_blank"
